@@ -12,6 +12,7 @@ from ml_cupom.utils import (
 
 def test_parse_brl_formats() -> None:
     assert parse_brl("R$ 1.234,56") == 1234.56
+    assert parse_brl("R$\n1.234\n,\n56") == 1234.56
     assert parse_brl("R$50,00") == 50.0
     assert parse_brl("R$ 120") == 120.0
     assert parse_brl("Total: R$\xa089,90") == 89.90

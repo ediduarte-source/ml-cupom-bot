@@ -180,8 +180,8 @@ class CartCouponApplier:
         for selector in CART_TOTAL_SELECTORS:
             try:
                 loc = self.page.locator(selector).first
-                if await loc.is_visible(timeout=1200):
-                    text = await loc.inner_text(timeout=1200)
+                if await loc.is_visible(timeout=800):
+                    text = await loc.inner_text(timeout=800)
                     value = parse_brl(text)
                     if value is not None:
                         return value
@@ -190,15 +190,51 @@ class CartCouponApplier:
 
         # Fallback: busca no texto do resumo por "Total ... R$ X,XX"
         try:
-            body_text = await self.page.inner_text("body", timeout=2500)
+            body_text = await self.page.inner_text("body", timeout=2000)
             match = re.search(
-                r"Total\s*(?:\n|\s)*R\$\s*([\d\.,]+)", body_text, re.IGNORECASE
+                r"Total\s*(?:\n|\s)*R\$\s*([\d\.\n\s,]+)", body_text, re.IGNORECASE
             )
             if match:
                 return parse_brl(f"R$ {match.group(1)}")
         except Exception:
             pass
         return None
+
+    async def read_applied_discount(self) -> float:
+        """Lê o valor de desconto exibido no resumo do carrinho ou modal (ex: '- R$ 30,00')."""
+        discount_selectors = (
+            "[data-testid*='coupon-discount' i]",
+            "[data-testid*='discount' i]",
+            "[class*='coupon' i] .andes-money-amount",
+            "[class*='discount' i] .andes-money-amount",
+        )
+        for target in self._active_targets():
+            for selector in discount_selectors:
+                try:
+                    loc = target.locator(selector).first
+                    if await loc.is_visible(timeout=300):
+                        val = parse_brl(await loc.inner_text(timeout=300))
+                        if val is not None and val > 0:
+                            return val
+                except Exception:
+                    continue
+
+        # Fallback por texto no resumo/página (ex: "Cupom -R$ 30,00" ou "Desconto - R$ 25,50")
+        try:
+            body_text = await self.page.inner_text("body", timeout=1500)
+            patterns = (
+                r"(?:cupons?|desconto|economiz\w*)\s*[:\-–—]?\s*[-–—]?\s*R\$\s*([\d\.\s,]+)",
+                r"[-–—]\s*R\$\s*([\d\.\s,]+)",
+            )
+            for pat in patterns:
+                match = re.search(pat, body_text, re.IGNORECASE)
+                if match:
+                    val = parse_brl(f"R$ {match.group(1)}")
+                    if val is not None and val > 0:
+                        return val
+        except Exception:
+            pass
+        return 0.0
 
     async def apply_all_and_pick_best(
         self,
@@ -222,10 +258,12 @@ class CartCouponApplier:
                 activated_official_count=activated_official_count,
             )
 
-        # Se já houver um cupom aplicado no carrinho antes de começar, lê o total inicial
+        # Lê o total inicial (base de comparação sem cupom)
         initial_total = await self.read_cart_total() or 0.0
+        initial_discount = await self.read_applied_discount()
+        baseline_total = round(initial_total + initial_discount, 2) if initial_total > 0 else 0.0
         self.console.print(
-            f"[bold]Total inicial do carrinho:[/bold] {format_brl(initial_total)}"
+            f"[bold]Total inicial do carrinho:[/bold] {format_brl(baseline_total or initial_total)}"
         )
 
         results: list[CouponTestResult] = []
@@ -235,18 +273,21 @@ class CartCouponApplier:
                 f"[{idx}/{len(coupons)}] Testando cupom [bold cyan]{coupon.code}[/bold cyan] "
                 f"[dim]({coupon.source.value})[/dim]..."
             )
-            result = await self._try_single_coupon(coupon, baseline_total=initial_total)
+            result = await self._try_single_coupon(
+                coupon,
+                baseline_total=baseline_total or initial_total,
+            )
             results.append(result)
 
             if result.is_valid:
                 self.console.print(
-                    f"  [bold green]✓ Válido![/bold green] Desconto: "
-                    f"[green]{format_brl(result.discount_amount)}[/green] "
-                    f"(Novo total: {format_brl(result.total_after)})"
+                    f"  [bold green]✓ APLICADO![/bold green] Desconto: "
+                    f"[bold green]{format_brl(result.discount_amount)}[/bold green] "
+                    f"(Total: {format_brl(result.total_after)}) — {result.message}"
                 )
                 if mode == "first":
                     break
-                # No modo 'best', remove para testar os próximos com a mesma base
+                # No modo 'best', remove para testar os próximos sem interferência
                 if idx < len(coupons):
                     await self._remove_applied_coupon()
                     await asyncio.sleep(self.delay_seconds)
@@ -258,27 +299,44 @@ class CartCouponApplier:
 
         best = select_best_result(results)
 
-        # No modo 'best', reaplica o melhor cupom caso ele tenha sido removido durante os testes
+        # No modo 'best', garante que o melhor cupom fique aplicado no final
         if best is not None and mode == "best":
+            current_discount = await self.read_applied_discount()
             current_total = await self.read_cart_total()
-            if current_total is None or best.total_after is None or abs(current_total - best.total_after) > 0.01:
+            needs_reapply = (
+                abs(current_discount - best.discount_amount) > 0.01
+                or (
+                    current_total is not None
+                    and best.total_after is not None
+                    and abs(current_total - best.total_after) > 0.01
+                )
+            )
+            if needs_reapply:
                 self.console.print(
                     f"\n[bold green]Reaplicando o melhor cupom encontrado: "
-                    f"{best.code} (economia de {format_brl(best.discount_amount)})...[/bold green]"
+                    f"{best.code} (desconto de {format_brl(best.discount_amount)})...[/bold green]"
                 )
                 await self._remove_applied_coupon()
-                await asyncio.sleep(1.0)
-                await self._try_single_coupon(
+                await asyncio.sleep(0.8)
+                reapplied = await self._try_single_coupon(
                     Coupon(code=best.code, source=best.source),
-                    baseline_total=initial_total,
+                    baseline_total=baseline_total or initial_total,
                 )
+                if reapplied.is_valid:
+                    self.console.print(
+                        f"  [bold green]✓ Melhor cupom ({best.code}) mantido no carrinho![/bold green]"
+                    )
 
         final_total = await self.read_cart_total()
         if final_total is None:
-            final_total = best.total_after if best and best.total_after is not None else initial_total
+            final_total = (
+                best.total_after
+                if best and best.total_after is not None
+                else (baseline_total or initial_total)
+            )
 
         return CartSummary(
-            initial_total=initial_total,
+            initial_total=baseline_total or initial_total,
             final_total=final_total,
             best_coupon=best,
             results=results,
@@ -293,16 +351,14 @@ class CartCouponApplier:
         """Tenta inserir e aplicar um único código de cupom na interface do carrinho."""
         await wait_if_challenge_detected(self.page, self.console)
 
-        total_before = await self.read_cart_total() or baseline_total
-
         input_loc = await self._find_or_open_coupon_input()
         if input_loc is None:
             return CouponTestResult(
                 code=coupon.code,
                 source=coupon.source,
                 status=CouponStatus.ERROR,
-                total_before=total_before,
-                total_after=total_before,
+                total_before=baseline_total,
+                total_after=baseline_total,
                 message="Campo de cupom não encontrado na página do carrinho.",
             )
 
@@ -315,8 +371,8 @@ class CartCouponApplier:
                 code=coupon.code,
                 source=coupon.source,
                 status=CouponStatus.ERROR,
-                total_before=total_before,
-                total_after=total_before,
+                total_before=baseline_total,
+                total_after=baseline_total,
                 message=f"Falha ao preencher código: {exc}",
             )
 
@@ -326,40 +382,51 @@ class CartCouponApplier:
                 code=coupon.code,
                 source=coupon.source,
                 status=CouponStatus.ERROR,
-                total_before=total_before,
-                total_after=total_before,
-                message="Botão 'Aplicar' não encontrado.",
+                total_before=baseline_total,
+                total_after=baseline_total,
+                message="Botão 'Inserir' não encontrado.",
             )
 
-        await asyncio.sleep(2.0)
+        await asyncio.sleep(2.2)
         await wait_if_challenge_detected(self.page, self.console)
 
-        # Verifica se apareceu mensagem de erro no formulário/modal
+        # Lê eventual erro, total atualizado e valor explícito de desconto na tela
         error_msg = await self._read_coupon_feedback_error()
         total_after = await self.read_cart_total()
+        explicit_discount = await self.read_applied_discount()
 
-        if total_after is not None and total_before > 0 and total_after < total_before - 0.009:
-            discount = round(total_before - total_after, 2)
+        diff_discount = 0.0
+        if total_after is not None and baseline_total > 0 and total_after < baseline_total - 0.009:
+            diff_discount = round(baseline_total - total_after, 2)
+
+        discount = max(diff_discount, explicit_discount)
+        computed_total_after = (
+            total_after
+            if total_after is not None
+            else (round(baseline_total - discount, 2) if baseline_total > 0 and discount > 0 else baseline_total)
+        )
+
+        if discount > 0.0 and not error_msg:
             return CouponTestResult(
                 code=coupon.code,
                 source=coupon.source,
                 status=CouponStatus.APPLIED,
                 discount_amount=discount,
-                total_before=total_before,
-                total_after=total_after,
-                message="Cupom aplicado com sucesso.",
+                total_before=baseline_total,
+                total_after=computed_total_after,
+                message=f"Cupom aplicado com desconto de {format_brl(discount)}.",
             )
 
-        # Mesmo que o total não tenha mudado (ex: frete grátis ou cupom de cashback),
+        # Mesmo que o desconto seja R$ 0 (ex: frete grátis ou cashback),
         # verifica se há indicador explícito de cupom aplicado sem erro
         if not error_msg and await self._has_applied_coupon_badge(coupon.code):
             return CouponTestResult(
                 code=coupon.code,
                 source=coupon.source,
                 status=CouponStatus.APPLIED,
-                discount_amount=0.0,
-                total_before=total_before,
-                total_after=total_after or total_before,
+                discount_amount=discount,
+                total_before=baseline_total,
+                total_after=computed_total_after,
                 message="Cupom aplicado (desconto em frete ou benefício especial).",
             )
 
@@ -369,8 +436,8 @@ class CartCouponApplier:
             source=coupon.source,
             status=status,
             discount_amount=0.0,
-            total_before=total_before,
-            total_after=total_after or total_before,
+            total_before=baseline_total,
+            total_after=total_after or baseline_total,
             message=error_msg or "Cupom não aplicável ao carrinho atual.",
         )
 

@@ -95,6 +95,9 @@ def parse_brl(text: str | None) -> float | None:
     if not text:
         return None
     cleaned = text.replace("\xa0", " ").strip()
+    # Normaliza quebras de linha comuns nos componentes Andes UI (ex: "R$\n1.234\n,\n56")
+    cleaned = re.sub(r"\s*,\s*", ",", cleaned)
+    cleaned = re.sub(r"R\$\s+", "R$ ", cleaned)
     match = BRL_PRICE_RE.search(cleaned)
     if match:
         number_str = match.group(1)

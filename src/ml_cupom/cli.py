@@ -160,35 +160,71 @@ def render_coupons_table(coupons: list[Coupon], console: Console) -> None:
 
 def render_summary(summary: CartSummary, console: Console) -> None:
     if summary.results:
-        table = Table(title="Resultado dos Testes no Carrinho", show_lines=False)
+        table = Table(
+            title=f"Status de Todos os Cupons Testados ({len(summary.results)})",
+            show_lines=False,
+        )
         table.add_column("Código", style="bold cyan")
         table.add_column("Fonte", style="dim")
         table.add_column("Status")
         table.add_column("Desconto", justify="right")
-        table.add_column("Mensagem")
+        table.add_column("Total c/ Cupom", justify="right")
+        table.add_column("Retorno")
 
         for res in summary.results:
             if res.status == CouponStatus.APPLIED:
                 status_str = "[bold green]✓ aplicado[/bold green]"
                 discount_str = f"[bold green]{format_brl(res.discount_amount)}[/bold green]"
+                total_str = f"[green]{format_brl(res.total_after)}[/green]"
             else:
                 status_str = f"[dim]{res.status.value}[/dim]"
                 discount_str = "—"
+                total_str = "—"
             table.add_row(
                 res.code,
                 res.source.value,
                 status_str,
                 discount_str,
+                total_str,
                 res.message or "—",
             )
         console.print(table)
+
+        valid_results = sorted(
+            [r for r in summary.results if r.is_valid],
+            key=lambda r: r.discount_amount,
+            reverse=True,
+        )
+        if valid_results:
+            valid_table = Table(
+                title=f"Cupons Válidos no Seu Carrinho ({len(valid_results)})",
+                show_lines=False,
+                border_style="green",
+            )
+            valid_table.add_column("#", justify="right", style="dim")
+            valid_table.add_column("Código", style="bold cyan")
+            valid_table.add_column("Desconto", justify="right", style="bold green")
+            valid_table.add_column("Total Final", justify="right")
+            valid_table.add_column("Observação")
+
+            best_code = summary.best_coupon.code if summary.best_coupon else None
+            for rank, res in enumerate(valid_results, start=1):
+                tag = "★ MELHOR (mantido no carrinho)" if res.code == best_code else res.message
+                valid_table.add_row(
+                    str(rank),
+                    res.code,
+                    format_brl(res.discount_amount),
+                    format_brl(res.total_after),
+                    tag,
+                )
+            console.print(valid_table)
 
     if summary.best_coupon:
         body = (
             f"[bold green]Melhor cupom aplicado:[/bold green] [bold cyan]{summary.best_coupon.code}[/bold cyan]\n"
             f"Total inicial: {format_brl(summary.initial_total)}\n"
             f"Total final:   [bold green]{format_brl(summary.final_total)}[/bold green]\n"
-            f"Economia:      [bold green]{format_brl(summary.total_savings)}[/bold green]"
+            f"Economia:      [bold green]{format_brl(max(summary.total_savings, summary.best_coupon.discount_amount))}[/bold green]"
         )
     else:
         body = (
