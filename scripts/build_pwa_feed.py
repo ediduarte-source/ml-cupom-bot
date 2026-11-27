@@ -21,18 +21,60 @@ from ml_cupom.utils import deduplicate_coupons  # noqa: E402
 OUTPUT_PATH = ROOT_DIR / "docs" / "data" / "coupons.json"
 
 
+def _load_previous_first_seen() -> dict[str, str]:
+    """Carrega o timestamp de primeira detecção dos cupons já vistos anteriormente."""
+    if not OUTPUT_PATH.exists():
+        return {}
+    try:
+        prev = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+        mapping: dict[str, str] = {}
+        for item in prev.get("coupons", []):
+            code = str(item.get("code") or "").strip().upper()
+            ts = str(item.get("first_seen_at") or item.get("published_at") or "").strip()
+            if code and ts:
+                mapping[code] = ts
+        return mapping
+    except Exception:
+        return {}
+
+
+def _normalize_iso(raw: str) -> str:
+    """Normaliza datas ISO (incluindo offset -0300 sem dois-pontos) para UTC ISO 8601."""
+    if not raw:
+        return ""
+    candidate = raw.strip()
+    try:
+        dt = datetime.fromisoformat(candidate)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc).isoformat()
+    except ValueError:
+        return ""
+
+
 async def build_feed() -> dict:
+    previous_seen = _load_previous_first_seen()
+    now_iso = datetime.now(timezone.utc).isoformat()
+
     manual = load_manual_coupons(ROOT_DIR / "cupons.txt")
     aggregator = await fetch_aggregator_coupons()
     coupons = deduplicate_coupons(manual + aggregator)
 
     by_origin = Counter(c.origin_detail or c.source.value for c in coupons)
 
+    serialized: list[dict] = []
+    for coupon in coupons:
+        item = coupon.to_dict()
+        pub_iso = _normalize_iso(coupon.published_at)
+        first_seen = pub_iso or previous_seen.get(coupon.code) or now_iso
+        item["first_seen_at"] = first_seen
+        serialized.append(item)
+
     payload = {
-        "updated_at": datetime.now(timezone.utc).isoformat(),
-        "total": len(coupons),
+        "updated_at": now_iso,
+        "total": len(serialized),
         "sources": dict(by_origin),
-        "coupons": [c.to_dict() for c in coupons],
+        "coupons": serialized,
     }
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(

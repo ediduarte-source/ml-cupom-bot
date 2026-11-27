@@ -100,6 +100,7 @@ def extract_coupons_from_html(html: str, origin_name: str) -> list[Coupon]:
         raw_code: str,
         description: str = "",
         discount_label: str = "",
+        published_at: str = "",
     ) -> None:
         raw_stripped = raw_code.strip()
         if raw_stripped.islower():
@@ -131,6 +132,8 @@ def extract_coupons_from_html(html: str, origin_name: str) -> list[Coupon]:
         elif clean_discount and not clean_desc:
             clean_desc = f"Desconto de {clean_discount}"
 
+        clean_pub = published_at.strip()
+
         existing = found.get(code)
         if existing is None:
             found[code] = Coupon(
@@ -139,11 +142,14 @@ def extract_coupons_from_html(html: str, origin_name: str) -> list[Coupon]:
                 origin_detail=origin_name,
                 description=clean_desc,
                 discount_label=clean_discount,
+                published_at=clean_pub,
             )
         else:
-            # Enriquece o cupom já registrado caso a nova fonte traga desconto/descrição melhor
+            # Enriquece o cupom já registrado caso a nova fonte traga desconto/descrição/data melhor
             if clean_discount and not existing.discount_label:
                 existing.discount_label = clean_discount
+            if clean_pub and not existing.published_at:
+                existing.published_at = clean_pub
             if clean_desc and (
                 not existing.description
                 or (clean_discount and existing.discount_label not in existing.description)
@@ -238,7 +244,14 @@ def _extract_from_json_object(obj: object, register_fn) -> None:
                     or obj.get("couponDiscountValue")
                     or ""
                 )
-                register_fn(val, desc, discount)
+                published = str(
+                    obj.get("couponPublished")
+                    or obj.get("publishedAt")
+                    or obj.get("datePublished")
+                    or obj.get("createdAt")
+                    or ""
+                )
+                register_fn(val, desc, discount, published)
         for value in obj.values():
             _extract_from_json_object(value, register_fn)
     elif isinstance(obj, list):

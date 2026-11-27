@@ -149,6 +149,7 @@ def deduplicate_coupons(coupons: Iterable[Coupon]) -> list[Coupon]:
                 description=coupon.description,
                 min_purchase=coupon.min_purchase,
                 discount_label=coupon.discount_label,
+                published_at=coupon.published_at,
             )
         )
     return unique
