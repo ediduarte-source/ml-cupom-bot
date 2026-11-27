@@ -448,6 +448,25 @@
       background: rgba(255, 230, 0, 0.18);
     }
 
+    .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .discount-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: #06281E;
+      background: linear-gradient(135deg, #34D399, #10B981);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.28);
+    }
+
     .origin-tag {
       font-size: 11px;
       font-weight: 700;
@@ -1061,17 +1080,29 @@
         codeBtn.textContent = c.code;
         codeBtn.onclick = () => copyText(c.code, `Copiado: ${c.code}`);
 
+        const tagRow = document.createElement("div");
+        tagRow.className = "tag-row";
+
+        if (c.discount_label) {
+          const discBadge = document.createElement("span");
+          discBadge.className = "discount-badge";
+          discBadge.textContent = c.discount_label;
+          tagRow.appendChild(discBadge);
+        }
+
         const originTag = document.createElement("span");
         originTag.className = "origin-tag";
         originTag.textContent = c.origin_detail || "Meus Cupons";
+        tagRow.appendChild(originTag);
 
-        header.append(codeBtn, originTag);
+        header.append(codeBtn, tagRow);
         top.appendChild(header);
 
-        if (c.description) {
+        const descText = c.description || (c.discount_label ? `Desconto de ${c.discount_label} no Mercado Livre` : "");
+        if (descText) {
           const desc = document.createElement("p");
           desc.className = "ticket-desc";
-          desc.textContent = c.description;
+          desc.textContent = descText;
           top.appendChild(desc);
         }
 

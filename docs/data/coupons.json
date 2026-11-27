@@ -1,242 +1,258 @@
 {
-  "updated_at": "2026-11-27T17:55:51.952420+00:00",
-  "total": 31,
+  "updated_at": "2026-11-27T18:27:21.981370+00:00",
+  "total": 33,
   "sources": {
     "Cuponomia": 5,
-    "Promobit": 26
+    "Promobit": 28
   },
   "coupons": [
     {
       "code": "GARANTAJA",
       "source": "agregador",
       "origin_detail": "Cuponomia",
-      "description": "",
+      "description": "Promo Mercado Livre com 25% OFF aplicando cupom",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "25% OFF"
     },
     {
       "code": "ECONOMIZAML",
       "source": "agregador",
       "origin_detail": "Cuponomia",
-      "description": "",
+      "description": "30% OFF — Use cupom Mercado Livre e garanta 30% de desconto",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "30% OFF"
     },
     {
       "code": "DESCONTONAHORA",
       "source": "agregador",
       "origin_detail": "Cuponomia",
-      "description": "",
+      "description": "Seleção imperdível com 30% OFF utilizando cupom Mercado Livre",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "30% OFF"
     },
     {
       "code": "DESCONTOSMELI",
       "source": "agregador",
       "origin_detail": "Cuponomia",
-      "description": "",
+      "description": "Compre com cupom Mercado Livre e ganhe 10% OFF",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "10% OFF"
     },
     {
       "code": "PRECINHO30",
       "source": "agregador",
       "origin_detail": "Cuponomia",
-      "description": "",
+      "description": "Compre no Mercado Livre com 30% OFF usando cupom",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "30% OFF"
     },
     {
       "code": "MELIPROMOBIT",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "Cupom MELIPROMOBIT - Mercado Livre",
+      "description": "Use cupom Mercado Livre e tenha desconto de 12% OFF",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "12% OFF"
+    },
+    {
+      "code": "BLACKMELI",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "20% OFF em produtos selecionados com cupom Mercado Livre",
+      "min_purchase": null,
+      "discount_label": "20% OFF"
     },
     {
       "code": "SUPEROFF",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "Cupom SUPEROFF - Mercado Livre",
+      "description": "Mercado Livre: cupom de 25% OFF em produtos selecionados",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "25% OFF"
     },
     {
       "code": "VALEAGORA",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "Cupom VALEAGORA - Mercado Livre",
+      "description": "Mercado Livre: cupom de 30% OFF em produtos selecionados",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "30% OFF"
     },
     {
       "code": "TECHONOMELI",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "Cupom TECHONOMELI - Mercado Livre",
+      "description": "Use o cupom Mercado Livre e ganhe 18% OFF em Eletrônicos",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "18% OFF"
     },
     {
       "code": "BLACKVIPMELI",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "Cupom BLACKVIPMELI - Mercado Livre",
+      "description": "25% OFF em produtos selecionados com cupom Mercado Livre",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "25% OFF"
     },
     {
       "code": "RELAMPAGO",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "",
+      "description": "Cupom Mercado Livre: 20% OFF em produtos selecionados",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "20% OFF"
     },
     {
       "code": "PRECINHOBLACK",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "",
+      "description": "30% OFF em produtos selecionados com cupom Mercado Livre",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "30% OFF"
     },
     {
       "code": "HORABLACK",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "",
+      "description": "20% OFF em produtos selecionados com cupom Mercado Livre",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "20% OFF"
     },
     {
       "code": "CUIDADOML",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "",
+      "description": "Mercado Livre: cupom de 20% OFF em produtos selecionados",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "20% OFF"
     },
     {
       "code": "GARAGEMML",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "",
+      "description": "Use o cupom Mercado Livre e ganhe 25% OFF em Automotivo",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "25% OFF"
     },
     {
       "code": "TUDOPARAOBRA",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "",
+      "description": "25% OFF em Ferramentas e Construção com cupom Mercado Livre",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "25% OFF"
     },
     {
       "code": "CONECTAML",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "",
+      "description": "Cupom Mercado Livre: 12% OFF em Eletrônicos acima de R$ 599",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "12% OFF"
     },
     {
       "code": "PROMOHOJEPRACASA",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "",
+      "description": "Cupom de desconto Mercado Livre: 12% OFF em Eletrônicos",
       "min_purchase": null,
-      "discount_label": ""
-    },
-    {
-      "code": "SOHOJEBF",
-      "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "",
-      "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "12% OFF"
     },
     {
       "code": "RENOVACASA",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "",
+      "description": "Garanta 12% OFF em Eletrônicos com cupom Mercado Livre",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "12% OFF"
+    },
+    {
+      "code": "SOHOJEBF",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "Mercado Livre: cupom de 12% OFF em produtos selecionados",
+      "min_purchase": null,
+      "discount_label": "12% OFF"
     },
     {
       "code": "ELETRO300",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "",
+      "description": "Cupom Mercado Livre: 30% OFF acima de R$ 2.999 (até R$ 300) em Eletrônicos",
       "min_purchase": null,
-      "discount_label": ""
-    },
-    {
-      "code": "CORREBLACK",
-      "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "",
-      "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "30% OFF"
     },
     {
       "code": "GANHEBLACK",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "",
+      "description": "30% OFF em produtos selecionados com cupom Mercado Livre",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "30% OFF"
+    },
+    {
+      "code": "CORREBLACK",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "25% OFF em produtos selecionados com cupom Mercado Livre",
+      "min_purchase": null,
+      "discount_label": "25% OFF"
     },
     {
       "code": "CASA50",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "",
+      "description": "R$ 50 OFF em Casa e Decoração com cupom Mercado Livre",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "R$ 50 OFF"
     },
     {
       "code": "MOVEIS150",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "",
+      "description": "Garanta 15% OFF em Casa e Decoração com cupom Mercado Livre",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "15% OFF"
     },
     {
       "code": "ECONOMIZE",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "",
+      "description": "30% OFF em Esportes, Saúde e mais com cupom Mercado Livre",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "30% OFF"
     },
     {
       "code": "ELETRO2511",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "",
+      "description": "Use o cupom Mercado Livre e ganhe 15% OFF em Eletrônicos",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "15% OFF"
+    },
+    {
+      "code": "OBRAPROMOBIT",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "Cupom Mercado Livre: 20% OFF em selecionados acima de R$ 148",
+      "min_purchase": null,
+      "discount_label": "20% OFF"
     },
     {
       "code": "CUPONOMOVEIS",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "",
+      "description": "Cupom Mercado Livre: 15% OFF acima de R$ 1.000 (até R$ 150) em Casa e Decoração",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "15% OFF"
     },
     {
       "code": "BLACKDELUXO",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "",
+      "description": "Mercado Livre: cupom de 10% OFF em perfumes acima de R$500",
       "min_purchase": null,
-      "discount_label": ""
+      "discount_label": "10% OFF"
     },
     {
       "code": "30PROMOBIT",

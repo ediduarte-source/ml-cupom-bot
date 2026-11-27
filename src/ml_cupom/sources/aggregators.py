@@ -64,15 +64,38 @@ COUPON_SELECTORS: tuple[str, ...] = (
 )
 
 
+# Extrai rótulo curto de desconto (ex: "25% OFF", "R$ 50 OFF", "Frete Grátis")
+DISCOUNT_LABEL_RE = re.compile(
+    r"(?:at[eé]\s+)?\d{1,3}%\s*(?:OFF|de\s+desconto)"
+    r"|(?:at[eé]\s+)?R\$\s*\d{1,3}(?:\.\d{3})*(?:,\d{2})?\s*(?:OFF|de\s+desconto)?"
+    r"|Frete\s+Gr[aá]tis",
+    re.IGNORECASE,
+)
+
+
+def extract_discount_label(text: str) -> str:
+    """Extrai a porcentagem ou valor de desconto de uma descrição."""
+    if not text:
+        return ""
+    match = DISCOUNT_LABEL_RE.search(text)
+    if not match:
+        return ""
+    label = re.sub(r"\s+", " ", match.group(0)).strip()
+    label = re.sub(r"\bde desconto\b", "OFF", label, flags=re.IGNORECASE)
+    return label
+
+
 def extract_coupons_from_html(html: str, origin_name: str) -> list[Coupon]:
-    """Extrai candidatos a códigos de cupom a partir de HTML de um agregador."""
+    """Extrai candidatos a códigos de cupom e seus descontos a partir de HTML/JSON."""
     soup = BeautifulSoup(html, "html.parser")
     found: dict[str, Coupon] = {}
 
-    def _register(raw_code: str, description: str = "") -> None:
+    def _register(
+        raw_code: str,
+        description: str = "",
+        discount_label: str = "",
+    ) -> None:
         raw_stripped = raw_code.strip()
-        # Em agregadores, códigos reais aparecem em maiúsculas ou mistos com dígitos;
-        # rejeita palavras comuns totalmente minúsculas de CSS/JS.
         if raw_stripped.islower():
             return
         code = normalize_code(raw_stripped)
@@ -80,32 +103,55 @@ def extract_coupons_from_html(html: str, origin_name: str) -> list[Coupon]:
             return
         if not is_valid_coupon_code(code):
             return
-        # Exige ao menos uma letra para evitar IDs numéricos soltos em HTML
         if not any(ch.isalpha() for ch in code):
             return
-        if code not in found:
+
+        clean_desc = re.sub(r"\s+", " ", description).strip()[:160]
+        # Ignora cupons de outras lojas que aparecem na barra lateral de agregadores
+        desc_lower = clean_desc.lower()
+        other_stores = ("amazon", "shopee", "aliexpress", "magalu", "magazine luiza", "kabum", "shein")
+        if (
+            any(store in desc_lower for store in other_stores)
+            and "mercado livre" not in desc_lower
+            and "meli" not in desc_lower
+        ):
+            return
+
+        clean_discount = re.sub(r"\s+", " ", discount_label).strip()[:40]
+        if not clean_discount and clean_desc:
+            clean_discount = extract_discount_label(clean_desc)
+        if clean_discount and clean_desc and clean_discount.lower() not in clean_desc.lower():
+            clean_desc = f"{clean_discount} — {clean_desc}"[:160]
+        elif clean_discount and not clean_desc:
+            clean_desc = f"Desconto de {clean_discount}"
+
+        existing = found.get(code)
+        if existing is None:
             found[code] = Coupon(
                 code=code,
                 source=CouponSource.AGGREGATOR,
                 origin_detail=origin_name,
-                description=description.strip()[:140],
+                description=clean_desc,
+                discount_label=clean_discount,
             )
-
-    # 1. Atributos e elementos HTML explícitos de cupom
-    for selector in COUPON_SELECTORS:
-        for el in soup.select(selector):
-            for attr in (
-                "data-coupon-code",
-                "data-code",
-                "data-voucher-code",
-                "data-clipboard-text",
+        else:
+            # Enriquece o cupom já registrado caso a nova fonte traga desconto/descrição melhor
+            if clean_discount and not existing.discount_label:
+                existing.discount_label = clean_discount
+            if clean_desc and (
+                not existing.description
+                or (clean_discount and existing.discount_label not in existing.description)
+                or len(clean_desc) > len(existing.description)
             ):
-                val = el.get(attr)
-                if isinstance(val, str) and val.strip():
-                    _register(val)
-            text = el.get_text(" ", strip=True)
-            if text and len(text) <= 26 and " " not in text:
-                _register(text)
+                existing.description = clean_desc
+
+    # 1. __NEXT_DATA__ (Promobit e outros agregadores Next.js — traz título e desconto exatos)
+    next_data = soup.find("script", id="__NEXT_DATA__")
+    if next_data and next_data.string:
+        try:
+            _extract_from_json_object(json.loads(next_data.string), _register)
+        except Exception:
+            pass
 
     # 2. JSON-LD (Schema.org Offer / DiscountCode)
     for script in soup.find_all("script", type="application/ld+json"):
@@ -116,11 +162,31 @@ def extract_coupons_from_html(html: str, origin_name: str) -> list[Coupon]:
             continue
         _extract_from_json_object(payload, _register)
 
-    # 3. Chaves JSON explícitas no HTML/scripts embutidos
+    # 3. Atributos e elementos HTML explícitos de cupom (com leitura do título do card pai)
+    for selector in COUPON_SELECTORS:
+        for el in soup.select(selector):
+            card_desc = _extract_parent_card_title(el)
+            for attr in (
+                "data-coupon-code",
+                "data-code",
+                "data-voucher-code",
+                "data-clipboard-text",
+            ):
+                val = el.get(attr)
+                if isinstance(val, str) and val.strip():
+                    _register(val, description=card_desc)
+            text = el.get_text(" ", strip=True)
+            if text and len(text) <= 26 and " " not in text:
+                _register(text, description=card_desc)
+            else:
+                for m in VISIBLE_TEXT_CODE_PATTERN.finditer(text):
+                    _register(m.group(1), description=card_desc)
+
+    # 4. Chaves JSON explícitas no HTML/scripts embutidos
     for match in JSON_CODE_PATTERN.finditer(html):
         _register(match.group(1))
 
-    # 4. Padrões em texto visível (removendo scripts e estilos antes)
+    # 5. Padrões em texto visível (removendo scripts e estilos antes)
     for tag in soup(["script", "style", "noscript"]):
         tag.decompose()
     visible_text = soup.get_text(" ", strip=True)
@@ -130,13 +196,39 @@ def extract_coupons_from_html(html: str, origin_name: str) -> list[Coupon]:
     return list(found.values())
 
 
+def _extract_parent_card_title(el) -> str:
+    """Busca o título/descrição do card pai de um elemento de cupom (ex: Cuponomia)."""
+    parent = el.find_parent(["li", "article", "section"]) or el.parent
+    if parent is None:
+        return ""
+    for title_sel in ("h2", "h3", "h4", ".js-itemTitle", "[class*='title' i]"):
+        heading = parent.select_one(title_sel)
+        if heading:
+            txt = heading.get_text(" ", strip=True)
+            if txt:
+                return txt
+    return ""
+
+
 def _extract_from_json_object(obj: object, register_fn) -> None:
     if isinstance(obj, dict):
         for key in ("couponCode", "discountCode", "voucherCode", "code"):
             val = obj.get(key)
             if isinstance(val, str):
-                desc = str(obj.get("name") or obj.get("description") or "")
-                register_fn(val, desc)
+                desc = str(
+                    obj.get("couponTitle")
+                    or obj.get("description")
+                    or obj.get("title")
+                    or obj.get("name")
+                    or ""
+                )
+                discount = str(
+                    obj.get("couponDiscountShort")
+                    or obj.get("couponDiscount")
+                    or obj.get("couponDiscountValue")
+                    or ""
+                )
+                register_fn(val, desc, discount)
         for value in obj.values():
             _extract_from_json_object(value, register_fn)
     elif isinstance(obj, list):
