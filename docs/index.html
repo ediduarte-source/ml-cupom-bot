@@ -706,7 +706,50 @@
 
     .steps-box strong { color: #FFFFFF; }
 
+    .beta-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #091224;
+      background: linear-gradient(135deg, #FBBF24, #F59E0B);
+      padding: 3px 8px;
+      border-radius: 999px;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+
+    .beta-nav-tag {
+      position: absolute;
+      top: 2px;
+      right: 6px;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #091224;
+      background: #F59E0B;
+      padding: 1px 5px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+
+    .beta-warning {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+      color: #FDE68A;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .beta-warning strong { color: #FFFFFF; }
+
     .nav-btn {
+      position: relative;
       border: none;
       background: transparent;
       color: var(--muted);
@@ -938,6 +981,7 @@
         <span>Cupons</span>
       </button>
       <button class="nav-btn" id="openAutoBtn" type="button">
+        <span class="beta-nav-tag">TESTE</span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
         </svg>
@@ -963,8 +1007,12 @@
 
   <!-- Modal: Automático no Safari (iPhone / Android / PC) -->
   <dialog id="autoDialog">
-    <h2>⚡ Automático no Safari</h2>
+    <h2>⚡ Automático <span class="beta-pill">Em testes</span></h2>
     <p>Roda direto na sua conta logada do Mercado Livre no Safari (os cupons ativados sincronizam automaticamente com o app do ML).</p>
+
+    <div class="beta-warning">
+      <strong>⚠️ Recurso ainda em fase de testes:</strong> a automação pelo Safari é experimental e pode falhar ou exigir ajustes dependendo das atualizações do Mercado Livre. Para uso garantido no celular, copie o código na aba <strong>Cupons</strong> e cole direto no carrinho.
+    </div>
 
     <div class="steps-box">
       <strong>Configuração única (30 seg):</strong><br />
