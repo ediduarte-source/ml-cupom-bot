@@ -616,9 +616,44 @@
       max-width: 560px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
+
+    .auto-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .auto-card h3 {
+      margin: 0 0 5px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .auto-card p {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      color: var(--text-soft);
+      line-height: 1.4;
+    }
+
+    .steps-box {
+      background: rgba(255, 230, 0, 0.07);
+      border: 1px solid rgba(255, 230, 0, 0.22);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+      color: var(--text-soft);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .steps-box strong { color: #FFFFFF; }
 
     .nav-btn {
       border: none;
@@ -842,6 +877,12 @@
         </svg>
         <span>Cupons</span>
       </button>
+      <button class="nav-btn" id="openAutoBtn" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+        <span>Automático</span>
+      </button>
       <button class="nav-btn" id="openAddBtn" type="button">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="9" />
@@ -855,10 +896,42 @@
           <rect x="9" y="9" width="13" height="13" rx="2" />
           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
         </svg>
-        <span>Copiar Todos</span>
+        <span>Copiar</span>
       </button>
     </div>
   </nav>
+
+  <!-- Modal: Automático no Safari (iPhone / Android / PC) -->
+  <dialog id="autoDialog">
+    <h2>⚡ Automático no Safari</h2>
+    <p>Roda direto na sua conta logada do Mercado Livre no Safari (os cupons ativados sincronizam automaticamente com o app do ML).</p>
+
+    <div class="steps-box">
+      <strong>Configuração única (30 seg):</strong><br />
+      1. Toque em <strong>Copiar Script</strong> abaixo.<br />
+      2. No Safari, adicione qualquer página aos <strong>Favoritos</strong>.<br />
+      3. Vá em <strong>Favoritos → Editar</strong>, troque o endereço pelo script copiado e salve.<br />
+      4. Abra o Mercado Livre no Safari e toque nesse favorito!
+    </div>
+
+    <div class="auto-card">
+      <h3>1. Ativar Cupons Oficiais</h3>
+      <p>Abra <strong>mercadolivre.com.br/cupons</strong> no Safari e toque no favorito para ativar todos os cupons disponíveis na sua conta.</p>
+      <button class="btn-main cta-primary" id="copyOfficialBmBtn" type="button" style="width:100%;">
+        ⚡ Copiar Script (Cupons Oficiais)
+      </button>
+    </div>
+
+    <div class="auto-card">
+      <h3>2. Testar Cupons no Carrinho</h3>
+      <p>Abra o carrinho no Safari, toque em <strong>Inserir código do cupom</strong> e acione o favorito para testar os cupons de hoje automaticamente.</p>
+      <button class="btn-main btn-copy" id="copyCartBmBtn" type="button" style="width:100%;">
+        🛒 Copiar Script (Testar no Carrinho)
+      </button>
+    </div>
+
+    <button class="btn-main btn-go" id="closeAutoBtn" type="button" style="width:100%;">Fechar</button>
+  </dialog>
 
   <!-- Modal: Adicionar Cupom Manual -->
   <dialog id="addDialog">
@@ -1273,6 +1346,59 @@
       renderChips();
       renderList();
       showToast(`Cupom ${code} adicionado!`);
+    });
+
+    const autoDialog = document.getElementById("autoDialog");
+    document.getElementById("openAutoBtn").addEventListener("click", () => autoDialog.showModal());
+    document.getElementById("closeAutoBtn").addEventListener("click", () => autoDialog.close());
+
+    function buildOfficialBookmarklet() {
+      const fn = async () => {
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+        const hud = document.createElement("div");
+        hud.style.cssText = "position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:999999;background:#0F1F39;color:#FFE600;border:2px solid #FFE600;padding:12px 18px;border-radius:999px;font:700 13px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);";
+        hud.textContent = "Economiza by Edi: ativando cupons...";
+        document.body.appendChild(hud);
+        for (let i = 0; i < 4; i++) {
+          window.scrollBy(0, window.innerHeight * 0.85);
+          await sleep(600);
+        }
+        window.scrollTo(0, 0);
+        await sleep(400);
+        let count = 0;
+        const btns = [...document.querySelectorAll("button")].filter((b) => {
+          const t = (b.innerText || "").trim().toLowerCase();
+          return !b.disabled && /^(aplicar|ativar|quero o cupom|pegar cupom)$/.test(t);
+        });
+        for (const b of btns) {
+          try {
+            b.scrollIntoView({ behavior: "smooth", block: "center" });
+            b.click();
+            count++;
+            hud.textContent = `Economiza by Edi: ${count}/${btns.length} ativados`;
+            await sleep(850);
+          } catch {}
+        }
+        hud.textContent = count > 0 ? `✓ ${count} cupons oficiais ativados!` : "Nenhum cupom novo para ativar nesta tela.";
+        setTimeout(() => hud.remove(), 4500);
+      };
+      return `javascript:(${fn.toString()})();`;
+    }
+
+    function buildCartBookmarklet(codes) {
+      const codeList = JSON.stringify(codes);
+      const body = `async()=>{const codes=${codeList};const sleep=ms=>new Promise(r=>setTimeout(r,ms));const setVal=(el,v)=>{const d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set;d.call(el,v);el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));};const hud=document.createElement("div");hud.style.cssText="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:999999;background:#0F1F39;color:#fff;border:2px solid #FFE600;padding:12px 16px;border-radius:16px;font:700 13px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:90vw;text-align:center;";hud.textContent="Economiza by Edi: procurando campo...";document.body.appendChild(hud);const findInp=()=>[...document.querySelectorAll("input")].find(i=>{if(i.offsetParent===null)return false;if(i.id==="cb1-edit"||i.name==="as_word"||i.closest("header,nav"))return false;return !["hidden","checkbox","radio","number","search","submit","button"].includes(i.type);});let inp=findInp();if(!inp){const trig=[...document.querySelectorAll("button,a,span")].find(e=>/inserir.*cupom|adicionar.*cupom|usar.*cupom/i.test(e.innerText||""));if(trig){trig.click();await sleep(1200);inp=findInp();}}if(!inp){hud.textContent="Abra 'Inserir código do cupom' e toque no favorito novamente.";setTimeout(()=>hud.remove(),4000);return;}const ok=[];for(let i=0;i<codes.length;i++){const c=codes[i];inp=findInp();if(!inp)break;hud.textContent="Testando "+(i+1)+"/"+codes.length+": "+c;setVal(inp,c);await sleep(300);const btn=[...document.querySelectorAll("button")].find(b=>!b.disabled&&b.offsetParent!==null&&/^\\s*(inserir|aplicar)\\s*$/i.test(b.innerText||""));if(btn)btn.click();await sleep(1900);const txt=(document.body.innerText||"").toLowerCase();if(!/inválido|expirou|expirado|esgotado|mínimo|não se aplica|não encontrado/.test(txt)&&txt.includes(c.toLowerCase())){ok.push(c);hud.textContent="✓ Aplicado: "+c;break;}}hud.textContent=ok.length?"✓ Cupom aplicado: "+ok[0]:"Nenhum cupom desta lista aplicou no carrinho.";setTimeout(()=>hud.remove(),5000);}`;
+      return `javascript:(${body})();`;
+    }
+
+    document.getElementById("copyOfficialBmBtn").addEventListener("click", () => {
+      copyText(buildOfficialBookmarklet(), "Script de Cupons Oficiais copiado! Cole nos Favoritos do Safari.");
+    });
+
+    document.getElementById("copyCartBmBtn").addEventListener("click", () => {
+      const codes = getAllCoupons().slice(0, 35).map((c) => c.code);
+      if (!codes.length) return showToast("Aguarde carregar os cupons.");
+      copyText(buildCartBookmarklet(codes), `Script do Carrinho (${codes.length} cupons) copiado! Cole nos Favoritos do Safari.`);
     });
 
     const isStandalone = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
