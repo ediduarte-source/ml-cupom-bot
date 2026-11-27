@@ -43,6 +43,7 @@ AGGREGATOR_TARGETS: tuple[AggregatorTarget, ...] = (
     AggregatorTarget("TecMundo", "https://www.tecmundo.com.br/cupons/mercado-livre"),
     AggregatorTarget("CupomVálido", "https://www.cupomvalido.com.br/desconto/mercado-livre/"),
     AggregatorTarget("Pelando", "https://www.pelando.com.br/cupons-de-descontos/mercado-livre"),
+    AggregatorTarget("HardMOB Promoções", "https://www.hardmob.com.br/forums/407-Promocoes"),
 )
 
 # Padrões em JSON embutido (exige código estritamente em caixa alta alfanumérico)
