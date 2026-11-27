@@ -1,7 +1,7 @@
 {
   "name": "Economiza by Edi",
   "short_name": "Economiza",
-  "description": "Cupons atualizados do Mercado Livre a cada 30 minutos para economizar com 1 toque.",
+  "description": "Cupons atualizados do Mercado Livre a cada 5 minutos para economizar com 1 toque.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#091224",
