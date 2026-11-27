@@ -1,0 +1,258 @@
+{
+  "updated_at": "2026-11-27T17:55:51.952420+00:00",
+  "total": 31,
+  "sources": {
+    "Cuponomia": 5,
+    "Promobit": 26
+  },
+  "coupons": [
+    {
+      "code": "GARANTAJA",
+      "source": "agregador",
+      "origin_detail": "Cuponomia",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "ECONOMIZAML",
+      "source": "agregador",
+      "origin_detail": "Cuponomia",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "DESCONTONAHORA",
+      "source": "agregador",
+      "origin_detail": "Cuponomia",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "DESCONTOSMELI",
+      "source": "agregador",
+      "origin_detail": "Cuponomia",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "PRECINHO30",
+      "source": "agregador",
+      "origin_detail": "Cuponomia",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "MELIPROMOBIT",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "Cupom MELIPROMOBIT - Mercado Livre",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "SUPEROFF",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "Cupom SUPEROFF - Mercado Livre",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "VALEAGORA",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "Cupom VALEAGORA - Mercado Livre",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "TECHONOMELI",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "Cupom TECHONOMELI - Mercado Livre",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "BLACKVIPMELI",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "Cupom BLACKVIPMELI - Mercado Livre",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "RELAMPAGO",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "PRECINHOBLACK",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "HORABLACK",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "CUIDADOML",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "GARAGEMML",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "TUDOPARAOBRA",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "CONECTAML",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "PROMOHOJEPRACASA",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "SOHOJEBF",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "RENOVACASA",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "ELETRO300",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "CORREBLACK",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "GANHEBLACK",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "CASA50",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "MOVEIS150",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "ECONOMIZE",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "ELETRO2511",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "CUPONOMOVEIS",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "BLACKDELUXO",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "30PROMOBIT",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    },
+    {
+      "code": "MODA20",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "",
+      "min_purchase": null,
+      "discount_label": ""
+    }
+  ]
+}

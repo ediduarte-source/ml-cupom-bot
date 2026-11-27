@@ -1,0 +1,40 @@
+name: Atualizar Cupons PWA
+
+on:
+  schedule:
+    # Atualiza automaticamente a cada 3 horas
+    - cron: "0 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-coupons:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências leves de coleta
+        run: pip install httpx beautifulsoup4 rich
+
+      - name: Coletar cupons atualizados
+        run: python scripts/build_pwa_feed.py
+
+      - name: Salvar feed atualizado no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data/coupons.json
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração nos cupons."
+          else
+            git commit -m "chore: atualiza feed de cupons do Mercado Livre"
+            git push
+          fi
