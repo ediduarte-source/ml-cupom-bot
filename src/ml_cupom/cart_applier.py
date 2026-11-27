@@ -521,17 +521,75 @@ class CartCouponApplier:
 
         return None
 
+    async def _click_first_enabled(self, locator) -> str | None:
+        """Clica no primeiro elemento visível e habilitado de um locator e retorna seu texto."""
+        try:
+            count = min(await locator.count(), 10)
+        except Exception:
+            return None
+        for idx in range(count):
+            el = locator.nth(idx)
+            try:
+                if await el.is_visible(timeout=350) and await el.is_enabled(timeout=350):
+                    label = (await el.inner_text(timeout=350)).strip()
+                    await el.scroll_into_view_if_needed(timeout=1500)
+                    await el.click(timeout=2500)
+                    return label or "botão"
+            except Exception:
+                continue
+        return None
+
     async def _click_submit_coupon(self, input_loc) -> bool:
+        submit_name_re = re.compile(
+            r"^\s*(inserir|aplicar|adicionar|validar|usar|confirmar)\s*$",
+            re.IGNORECASE,
+        )
+        inserir_re = re.compile(r"^\s*inserir\s*$", re.IGNORECASE)
+
+        # 1. Procura o botão diretamente no mesmo formulário/contêiner do input
+        ancestor_xpaths = (
+            "xpath=ancestor::form[1]",
+            "xpath=ancestor::*[@role='dialog'][1]",
+            "xpath=ancestor::*[contains(@class,'modal')][1]",
+            "xpath=../..",
+            "xpath=../../..",
+        )
+        for xp in ancestor_xpaths:
+            try:
+                container = input_loc.locator(xp).first
+                if await container.count() == 0:
+                    continue
+                for candidate in (
+                    container.get_by_role("button", name=inserir_re),
+                    container.get_by_text(inserir_re),
+                    container.get_by_role("button", name=submit_name_re),
+                ):
+                    clicked = await self._click_first_enabled(candidate)
+                    if clicked:
+                        return True
+            except Exception:
+                continue
+
+        # 2. Procura globalmente por botão exato 'Inserir' nas abas/iframes ativos
+        for target in self._active_targets():
+            for candidate in (
+                target.get_by_role("button", name=inserir_re),
+                target.get_by_text(inserir_re),
+            ):
+                clicked = await self._click_first_enabled(candidate)
+                if clicked:
+                    return True
+
+        # 3. Seletores CSS tradicionais de fallback
         for target in self._active_targets():
             for selector in COUPON_SUBMIT_SELECTORS:
-                try:
-                    btn = target.locator(selector).first
-                    if await btn.is_visible(timeout=500) and not await btn.is_disabled():
-                        await btn.click(timeout=2500)
-                        return True
-                except Exception:
-                    continue
+                clicked = await self._click_first_enabled(target.locator(selector))
+                if clicked:
+                    return True
+
+        # 4. Último recurso: pressiona Enter no input
         try:
+            self.console.print("  [dim](botão 'Inserir' não localizado — enviando Enter)[/dim]")
             await input_loc.press("Enter")
             return True
         except Exception:
