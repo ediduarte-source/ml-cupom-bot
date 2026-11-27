@@ -377,16 +377,42 @@ class CartCouponApplier:
             targets.extend(p.frames)
         return targets
 
-    async def _locate_visible_input(self):
+    async def _is_forbidden_input(self, loc) -> bool:
+        """Garante que nunca vamos digitar na barra de busca do topo ou campo de quantidade."""
+        try:
+            return bool(
+                await loc.evaluate(
+                    """el => {
+                        if (!el) return true;
+                        const id = (el.id || '').toLowerCase();
+                        const name = (el.name || '').toLowerCase();
+                        const role = (el.getAttribute('role') || '').toLowerCase();
+                        const type = (el.type || '').toLowerCase();
+                        if (id === 'cb1-edit' || name === 'as_word' || role === 'combobox') return true;
+                        if (['hidden', 'checkbox', 'radio', 'number', 'search', 'submit', 'button'].includes(type)) return true;
+                        if (el.closest('header, nav, [role="banner"], [role="search"], .nav-header, .nav-search, form[action*="mercadolivre.com.br"]')) return true;
+                        const meta = [
+                            el.placeholder || '',
+                            el.getAttribute('aria-label') || '',
+                            el.className || '',
+                        ].join(' ').toLowerCase();
+                        return meta.includes('buscar') || meta.includes('search') || meta.includes('quantidade');
+                    }"""
+                )
+            )
+        except Exception:
+            return True
+
+    async def _locate_visible_input(self, allow_generic: bool = False):
         """Procura um campo de cupom visível na página principal, popups ou iframes."""
         targets = self._active_targets()
-        label_re = re.compile(r"cupom|c[oó]digo|digite", re.IGNORECASE)
+        label_re = re.compile(r"cupom|c[oó]digo", re.IGNORECASE)
 
         # 1. Prioriza um input que já esteja com foco (ex: clicado pelo usuário no modal)
         for target in targets:
             try:
                 focused = target.locator(f"{GENERIC_COUPON_INPUT_SELECTOR}:focus").first
-                if await focused.is_visible(timeout=250):
+                if await focused.is_visible(timeout=250) and not await self._is_forbidden_input(focused):
                     return focused
             except Exception:
                 continue
@@ -396,7 +422,7 @@ class CartCouponApplier:
             for selector in COUPON_INPUT_SELECTORS:
                 try:
                     loc = target.locator(selector).first
-                    if await loc.is_visible(timeout=350):
+                    if await loc.is_visible(timeout=350) and not await self._is_forbidden_input(loc):
                         return loc
                 except Exception:
                     continue
@@ -404,19 +430,26 @@ class CartCouponApplier:
             for getter in (target.get_by_label, target.get_by_placeholder):
                 try:
                     loc = getter(label_re).first
-                    if await loc.is_visible(timeout=350):
+                    if await loc.is_visible(timeout=350) and not await self._is_forbidden_input(loc):
                         return loc
                 except Exception:
                     continue
 
-        # 3. Fallback genérico: último input de texto visível que não seja busca/quantidade
+        if not allow_generic:
+            return None
+
+        # 3. Fallback genérico (apenas depois de abrir a janela de cupom)
         for target in targets:
             try:
                 candidates = target.locator(GENERIC_COUPON_INPUT_SELECTOR)
                 count = await candidates.count()
                 for idx in range(count - 1, -1, -1):
                     cand = candidates.nth(idx)
-                    if await cand.is_visible(timeout=300) and await cand.is_enabled(timeout=300):
+                    if (
+                        await cand.is_visible(timeout=300)
+                        and await cand.is_enabled(timeout=300)
+                        and not await self._is_forbidden_input(cand)
+                    ):
                         return cand
             except Exception:
                 continue
@@ -453,12 +486,14 @@ class CartCouponApplier:
 
     async def _find_or_open_coupon_input(self):
         """Encontra o input de cupom ou clica no botão que o exibe."""
-        loc = await self._locate_visible_input()
+        # Antes de clicar no botão de cupom, aceita apenas seletores explícitos de modal/cupom
+        loc = await self._locate_visible_input(allow_generic=False)
         if loc is not None:
             return loc
 
+        # Tenta clicar em "Inserir código do cupom" / "Cupons" para abrir a janela
         if await self._click_coupon_trigger():
-            loc = await self._locate_visible_input()
+            loc = await self._locate_visible_input(allow_generic=True)
             if loc is not None:
                 return loc
 
@@ -467,14 +502,14 @@ class CartCouponApplier:
         if not self._asked_manual_open:
             self._asked_manual_open = True
             self.console.print(
-                "\n[bold yellow]Não consegui abrir o campo de cupom automaticamente.[/bold yellow]\n"
+                "\n[bold yellow]Não consegui abrir a janela de cupom automaticamente.[/bold yellow]\n"
                 "1. Na janela do navegador, clique em [bold]'Cupons' / 'Inserir código do cupom'[/bold].\n"
                 "2. Clique [bold]dentro da caixinha de digitar o cupom[/bold] na janela que abrir.\n"
                 "3. Volte aqui e pressione [bold]ENTER[/bold] — o bot vai testar todos os cupons automaticamente."
             )
             await asyncio.to_thread(input, "\nPressione ENTER após clicar no campo de cupom... ")
             await asyncio.sleep(0.5)
-            return await self._locate_visible_input()
+            return await self._locate_visible_input(allow_generic=True)
 
         return None
 
