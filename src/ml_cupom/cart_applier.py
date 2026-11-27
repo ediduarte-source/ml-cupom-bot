@@ -68,6 +68,14 @@ COUPON_INPUT_SELECTORS: tuple[str, ...] = (
     "main input.andes-form-control__field:not([name='as_word']):not(.nav-search-input)",
 )
 
+# Fallback genérico: qualquer input de texto visível que NÃO seja a busca do topo nem quantidade
+GENERIC_COUPON_INPUT_SELECTOR = (
+    "input:not([type='hidden']):not([type='checkbox']):not([type='radio'])"
+    ":not([type='number']):not([type='search']):not([type='submit']):not([type='button'])"
+    ":not([name='as_word']):not(.nav-search-input):not([aria-label*='buscar' i])"
+    ":not([placeholder*='buscar' i]):not([aria-label*='quantidade' i])"
+)
+
 # Botão de confirmar aplicação do cupom
 COUPON_SUBMIT_SELECTORS: tuple[str, ...] = (
     "[data-testid='coupon-apply-button']",
@@ -75,9 +83,15 @@ COUPON_SUBMIT_SELECTORS: tuple[str, ...] = (
     ".andes-modal button:has-text('Aplicar')",
     "[role='dialog'] button:has-text('Aplicar')",
     ".andes-drawer button:has-text('Aplicar')",
+    ".andes-modal button:has-text('Adicionar')",
+    "[role='dialog'] button:has-text('Adicionar')",
+    ".andes-modal button:has-text('Usar')",
+    "[role='dialog'] button:has-text('Usar')",
     "button[type='submit']:has-text('Aplicar')",
     "button:has-text('Aplicar')",
+    "button:has-text('Adicionar')",
     "button:has-text('Validar')",
+    "button:has-text('Confirmar')",
 )
 
 # Botão para remover um cupom aplicado (para testar os demais no modo 'best')
@@ -354,16 +368,35 @@ class CartCouponApplier:
             message=error_msg or "Cupom não aplicável ao carrinho atual.",
         )
 
-    async def _locate_visible_input(self):
-        """Procura um campo de cupom visível na página principal ou em iframes."""
-        targets = [self.page, *self.page.frames]
-        label_re = re.compile(r"cupom|c[oó]digo", re.IGNORECASE)
+    def _active_targets(self):
+        """Retorna todas as abas abertas (priorizando a mais recente) e seus iframes."""
+        pages = list(reversed(self.page.context.pages)) if self.page.context else [self.page]
+        targets = []
+        for p in pages:
+            targets.append(p)
+            targets.extend(p.frames)
+        return targets
 
+    async def _locate_visible_input(self):
+        """Procura um campo de cupom visível na página principal, popups ou iframes."""
+        targets = self._active_targets()
+        label_re = re.compile(r"cupom|c[oó]digo|digite", re.IGNORECASE)
+
+        # 1. Prioriza um input que já esteja com foco (ex: clicado pelo usuário no modal)
+        for target in targets:
+            try:
+                focused = target.locator(f"{GENERIC_COUPON_INPUT_SELECTOR}:focus").first
+                if await focused.is_visible(timeout=250):
+                    return focused
+            except Exception:
+                continue
+
+        # 2. Seletores explícitos de cupom / modal / dialog
         for target in targets:
             for selector in COUPON_INPUT_SELECTORS:
                 try:
                     loc = target.locator(selector).first
-                    if await loc.is_visible(timeout=400):
+                    if await loc.is_visible(timeout=350):
                         return loc
                 except Exception:
                     continue
@@ -371,10 +404,23 @@ class CartCouponApplier:
             for getter in (target.get_by_label, target.get_by_placeholder):
                 try:
                     loc = getter(label_re).first
-                    if await loc.is_visible(timeout=400):
+                    if await loc.is_visible(timeout=350):
                         return loc
                 except Exception:
                     continue
+
+        # 3. Fallback genérico: último input de texto visível que não seja busca/quantidade
+        for target in targets:
+            try:
+                candidates = target.locator(GENERIC_COUPON_INPUT_SELECTOR)
+                count = await candidates.count()
+                for idx in range(count - 1, -1, -1):
+                    cand = candidates.nth(idx)
+                    if await cand.is_visible(timeout=300) and await cand.is_enabled(timeout=300):
+                        return cand
+            except Exception:
+                continue
+
         return None
 
     async def _click_coupon_trigger(self) -> bool:
@@ -385,7 +431,7 @@ class CartCouponApplier:
                 if await btn.is_visible(timeout=600):
                     await btn.scroll_into_view_if_needed(timeout=1500)
                     await btn.click(timeout=2500)
-                    await asyncio.sleep(1.2)
+                    await asyncio.sleep(1.5)
                     return True
             except Exception:
                 continue
@@ -393,13 +439,13 @@ class CartCouponApplier:
         # Fallback por texto em qualquer elemento clicável (span, div, a, button)
         try:
             text_loc = self.page.get_by_text(COUPON_TRIGGER_TEXT_RE)
-            count = min(await text_loc.count(), 6)
+            count = min(await text_loc.count(), 8)
             for idx in range(count):
                 el = text_loc.nth(idx)
                 if await el.is_visible(timeout=500):
                     await el.scroll_into_view_if_needed(timeout=1500)
                     await el.click(timeout=2500)
-                    await asyncio.sleep(1.2)
+                    await asyncio.sleep(1.5)
                     return True
         except Exception:
             pass
@@ -416,31 +462,32 @@ class CartCouponApplier:
             if loc is not None:
                 return loc
 
-        # Fallback interativo (uma única vez): permite ao usuário clicar no botão
-        # de cupom caso o Mercado Livre tenha alterado o layout ou movido para o checkout
+        # Fallback interativo (uma única vez): permite ao usuário abrir a janela de cupom
+        # e clicar dentro do campo de texto para o bot assumir a partir daí.
         if not self._asked_manual_open:
             self._asked_manual_open = True
             self.console.print(
-                "\n[bold yellow]Não encontrei o campo de cupom automaticamente.[/bold yellow]\n"
-                "Na janela do navegador, clique em [bold]'Inserir código do cupom'[/bold] "
-                "(ou avance até a tela onde aparece o campo de cupom) até o campo de digitar "
-                "ficar visível, e depois pressione [bold]ENTER[/bold] aqui."
+                "\n[bold yellow]Não consegui abrir o campo de cupom automaticamente.[/bold yellow]\n"
+                "1. Na janela do navegador, clique em [bold]'Cupons' / 'Inserir código do cupom'[/bold].\n"
+                "2. Clique [bold]dentro da caixinha de digitar o cupom[/bold] na janela que abrir.\n"
+                "3. Volte aqui e pressione [bold]ENTER[/bold] — o bot vai testar todos os cupons automaticamente."
             )
-            await asyncio.to_thread(input, "\nPressione ENTER quando o campo de cupom estiver visível... ")
+            await asyncio.to_thread(input, "\nPressione ENTER após clicar no campo de cupom... ")
             await asyncio.sleep(0.5)
             return await self._locate_visible_input()
 
         return None
 
     async def _click_submit_coupon(self, input_loc) -> bool:
-        for selector in COUPON_SUBMIT_SELECTORS:
-            try:
-                btn = self.page.locator(selector).first
-                if await btn.is_visible(timeout=800) and not await btn.is_disabled():
-                    await btn.click(timeout=2500)
-                    return True
-            except Exception:
-                continue
+        for target in self._active_targets():
+            for selector in COUPON_SUBMIT_SELECTORS:
+                try:
+                    btn = target.locator(selector).first
+                    if await btn.is_visible(timeout=500) and not await btn.is_disabled():
+                        await btn.click(timeout=2500)
+                        return True
+                except Exception:
+                    continue
         try:
             await input_loc.press("Enter")
             return True
