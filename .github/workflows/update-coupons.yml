@@ -2,8 +2,8 @@ name: Atualizar Cupons PWA
 
 on:
   schedule:
-    # Atualiza automaticamente a cada 3 horas
-    - cron: "0 */3 * * *"
+    # Atualiza automaticamente a cada 30 minutos
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
