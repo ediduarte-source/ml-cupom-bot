@@ -1,0 +1,5 @@
+# Lista manual de cupons do Mercado Livre (um código por linha)
+# Linhas iniciadas com # são ignoradas.
+# Exemplo:
+# MELI10
+# DESCONTO15

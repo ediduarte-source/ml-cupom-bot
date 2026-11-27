@@ -1,0 +1,433 @@
+"""Automação de teste e aplicação do melhor cupom no carrinho do Mercado Livre."""
+
+from __future__ import annotations
+
+import asyncio
+import re
+from typing import Literal
+
+from playwright.async_api import Page
+from rich.console import Console
+
+from .browser import wait_if_challenge_detected
+from .models import CartSummary, Coupon, CouponStatus, CouponTestResult
+from .utils import format_brl, parse_brl
+
+ML_CART_URL = "https://www.mercadolivre.com.br/gz/cart/v2"
+
+# Seletores resilientes para localizar o total do carrinho no Mercado Livre
+CART_TOTAL_SELECTORS: tuple[str, ...] = (
+    "[data-testid='summary-total-price']",
+    "[data-testid='total-price']",
+    ".summary-row--total .price-tag",
+    ".summary-total .andes-money-amount",
+    ".cart-summary__total .andes-money-amount",
+    "div:has(> span:has-text('Total')) .andes-money-amount",
+)
+
+# Botões/links que abrem o campo de inserção de cupom no carrinho do ML
+COUPON_TRIGGER_SELECTORS: tuple[str, ...] = (
+    "button:has-text('Inserir código do cupom')",
+    "a:has-text('Inserir código do cupom')",
+    "button:has-text('Adicionar cupom')",
+    "button:has-text('Usar cupom')",
+    "button:has-text('Cupom')",
+    "[data-testid='coupon-button']",
+    "[data-testid='add-coupon-button']",
+)
+
+# Campo de texto do código do cupom
+COUPON_INPUT_SELECTORS: tuple[str, ...] = (
+    "input[name*='coupon' i]",
+    "input[id*='coupon' i]",
+    "input[placeholder*='cupom' i]",
+    "input[placeholder*='código' i]",
+    "input[aria-label*='cupom' i]",
+    "[data-testid='coupon-input'] input",
+    ".andes-modal input[type='text']",
+)
+
+# Botão de confirmar aplicação do cupom
+COUPON_SUBMIT_SELECTORS: tuple[str, ...] = (
+    "[data-testid='coupon-apply-button']",
+    ".andes-modal button:has-text('Aplicar')",
+    "button[type='submit']:has-text('Aplicar')",
+    "button:has-text('Aplicar')",
+)
+
+# Botão para remover um cupom aplicado (para testar os demais no modo 'best')
+COUPON_REMOVE_SELECTORS: tuple[str, ...] = (
+    "[data-testid='remove-coupon-button']",
+    "button[aria-label*='remover cupom' i]",
+    "button:has-text('Remover cupom')",
+    "button:has-text('Excluir cupom')",
+    "[class*='coupon'] button:has-text('Remover')",
+    "[class*='coupon'] button:has-text('Excluir')",
+)
+
+ERROR_KEYWORDS: tuple[tuple[str, CouponStatus], ...] = (
+    ("expirado", CouponStatus.EXPIRED),
+    ("expirou", CouponStatus.EXPIRED),
+    ("esgotado", CouponStatus.EXPIRED),
+    ("mínimo", CouponStatus.NOT_ELIGIBLE),
+    ("minimo", CouponStatus.NOT_ELIGIBLE),
+    ("não se aplica", CouponStatus.NOT_ELIGIBLE),
+    ("não é válido para", CouponStatus.NOT_ELIGIBLE),
+    ("já utilizou", CouponStatus.NOT_ELIGIBLE),
+    ("já foi usado", CouponStatus.NOT_ELIGIBLE),
+    ("inválido", CouponStatus.INVALID),
+    ("invalido", CouponStatus.INVALID),
+    ("não existe", CouponStatus.INVALID),
+    ("não encontrado", CouponStatus.INVALID),
+)
+
+
+def classify_feedback_message(message: str) -> CouponStatus:
+    """Classifica uma mensagem de erro/retorno do campo de cupom do ML."""
+    lower = message.lower()
+    for keyword, status in ERROR_KEYWORDS:
+        if keyword in lower:
+            return status
+    return CouponStatus.INVALID
+
+
+def select_best_result(results: list[CouponTestResult]) -> CouponTestResult | None:
+    """Seleciona o cupom válido que proporcionou o maior desconto em R$."""
+    valid = [r for r in results if r.is_valid]
+    if not valid:
+        return None
+    return max(valid, key=lambda r: (r.discount_amount, -(r.total_after or 0.0)))
+
+
+class CartCouponApplier:
+    """Controla a interação com o carrinho do Mercado Livre via Playwright."""
+
+    def __init__(
+        self,
+        page: Page,
+        console: Console,
+        delay_seconds: float = 2.0,
+    ) -> None:
+        self.page = page
+        self.console = console
+        self.delay_seconds = max(0.5, delay_seconds)
+
+    async def open_cart(self) -> None:
+        self.console.print("[cyan]Abrindo o carrinho do Mercado Livre...[/cyan]")
+        await self.page.goto(ML_CART_URL, wait_until="domcontentloaded", timeout=30000)
+        await asyncio.sleep(2.0)
+        await wait_if_challenge_detected(self.page, self.console)
+
+    async def is_cart_empty(self) -> bool:
+        try:
+            body_text = (await self.page.inner_text("body", timeout=3000)).lower()
+        except Exception:
+            return False
+        empty_hints = (
+            "seu carrinho está vazio",
+            "monte um carrinho de compras",
+            "você ainda não adicionou produtos",
+        )
+        return any(hint in body_text for hint in empty_hints)
+
+    async def read_cart_total(self) -> float | None:
+        """Lê o valor total atual do carrinho em reais (BRL)."""
+        for selector in CART_TOTAL_SELECTORS:
+            try:
+                loc = self.page.locator(selector).first
+                if await loc.is_visible(timeout=1200):
+                    text = await loc.inner_text(timeout=1200)
+                    value = parse_brl(text)
+                    if value is not None:
+                        return value
+            except Exception:
+                continue
+
+        # Fallback: busca no texto do resumo por "Total ... R$ X,XX"
+        try:
+            body_text = await self.page.inner_text("body", timeout=2500)
+            match = re.search(
+                r"Total\s*(?:\n|\s)*R\$\s*([\d\.,]+)", body_text, re.IGNORECASE
+            )
+            if match:
+                return parse_brl(f"R$ {match.group(1)}")
+        except Exception:
+            pass
+        return None
+
+    async def apply_all_and_pick_best(
+        self,
+        coupons: list[Coupon],
+        mode: Literal["best", "first"] = "best",
+        activated_official_count: int = 0,
+    ) -> CartSummary:
+        """Testa os cupons no carrinho e mantém aplicado o melhor desconto."""
+        await self.open_cart()
+
+        if await self.is_cart_empty():
+            self.console.print(
+                "[bold red]Seu carrinho está vazio![/bold red] "
+                "Adicione ao menos um produto ao carrinho do Mercado Livre e tente novamente."
+            )
+            return CartSummary(
+                initial_total=0.0,
+                final_total=0.0,
+                best_coupon=None,
+                results=[],
+                activated_official_count=activated_official_count,
+            )
+
+        # Se já houver um cupom aplicado no carrinho antes de começar, lê o total inicial
+        initial_total = await self.read_cart_total() or 0.0
+        self.console.print(
+            f"[bold]Total inicial do carrinho:[/bold] {format_brl(initial_total)}"
+        )
+
+        results: list[CouponTestResult] = []
+
+        for idx, coupon in enumerate(coupons, start=1):
+            self.console.print(
+                f"[{idx}/{len(coupons)}] Testando cupom [bold cyan]{coupon.code}[/bold cyan] "
+                f"[dim]({coupon.source.value})[/dim]..."
+            )
+            result = await self._try_single_coupon(coupon, baseline_total=initial_total)
+            results.append(result)
+
+            if result.is_valid:
+                self.console.print(
+                    f"  [bold green]✓ Válido![/bold green] Desconto: "
+                    f"[green]{format_brl(result.discount_amount)}[/green] "
+                    f"(Novo total: {format_brl(result.total_after)})"
+                )
+                if mode == "first":
+                    break
+                # No modo 'best', remove para testar os próximos com a mesma base
+                if idx < len(coupons):
+                    await self._remove_applied_coupon()
+                    await asyncio.sleep(self.delay_seconds)
+            else:
+                self.console.print(
+                    f"  [dim]✗ {result.status.value}: {result.message or 'não aplicável'}[/dim]"
+                )
+                await asyncio.sleep(self.delay_seconds)
+
+        best = select_best_result(results)
+
+        # No modo 'best', reaplica o melhor cupom caso ele tenha sido removido durante os testes
+        if best is not None and mode == "best":
+            current_total = await self.read_cart_total()
+            if current_total is None or best.total_after is None or abs(current_total - best.total_after) > 0.01:
+                self.console.print(
+                    f"\n[bold green]Reaplicando o melhor cupom encontrado: "
+                    f"{best.code} (economia de {format_brl(best.discount_amount)})...[/bold green]"
+                )
+                await self._remove_applied_coupon()
+                await asyncio.sleep(1.0)
+                await self._try_single_coupon(
+                    Coupon(code=best.code, source=best.source),
+                    baseline_total=initial_total,
+                )
+
+        final_total = await self.read_cart_total()
+        if final_total is None:
+            final_total = best.total_after if best and best.total_after is not None else initial_total
+
+        return CartSummary(
+            initial_total=initial_total,
+            final_total=final_total,
+            best_coupon=best,
+            results=results,
+            activated_official_count=activated_official_count,
+        )
+
+    async def _try_single_coupon(
+        self,
+        coupon: Coupon,
+        baseline_total: float,
+    ) -> CouponTestResult:
+        """Tenta inserir e aplicar um único código de cupom na interface do carrinho."""
+        await wait_if_challenge_detected(self.page, self.console)
+
+        total_before = await self.read_cart_total() or baseline_total
+
+        input_loc = await self._find_or_open_coupon_input()
+        if input_loc is None:
+            return CouponTestResult(
+                code=coupon.code,
+                source=coupon.source,
+                status=CouponStatus.ERROR,
+                total_before=total_before,
+                total_after=total_before,
+                message="Campo de cupom não encontrado na página do carrinho.",
+            )
+
+        try:
+            await input_loc.fill("")
+            await input_loc.fill(coupon.code)
+        except Exception as exc:
+            return CouponTestResult(
+                code=coupon.code,
+                source=coupon.source,
+                status=CouponStatus.ERROR,
+                total_before=total_before,
+                total_after=total_before,
+                message=f"Falha ao preencher código: {exc}",
+            )
+
+        submitted = await self._click_submit_coupon(input_loc)
+        if not submitted:
+            return CouponTestResult(
+                code=coupon.code,
+                source=coupon.source,
+                status=CouponStatus.ERROR,
+                total_before=total_before,
+                total_after=total_before,
+                message="Botão 'Aplicar' não encontrado.",
+            )
+
+        await asyncio.sleep(2.0)
+        await wait_if_challenge_detected(self.page, self.console)
+
+        # Verifica se apareceu mensagem de erro no formulário/modal
+        error_msg = await self._read_coupon_feedback_error()
+        total_after = await self.read_cart_total()
+
+        if total_after is not None and total_before > 0 and total_after < total_before - 0.009:
+            discount = round(total_before - total_after, 2)
+            return CouponTestResult(
+                code=coupon.code,
+                source=coupon.source,
+                status=CouponStatus.APPLIED,
+                discount_amount=discount,
+                total_before=total_before,
+                total_after=total_after,
+                message="Cupom aplicado com sucesso.",
+            )
+
+        # Mesmo que o total não tenha mudado (ex: frete grátis ou cupom de cashback),
+        # verifica se há indicador explícito de cupom aplicado sem erro
+        if not error_msg and await self._has_applied_coupon_badge(coupon.code):
+            return CouponTestResult(
+                code=coupon.code,
+                source=coupon.source,
+                status=CouponStatus.APPLIED,
+                discount_amount=0.0,
+                total_before=total_before,
+                total_after=total_after or total_before,
+                message="Cupom aplicado (desconto em frete ou benefício especial).",
+            )
+
+        # Fecha eventual modal aberto antes de seguir para o próximo cupom
+        await self._dismiss_modal_if_open()
+
+        status = classify_feedback_message(error_msg) if error_msg else CouponStatus.INVALID
+        return CouponTestResult(
+            code=coupon.code,
+            source=coupon.source,
+            status=status,
+            discount_amount=0.0,
+            total_before=total_before,
+            total_after=total_after or total_before,
+            message=error_msg or "Cupom não aplicável ao carrinho atual.",
+        )
+
+    async def _find_or_open_coupon_input(self):
+        """Encontra o input de cupom ou clica no botão que o exibe."""
+        for selector in COUPON_INPUT_SELECTORS:
+            try:
+                loc = self.page.locator(selector).first
+                if await loc.is_visible(timeout=600):
+                    return loc
+            except Exception:
+                continue
+
+        for trigger in COUPON_TRIGGER_SELECTORS:
+            try:
+                btn = self.page.locator(trigger).first
+                if await btn.is_visible(timeout=800):
+                    await btn.click(timeout=2500)
+                    await asyncio.sleep(0.8)
+                    break
+            except Exception:
+                continue
+
+        for selector in COUPON_INPUT_SELECTORS:
+            try:
+                loc = self.page.locator(selector).first
+                if await loc.is_visible(timeout=1500):
+                    return loc
+            except Exception:
+                continue
+        return None
+
+    async def _click_submit_coupon(self, input_loc) -> bool:
+        for selector in COUPON_SUBMIT_SELECTORS:
+            try:
+                btn = self.page.locator(selector).first
+                if await btn.is_visible(timeout=800) and not await btn.is_disabled():
+                    await btn.click(timeout=2500)
+                    return True
+            except Exception:
+                continue
+        try:
+            await input_loc.press("Enter")
+            return True
+        except Exception:
+            return False
+
+    async def _read_coupon_feedback_error(self) -> str:
+        error_selectors = (
+            ".andes-form-control__message",
+            "[role='alert']",
+            ".andes-snackbar",
+            "[class*='coupon'] [class*='error']",
+            "[class*='coupon'] [class*='helper']",
+        )
+        for selector in error_selectors:
+            try:
+                loc = self.page.locator(selector).first
+                if await loc.is_visible(timeout=700):
+                    text = (await loc.inner_text(timeout=700)).strip()
+                    if text:
+                        return text
+            except Exception:
+                continue
+        return ""
+
+    async def _has_applied_coupon_badge(self, code: str) -> bool:
+        try:
+            body_text = (await self.page.inner_text("body", timeout=1500)).upper()
+            return code.upper() in body_text and (
+                "CUPOM APLICADO" in body_text
+                or "REMOVER CUPOM" in body_text
+                or "DESCONTO" in body_text
+            )
+        except Exception:
+            return False
+
+    async def _remove_applied_coupon(self) -> None:
+        for selector in COUPON_REMOVE_SELECTORS:
+            try:
+                btn = self.page.locator(selector).first
+                if await btn.is_visible(timeout=800):
+                    await btn.click(timeout=2000)
+                    await asyncio.sleep(1.0)
+                    return
+            except Exception:
+                continue
+
+    async def _dismiss_modal_if_open(self) -> None:
+        close_selectors = (
+            ".andes-modal__close-button",
+            "button[aria-label='Fechar']",
+            "button[aria-label='Close']",
+        )
+        for selector in close_selectors:
+            try:
+                btn = self.page.locator(selector).first
+                if await btn.is_visible(timeout=400):
+                    await btn.click(timeout=1500)
+                    await asyncio.sleep(0.3)
+                    return
+            except Exception:
+                continue

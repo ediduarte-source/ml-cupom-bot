@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.browser-profile/
+cupons_encontrados.json
+resultados.json
+.DS_Store
