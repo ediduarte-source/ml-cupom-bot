@@ -25,34 +25,59 @@ CART_TOTAL_SELECTORS: tuple[str, ...] = (
     "div:has(> span:has-text('Total')) .andes-money-amount",
 )
 
-# Botões/links que abrem o campo de inserção de cupom no carrinho do ML
+# Botões/links/elementos que abrem o campo de inserção de cupom no carrinho do ML
 COUPON_TRIGGER_SELECTORS: tuple[str, ...] = (
-    "button:has-text('Inserir código do cupom')",
-    "a:has-text('Inserir código do cupom')",
-    "button:has-text('Adicionar cupom')",
-    "button:has-text('Usar cupom')",
-    "button:has-text('Cupom')",
     "[data-testid='coupon-button']",
     "[data-testid='add-coupon-button']",
+    "[data-testid*='coupon' i]",
+    "button:has-text('Inserir código do cupom')",
+    "a:has-text('Inserir código do cupom')",
+    "span:has-text('Inserir código do cupom')",
+    "button:has-text('Inserir cupom')",
+    "a:has-text('Inserir cupom')",
+    "button:has-text('Adicionar cupom')",
+    "a:has-text('Adicionar cupom')",
+    "button:has-text('Usar cupom')",
+    "a:has-text('Usar cupom')",
+    "button:has-text('Tenho um cupom')",
+    "a:has-text('Tenho um cupom')",
+    "button:has-text('Cupons')",
+    "a:has-text('Cupons')",
+    "button:has-text('Cupom')",
+    "a:has-text('Cupom')",
 )
 
-# Campo de texto do código do cupom
+COUPON_TRIGGER_TEXT_RE = re.compile(
+    r"(?:inserir|adicionar|usar|aplicar|tenho).{0,20}cupom|c[oó]digo do cupom|^cupons?$",
+    re.IGNORECASE,
+)
+
+# Campo de texto do código do cupom (exclui a barra de busca superior do ML: as_word / nav-search-input)
 COUPON_INPUT_SELECTORS: tuple[str, ...] = (
     "input[name*='coupon' i]",
     "input[id*='coupon' i]",
     "input[placeholder*='cupom' i]",
     "input[placeholder*='código' i]",
     "input[aria-label*='cupom' i]",
-    "[data-testid='coupon-input'] input",
-    ".andes-modal input[type='text']",
+    "input[aria-label*='código' i]",
+    "[data-testid*='coupon' i] input",
+    ".andes-modal input:not([type='hidden']):not([type='checkbox']):not([type='radio'])",
+    "[role='dialog'] input:not([type='hidden']):not([type='checkbox']):not([type='radio'])",
+    ".andes-drawer input:not([type='hidden']):not([type='checkbox']):not([type='radio'])",
+    "[class*='coupon' i] input:not([type='hidden']):not([type='checkbox']):not([type='radio'])",
+    "main input.andes-form-control__field:not([name='as_word']):not(.nav-search-input)",
 )
 
 # Botão de confirmar aplicação do cupom
 COUPON_SUBMIT_SELECTORS: tuple[str, ...] = (
     "[data-testid='coupon-apply-button']",
+    "[data-testid*='coupon' i] button:has-text('Aplicar')",
     ".andes-modal button:has-text('Aplicar')",
+    "[role='dialog'] button:has-text('Aplicar')",
+    ".andes-drawer button:has-text('Aplicar')",
     "button[type='submit']:has-text('Aplicar')",
     "button:has-text('Aplicar')",
+    "button:has-text('Validar')",
 )
 
 # Botão para remover um cupom aplicado (para testar os demais no modo 'best')
@@ -111,6 +136,7 @@ class CartCouponApplier:
         self.page = page
         self.console = console
         self.delay_seconds = max(0.5, delay_seconds)
+        self._asked_manual_open = False
 
     async def open_cart(self) -> None:
         self.console.print("[cyan]Abrindo o carrinho do Mercado Livre...[/cyan]")
@@ -317,9 +343,6 @@ class CartCouponApplier:
                 message="Cupom aplicado (desconto em frete ou benefício especial).",
             )
 
-        # Fecha eventual modal aberto antes de seguir para o próximo cupom
-        await self._dismiss_modal_if_open()
-
         status = classify_feedback_message(error_msg) if error_msg else CouponStatus.INVALID
         return CouponTestResult(
             code=coupon.code,
@@ -331,33 +354,82 @@ class CartCouponApplier:
             message=error_msg or "Cupom não aplicável ao carrinho atual.",
         )
 
-    async def _find_or_open_coupon_input(self):
-        """Encontra o input de cupom ou clica no botão que o exibe."""
-        for selector in COUPON_INPUT_SELECTORS:
-            try:
-                loc = self.page.locator(selector).first
-                if await loc.is_visible(timeout=600):
-                    return loc
-            except Exception:
-                continue
+    async def _locate_visible_input(self):
+        """Procura um campo de cupom visível na página principal ou em iframes."""
+        targets = [self.page, *self.page.frames]
+        label_re = re.compile(r"cupom|c[oó]digo", re.IGNORECASE)
 
+        for target in targets:
+            for selector in COUPON_INPUT_SELECTORS:
+                try:
+                    loc = target.locator(selector).first
+                    if await loc.is_visible(timeout=400):
+                        return loc
+                except Exception:
+                    continue
+
+            for getter in (target.get_by_label, target.get_by_placeholder):
+                try:
+                    loc = getter(label_re).first
+                    if await loc.is_visible(timeout=400):
+                        return loc
+                except Exception:
+                    continue
+        return None
+
+    async def _click_coupon_trigger(self) -> bool:
+        """Tenta clicar no botão/link que abre o campo de cupom."""
         for trigger in COUPON_TRIGGER_SELECTORS:
             try:
                 btn = self.page.locator(trigger).first
-                if await btn.is_visible(timeout=800):
+                if await btn.is_visible(timeout=600):
+                    await btn.scroll_into_view_if_needed(timeout=1500)
                     await btn.click(timeout=2500)
-                    await asyncio.sleep(0.8)
-                    break
+                    await asyncio.sleep(1.2)
+                    return True
             except Exception:
                 continue
 
-        for selector in COUPON_INPUT_SELECTORS:
-            try:
-                loc = self.page.locator(selector).first
-                if await loc.is_visible(timeout=1500):
-                    return loc
-            except Exception:
-                continue
+        # Fallback por texto em qualquer elemento clicável (span, div, a, button)
+        try:
+            text_loc = self.page.get_by_text(COUPON_TRIGGER_TEXT_RE)
+            count = min(await text_loc.count(), 6)
+            for idx in range(count):
+                el = text_loc.nth(idx)
+                if await el.is_visible(timeout=500):
+                    await el.scroll_into_view_if_needed(timeout=1500)
+                    await el.click(timeout=2500)
+                    await asyncio.sleep(1.2)
+                    return True
+        except Exception:
+            pass
+        return False
+
+    async def _find_or_open_coupon_input(self):
+        """Encontra o input de cupom ou clica no botão que o exibe."""
+        loc = await self._locate_visible_input()
+        if loc is not None:
+            return loc
+
+        if await self._click_coupon_trigger():
+            loc = await self._locate_visible_input()
+            if loc is not None:
+                return loc
+
+        # Fallback interativo (uma única vez): permite ao usuário clicar no botão
+        # de cupom caso o Mercado Livre tenha alterado o layout ou movido para o checkout
+        if not self._asked_manual_open:
+            self._asked_manual_open = True
+            self.console.print(
+                "\n[bold yellow]Não encontrei o campo de cupom automaticamente.[/bold yellow]\n"
+                "Na janela do navegador, clique em [bold]'Inserir código do cupom'[/bold] "
+                "(ou avance até a tela onde aparece o campo de cupom) até o campo de digitar "
+                "ficar visível, e depois pressione [bold]ENTER[/bold] aqui."
+            )
+            await asyncio.to_thread(input, "\nPressione ENTER quando o campo de cupom estiver visível... ")
+            await asyncio.sleep(0.5)
+            return await self._locate_visible_input()
+
         return None
 
     async def _click_submit_coupon(self, input_loc) -> bool:
