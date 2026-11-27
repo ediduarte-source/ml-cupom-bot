@@ -32,10 +32,16 @@ class AggregatorTarget:
 
 
 AGGREGATOR_TARGETS: tuple[AggregatorTarget, ...] = (
+    AggregatorTarget("Promobit", "https://www.promobit.com.br/cupons/loja/mercado-livre/"),
     AggregatorTarget("Cuponomia", "https://www.cuponomia.com.br/desconto/mercado-livre"),
+    AggregatorTarget("Descontos Top", "https://descontostop.com.br/loja/cupom-desconto-mercado-livre/"),
+    AggregatorTarget("PegaDesconto", "https://pegadesconto.com.br/cupom-de-desconto/mercado-livre/"),
+    AggregatorTarget("Picodi", "https://www.picodi.com/br/mercado-livre"),
+    AggregatorTarget("Melhor Comprar", "https://www.melhorcomprar.com.br/cupom-desconto/mercado-livre"),
     AggregatorTarget("Méliuz", "https://www.meliuz.com.br/desconto/cupom-mercado-livre"),
     AggregatorTarget("Cuponation", "https://www.cuponation.com.br/cupom-de-desconto-mercado-livre"),
-    AggregatorTarget("Promobit", "https://www.promobit.com.br/cupons/loja/mercado-livre/"),
+    AggregatorTarget("TecMundo", "https://www.tecmundo.com.br/cupons/mercado-livre"),
+    AggregatorTarget("CupomVálido", "https://www.cupomvalido.com.br/desconto/mercado-livre/"),
     AggregatorTarget("Pelando", "https://www.pelando.com.br/cupons-de-descontos/mercado-livre"),
 )
 
@@ -197,16 +203,20 @@ def extract_coupons_from_html(html: str, origin_name: str) -> list[Coupon]:
 
 
 def _extract_parent_card_title(el) -> str:
-    """Busca o título/descrição do card pai de um elemento de cupom (ex: Cuponomia)."""
-    parent = el.find_parent(["li", "article", "section"]) or el.parent
-    if parent is None:
-        return ""
-    for title_sel in ("h2", "h3", "h4", ".js-itemTitle", "[class*='title' i]"):
-        heading = parent.select_one(title_sel)
-        if heading:
-            txt = heading.get_text(" ", strip=True)
-            if txt:
-                return txt
+    """Busca o título/descrição do card pai mais próximo de um elemento de cupom."""
+    node = el.parent
+    for _ in range(5):
+        if node is None or getattr(node, "name", None) in ("body", "html", "[document]"):
+            break
+        for title_sel in ("h2", "h3", "h4", ".js-itemTitle", "[class*='title' i]"):
+            heading = node.select_one(title_sel)
+            if heading:
+                txt = heading.get_text(" ", strip=True)
+                if txt and len(txt) <= 180:
+                    return txt
+        if getattr(node, "name", None) in ("li", "article"):
+            break
+        node = node.parent
     return ""
 
 
