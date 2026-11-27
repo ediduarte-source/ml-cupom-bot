@@ -355,18 +355,43 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
       margin: 10px 2px 12px;
       font-size: 12.5px;
       color: var(--muted);
       font-weight: 600;
     }
 
+    .list-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23FFE600' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 9px center;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 26px 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .sort-select:focus { border-color: var(--gold); }
+
     .text-btn {
       background: none;
       border: none;
       color: var(--gold);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       padding: 4px 0;
@@ -887,7 +912,16 @@
   <main class="container">
     <div class="list-meta">
       <span id="countLabel">Carregando...</span>
-      <button class="text-btn" id="resetStatusBtn" type="button">Limpar marcações</button>
+      <div class="list-meta-right">
+        <select id="sortSelect" class="sort-select" aria-label="Ordenar cupons">
+          <option value="recent">Mais recentes</option>
+          <option value="discount_pct">Maior % OFF</option>
+          <option value="discount_brl">Maior R$ OFF</option>
+          <option value="oldest">Mais antigos</option>
+          <option value="az">Código (A → Z)</option>
+        </select>
+        <button class="text-btn" id="resetStatusBtn" type="button">Limpar</button>
+      </div>
     </div>
     <div class="coupon-list" id="couponList">
       <div class="empty-state">Buscando cupons atualizados do Mercado Livre...</div>
@@ -1143,6 +1177,39 @@
       }
     }
 
+    const SORT_KEY = "economiza_sort_v1";
+    let sortMode = localStorage.getItem(SORT_KEY) || "recent";
+    const sortSelectEl = document.getElementById("sortSelect");
+    sortSelectEl.value = sortMode;
+    sortSelectEl.addEventListener("change", () => {
+      sortMode = sortSelectEl.value;
+      try { localStorage.setItem(SORT_KEY, sortMode); } catch {}
+      renderList();
+    });
+
+    function extractPctValue(c) {
+      const txt = `${c.discount_label || ""} ${c.description || ""}`;
+      const m = txt.match(/(\d{1,3})\s*%/);
+      return m ? parseInt(m[1], 10) : 0;
+    }
+
+    function extractBrlValue(c) {
+      const txt = `${c.discount_label || ""} ${c.description || ""}`;
+      const matches = [...txt.matchAll(/R\$\s*(\d{1,3}(?:\.\d{3})*(?:,\d{2})?|\d+)/gi)];
+      if (!matches.length) return 0;
+      // Prioriza o valor no discount_label; se não houver, usa o menor valor R$ (evita pegar valor mínimo alto quando há 'até R$ 300')
+      const labelMatch = (c.discount_label || "").match(/R\$\s*(\d{1,3}(?:\.\d{3})*(?:,\d{2})?|\d+)/i);
+      if (labelMatch) return parseAmount(labelMatch[1]);
+      const upToMatch = txt.match(/at[eé]\s*R\$\s*(\d{1,3}(?:\.\d{3})*(?:,\d{2})?|\d+)/i);
+      if (upToMatch) return parseAmount(upToMatch[1]);
+      return parseAmount(matches[0][1]);
+    }
+
+    function couponTimestamp(c) {
+      const t = new Date(c.first_seen_at || c.published_at || 0).getTime();
+      return isNaN(t) ? 0 : t;
+    }
+
     function getFilteredCoupons() {
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const items = getAllCoupons().filter((c) => {
@@ -1150,19 +1217,45 @@
         const st = statusMap[c.code]?.state;
         if (activeFilter === "Funcionaram" && st !== "ok") return false;
         if (activeFilter !== "Todos" && activeFilter !== "Funcionaram" && origin !== activeFilter) return false;
-        if (query && !c.code.toLowerCase().includes(query) && !(c.description || "").toLowerCase().includes(query)) {
+        if (
+          query &&
+          !c.code.toLowerCase().includes(query) &&
+          !(c.description || "").toLowerCase().includes(query) &&
+          !(c.discount_label || "").toLowerCase().includes(query)
+        ) {
           return false;
         }
         return true;
       });
 
-      const rank = (code) => {
+      const statusRank = (code) => {
         const st = statusMap[code]?.state;
         if (st === "ok") return 0;
         if (st === "fail") return 2;
         return 1;
       };
-      items.sort((a, b) => rank(a.code) - rank(b.code));
+
+      items.sort((a, b) => {
+        const sr = statusRank(a.code) - statusRank(b.code);
+        if (sr !== 0) return sr;
+
+        if (sortMode === "recent") {
+          return couponTimestamp(b) - couponTimestamp(a);
+        }
+        if (sortMode === "oldest") {
+          return couponTimestamp(a) - couponTimestamp(b);
+        }
+        if (sortMode === "discount_pct") {
+          return extractPctValue(b) - extractPctValue(a) || couponTimestamp(b) - couponTimestamp(a);
+        }
+        if (sortMode === "discount_brl") {
+          return extractBrlValue(b) - extractBrlValue(a) || couponTimestamp(b) - couponTimestamp(a);
+        }
+        if (sortMode === "az") {
+          return a.code.localeCompare(b.code);
+        }
+        return 0;
+      });
       return items;
     }
 
