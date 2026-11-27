@@ -75,9 +75,15 @@ GENERIC_COUPON_INPUT_SELECTOR = (
     ":not([placeholder*='buscar' i]):not([aria-label*='quantidade' i])"
 )
 
-# Botão de confirmar aplicação do cupom
+# Botão de confirmar aplicação do cupom (prioriza 'Inserir' usado na janela do carrinho do ML)
 COUPON_SUBMIT_SELECTORS: tuple[str, ...] = (
+    ".andes-modal button:text-is('Inserir')",
+    "[role='dialog'] button:text-is('Inserir')",
+    ".andes-drawer button:text-is('Inserir')",
+    "button[type='submit']:text-is('Inserir')",
+    "button:text-is('Inserir')",
     "[data-testid='coupon-apply-button']",
+    "[data-testid*='coupon' i] button:has-text('Inserir')",
     "[data-testid*='coupon' i] button:has-text('Aplicar')",
     ".andes-modal button:has-text('Aplicar')",
     "[role='dialog'] button:has-text('Aplicar')",
@@ -303,6 +309,7 @@ class CartCouponApplier:
         try:
             await input_loc.fill("")
             await input_loc.fill(coupon.code)
+            await asyncio.sleep(0.3)
         except Exception as exc:
             return CouponTestResult(
                 code=coupon.code,
