@@ -1,5 +1,12 @@
-const CACHE_NAME = "ml-cupons-v1";
-const STATIC_ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
+const CACHE_NAME = "economiza-by-edi-v2";
+const STATIC_ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -22,7 +29,6 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
 
-  // Network-first para o feed de cupons (sempre tenta buscar os mais recentes)
   if (url.pathname.endsWith("/coupons.json")) {
     event.respondWith(
       fetch(event.request)
@@ -36,7 +42,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-first com fallback de rede para assets estáticos
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request))
   );

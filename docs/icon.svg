@@ -1,10 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#FFE600"/>
-  <g transform="translate(64 116)">
-    <path d="M24 0h336a24 24 0 0 1 24 24v78a38 38 0 0 0 0 76v78a24 24 0 0 1-24 24H24a24 24 0 0 1-24-24v-78a38 38 0 0 0 0-76V24A24 24 0 0 1 24 0z" fill="#1E293B"/>
-    <line x1="128" y1="24" x2="128" y2="256" stroke="#FFE600" stroke-width="10" stroke-dasharray="18 16" stroke-linecap="round"/>
-    <text x="64" y="160" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="68" fill="#FFE600">%</text>
-    <text x="256" y="132" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="64" fill="#FFFFFF">ML</text>
-    <text x="256" y="192" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="34" fill="#FFE600">CUPONS</text>
-  </g>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F1F39"/>
+      <stop offset="100%" stop-color="#172A4D"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE600"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M150 112h212v62H220v54h118v58H220v58h142v62H150V290l22-34-22-34V112z" fill="url(#gold)"/>
+  <path d="M378 88l12 30 30 12-30 12-12 30-12-30-30-12 30-12z" fill="#10B981"/>
 </svg>
