@@ -29,7 +29,6 @@ CART_TOTAL_SELECTORS: tuple[str, ...] = (
 COUPON_TRIGGER_SELECTORS: tuple[str, ...] = (
     "[data-testid='coupon-button']",
     "[data-testid='add-coupon-button']",
-    "[data-testid*='coupon' i]",
     "button:has-text('Inserir código do cupom')",
     "a:has-text('Inserir código do cupom')",
     "span:has-text('Inserir código do cupom')",
@@ -378,12 +377,14 @@ class CartCouponApplier:
         return targets
 
     async def _is_forbidden_input(self, loc) -> bool:
-        """Garante que nunca vamos digitar na barra de busca do topo ou campo de quantidade."""
+        """Garante que o elemento é realmente um <input>/<textarea> e não a busca do topo."""
         try:
             return bool(
                 await loc.evaluate(
                     """el => {
                         if (!el) return true;
+                        const tag = (el.tagName || '').toUpperCase();
+                        if (tag !== 'INPUT' && tag !== 'TEXTAREA') return true;
                         const id = (el.id || '').toLowerCase();
                         const name = (el.name || '').toLowerCase();
                         const role = (el.getAttribute('role') || '').toLowerCase();
