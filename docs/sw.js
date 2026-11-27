@@ -1,4 +1,4 @@
-const CACHE_NAME = "economiza-by-edi-v8";
+const CACHE_NAME = "economiza-by-edi-v9";
 const STATIC_ASSETS = [
   "./",
   "./index.html",

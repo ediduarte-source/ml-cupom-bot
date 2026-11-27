@@ -1140,13 +1140,13 @@
     }
 
     function formatRelativeTime(isoStr) {
-      if (!isoStr) return "Atualizado agora • auto 5m";
+      if (!isoStr) return "Atualizado agora • auto 15m";
       const diffMs = Date.now() - new Date(isoStr).getTime();
       const mins = Math.max(0, Math.round(diffMs / 60000));
-      if (mins < 1) return "Atualizado agora • auto 5m";
-      if (mins < 60) return `Atualizado há ${mins} min • auto 5m`;
+      if (mins < 1) return "Atualizado agora • auto 15m";
+      if (mins < 60) return `Atualizado há ${mins} min • auto 15m`;
       const hrs = Math.round(mins / 60);
-      if (hrs < 24) return `Atualizado há ${hrs}h • auto 5m`;
+      if (hrs < 24) return `Atualizado há ${hrs}h • auto 15m`;
       return `Atualizado em ${new Date(isoStr).toLocaleDateString("pt-BR")}`;
     }
 
@@ -1614,7 +1614,7 @@
     }
 
     loadFeed();
-    setInterval(() => loadFeed(false), 5 * 60 * 1000);
+    setInterval(() => loadFeed(false), 15 * 60 * 1000);
   </script>
 </body>
 </html>
