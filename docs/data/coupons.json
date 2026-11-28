@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-28T14:53:52.659670+00:00",
-  "total": 128,
+  "updated_at": "2026-11-28T20:57:43.745926+00:00",
+  "total": 106,
   "sources": {
     "Promobit": 18,
     "Cuponomia": 5,
-    "Descontos Top": 103,
+    "Descontos Top": 81,
     "PegaDesconto": 2
   },
   "coupons": [
@@ -239,14 +239,14 @@
       "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
     },
     {
-      "code": "K4RMELI",
+      "code": "ZOQMELI",
       "source": "agregador",
       "origin_detail": "Descontos Top",
-      "description": "Cupom Mercado Livre Hoje: R$60 OFF em Compras Acima de R$399*",
+      "description": "Cupom Mercado Livre de R$20 OFF em Compras Acima de R$129*",
       "min_purchase": null,
-      "discount_label": "R$60 OFF",
+      "discount_label": "R$20 OFF",
       "published_at": "",
-      "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
+      "first_seen_at": "2026-11-28T20:57:43.745926+00:00"
     },
     {
       "code": "ECONOMIZEI",
@@ -267,6 +267,16 @@
       "discount_label": "25% OFF",
       "published_at": "",
       "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
+    },
+    {
+      "code": "WLPMELI",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Decorações de Natal com R$40 OFF no Mercado Livre*",
+      "min_purchase": null,
+      "discount_label": "R$40 OFF",
+      "published_at": "",
+      "first_seen_at": "2026-11-28T20:57:43.745926+00:00"
     },
     {
       "code": "PROMOCERTAML",
@@ -319,14 +329,14 @@
       "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
     },
     {
-      "code": "BELEZA20",
+      "code": "VPGMELI",
       "source": "agregador",
       "origin_detail": "Descontos Top",
-      "description": "Seleção de Beleza com 20% OFF no Cupom de Desconto Mercado Livre*",
+      "description": "Seleção de Esportes com 20% OFF no Cupom de Desconto Mercado Livre*",
       "min_purchase": null,
       "discount_label": "20% OFF",
       "published_at": "",
-      "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
+      "first_seen_at": "2026-11-28T20:57:43.745926+00:00"
     },
     {
       "code": "SHOWDEPROMO",
@@ -335,36 +345,6 @@
       "description": "Cupom de Desconto Mercado Livre de 20% OFF em Suplementos Selecionados*",
       "min_purchase": null,
       "discount_label": "20% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
-    },
-    {
-      "code": "15MUSICA",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Instrumentos Musicais com 15% OFF no Cupom de Desconto Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
-    },
-    {
-      "code": "BELEZABLACK",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cosméticos Principia com 15% OFF no Cupom ML*",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
-    },
-    {
-      "code": "15LIVROS",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de 15% OFF em Livros Selecionados no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
       "published_at": "",
       "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
     },
@@ -869,42 +849,12 @@
       "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
     },
     {
-      "code": "ULTIMACHANCE",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom Mercado Livre de R$400 OFF em Compras Acima de R$1.000*",
-      "min_purchase": null,
-      "discount_label": "R$400 OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-28T09:27:35.720586+00:00"
-    },
-    {
       "code": "BFMP200",
       "source": "agregador",
       "origin_detail": "Descontos Top",
       "description": "R$200 OFF — Mercado Livre Oferece R$200 de Desconto em Pagamentos com Cartão Mercado Pago*",
       "min_purchase": null,
       "discount_label": "R$200 OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-28T09:27:35.720586+00:00"
-    },
-    {
-      "code": "MELHORDABLACK",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "R$400 OFF em Todo o Site no Cupom Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "R$400 OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-28T09:27:35.720586+00:00"
-    },
-    {
-      "code": "BLACKHOJE",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom Mercado Livre de 15% OFF em Compras Acima de R$1.199 - Limite de R$350",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
       "published_at": "",
       "first_seen_at": "2026-11-28T09:27:35.720586+00:00"
     },
@@ -919,56 +869,6 @@
       "first_seen_at": "2026-11-28T09:27:35.720586+00:00"
     },
     {
-      "code": "AQEYPDSA",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom Mercado Livre de R$120 OFF em Compras Acima de R$799*",
-      "min_purchase": null,
-      "discount_label": "R$120 OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-28T09:27:35.720586+00:00"
-    },
-    {
-      "code": "MELIZA2",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Produtos Vendidos por Lojas Oficiais com 15% OFF no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-28T09:27:35.720586+00:00"
-    },
-    {
-      "code": "MELIO7N",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Código Promocional Mercado Livre: R$25 OFF em Todo o Site",
-      "min_purchase": null,
-      "discount_label": "R$25 OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
-    },
-    {
-      "code": "BLACKVIPMELI",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Todo o Site com 25% OFF no Cupom Mercado Livre",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-27T15:16:34+00:00"
-    },
-    {
-      "code": "PRECINHOBLACK",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom ML de R$300 OFF em Compras Acima de R$1.999",
-      "min_purchase": null,
-      "discount_label": "R$300 OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-27T13:06:38+00:00"
-    },
-    {
       "code": "RENOVACASA",
       "source": "agregador",
       "origin_detail": "Descontos Top",
@@ -979,74 +879,14 @@
       "first_seen_at": "2026-11-27T11:06:38+00:00"
     },
     {
-      "code": "BAIXOU",
+      "code": "GARAGEMML",
       "source": "agregador",
       "origin_detail": "Descontos Top",
-      "description": "Cupom de Desconto Mercado Livre de 20% OFF Acima de R$199 - Limite de R$150*",
+      "description": "25% OFF em Capacetes, Pneus e Acessórios Automotivos no Cupom Mercado Livre*",
       "min_purchase": null,
-      "discount_label": "20% OFF",
+      "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
-    },
-    {
-      "code": "APROVEITA",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom ML de R$250 OFF em Compras Acima de R$2.499*",
-      "min_purchase": null,
-      "discount_label": "R$250 OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
-    },
-    {
-      "code": "MELHOROFERTA",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "10% OFF Acima de R$79 no Cupom de Desconto Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "10% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
-    },
-    {
-      "code": "ACHADINHO",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Código Promocional Mercado Livre: R$150 OFF em Todo o Site*",
-      "min_purchase": null,
-      "discount_label": "R$150 OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
-    },
-    {
-      "code": "MELIEBG",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom Mercado Livre de R$250 OFF em Compras Acima de R$1.199 [Meli+]*",
-      "min_purchase": null,
-      "discount_label": "R$250 OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
-    },
-    {
-      "code": "VIPTECH",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Seleção de Tecnologia e Eletrônicos com 12% OFF no Cupom de Desconto Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "12% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
-    },
-    {
-      "code": "AUTOMELI45",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Seleção de Produtos Automotivos com R$45 OFF no Cupom Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "R$45 OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-28T09:27:35.720586+00:00"
+      "first_seen_at": "2026-11-27T12:07:37+00:00"
     },
     {
       "code": "TUDOPARAOBRA",
@@ -1057,16 +897,6 @@
       "discount_label": "25% OFF",
       "published_at": "",
       "first_seen_at": "2026-11-27T12:07:36+00:00"
-    },
-    {
-      "code": "GARAGEMML",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "25% OFF em Capacetes, Pneus e Acessórios Automotivos no Cupom Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-27T12:07:37+00:00"
     },
     {
       "code": "CUIDADOML",
@@ -1165,56 +995,6 @@
       "description": "Cupom de 15% OFF em Compras Parceladas pelo Mercado Pago no Mercado Livre*",
       "min_purchase": null,
       "discount_label": "15% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
-    },
-    {
-      "code": "ULTIMACHANC",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom Mercado Livre de R$400 OFF em Compras Acima de R$1.000*",
-      "min_purchase": null,
-      "discount_label": "R$400 OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-28T09:27:35.720586+00:00"
-    },
-    {
-      "code": "MELHORDABLA",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "R$400 OFF em Todo o Site no Cupom Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "R$400 OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-28T09:27:35.720586+00:00"
-    },
-    {
-      "code": "BLACKVIPMEL",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Todo o Site com 25% OFF no Cupom Mercado Livre",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-28T09:27:35.720586+00:00"
-    },
-    {
-      "code": "PRECINHOBLA",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom ML de R$300 OFF em Compras Acima de R$1.999",
-      "min_purchase": null,
-      "discount_label": "R$300 OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-28T09:27:35.720586+00:00"
-    },
-    {
-      "code": "MELHOROFERT",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "10% OFF Acima de R$79 no Cupom de Desconto Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "10% OFF",
       "published_at": "",
       "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
     },
