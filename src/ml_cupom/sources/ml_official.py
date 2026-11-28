@@ -5,9 +5,12 @@ from __future__ import annotations
 import asyncio
 import re
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
-from playwright.async_api import Page
 from rich.console import Console
+
+if TYPE_CHECKING:
+    from playwright.async_api import Page
 
 from ..browser import wait_if_challenge_detected
 from ..models import Coupon, CouponSource

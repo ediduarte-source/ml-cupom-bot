@@ -15,7 +15,8 @@ SRC_DIR = ROOT_DIR / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from ml_cupom.sources import fetch_aggregator_coupons, load_manual_coupons  # noqa: E402
+from ml_cupom.sources.aggregators import fetch_aggregator_coupons  # noqa: E402
+from ml_cupom.sources.manual import load_manual_coupons  # noqa: E402
 from ml_cupom.utils import deduplicate_coupons  # noqa: E402
 
 OUTPUT_PATH = ROOT_DIR / "docs" / "data" / "coupons.json"
