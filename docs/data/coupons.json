@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-28T20:57:43.745926+00:00",
-  "total": 106,
+  "updated_at": "2026-11-29T01:56:20.693395+00:00",
+  "total": 104,
   "sources": {
     "Promobit": 18,
     "Cuponomia": 5,
-    "Descontos Top": 81,
+    "Descontos Top": 79,
     "PegaDesconto": 2
   },
   "coupons": [
@@ -239,14 +239,14 @@
       "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
     },
     {
-      "code": "ZOQMELI",
+      "code": "MELINAFINAL",
       "source": "agregador",
       "origin_detail": "Descontos Top",
-      "description": "Cupom Mercado Livre de R$20 OFF em Compras Acima de R$129*",
+      "description": "Cupom Mercado Livre de 10% OFF em Compras Acima de R$79 - Limite de R$30*",
       "min_purchase": null,
-      "discount_label": "R$20 OFF",
+      "discount_label": "10% OFF",
       "published_at": "",
-      "first_seen_at": "2026-11-28T20:57:43.745926+00:00"
+      "first_seen_at": "2026-11-29T01:56:20.693395+00:00"
     },
     {
       "code": "ECONOMIZEI",
@@ -347,6 +347,16 @@
       "discount_label": "20% OFF",
       "published_at": "",
       "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
+    },
+    {
+      "code": "MELIMODA",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Cupom ML de 15% OFF em Seleção de Moda*",
+      "min_purchase": null,
+      "discount_label": "15% OFF",
+      "published_at": "",
+      "first_seen_at": "2026-11-29T01:56:20.693395+00:00"
     },
     {
       "code": "NTK12P",
@@ -869,16 +879,6 @@
       "first_seen_at": "2026-11-28T09:27:35.720586+00:00"
     },
     {
-      "code": "RENOVACASA",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Seleção de Eletrônicos e Tecnologia com 18% OFF no Cupom de Desconto Mercado Livre",
-      "min_purchase": null,
-      "discount_label": "18% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-27T11:06:38+00:00"
-    },
-    {
       "code": "GARAGEMML",
       "source": "agregador",
       "origin_detail": "Descontos Top",
@@ -887,16 +887,6 @@
       "discount_label": "25% OFF",
       "published_at": "",
       "first_seen_at": "2026-11-27T12:07:37+00:00"
-    },
-    {
-      "code": "TUDOPARAOBRA",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom ML de 25% OFF em Seleção de Ferramentas e Construção*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-27T12:07:36+00:00"
     },
     {
       "code": "CUIDADOML",
@@ -997,16 +987,6 @@
       "discount_label": "15% OFF",
       "published_at": "",
       "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
-    },
-    {
-      "code": "TUDOPARAOBR",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom ML de 25% OFF em Seleção de Ferramentas e Construção*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-28T09:27:35.720586+00:00"
     },
     {
       "code": "MAISDESCONT",
