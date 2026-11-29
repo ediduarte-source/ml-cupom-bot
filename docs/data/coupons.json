@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T01:56:20.693395+00:00",
+  "updated_at": "2026-11-29T10:05:40.051295+00:00",
   "total": 104,
   "sources": {
     "Promobit": 18,
@@ -239,16 +239,6 @@
       "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
     },
     {
-      "code": "MELINAFINAL",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom Mercado Livre de 10% OFF em Compras Acima de R$79 - Limite de R$30*",
-      "min_purchase": null,
-      "discount_label": "10% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-29T01:56:20.693395+00:00"
-    },
-    {
       "code": "ECONOMIZEI",
       "source": "agregador",
       "origin_detail": "Descontos Top",
@@ -347,16 +337,6 @@
       "discount_label": "20% OFF",
       "published_at": "",
       "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
-    },
-    {
-      "code": "MELIMODA",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom ML de 15% OFF em Seleção de Moda*",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-11-29T01:56:20.693395+00:00"
     },
     {
       "code": "NTK12P",
@@ -859,6 +839,16 @@
       "first_seen_at": "2026-11-27T18:38:59.308345+00:00"
     },
     {
+      "code": "MELINAFINAL",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Cupom Mercado Livre de 10% OFF em Compras Acima de R$79 - Limite de R$30*",
+      "min_purchase": null,
+      "discount_label": "10% OFF",
+      "published_at": "",
+      "first_seen_at": "2026-11-29T01:56:20.693395+00:00"
+    },
+    {
       "code": "BFMP200",
       "source": "agregador",
       "origin_detail": "Descontos Top",
@@ -897,6 +887,16 @@
       "discount_label": "20% OFF",
       "published_at": "",
       "first_seen_at": "2026-11-27T12:07:37+00:00"
+    },
+    {
+      "code": "MELIMODA",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Cupom ML de 15% OFF em Seleção de Moda*",
+      "min_purchase": null,
+      "discount_label": "15% OFF",
+      "published_at": "",
+      "first_seen_at": "2026-11-29T01:56:20.693395+00:00"
     },
     {
       "code": "MELID07",
