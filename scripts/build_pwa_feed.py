@@ -17,6 +17,7 @@ if str(SRC_DIR) not in sys.path:
 
 from ml_cupom.sources.aggregators import fetch_aggregator_coupons  # noqa: E402
 from ml_cupom.sources.manual import load_manual_coupons  # noqa: E402
+from ml_cupom.sources.telegram import fetch_telegram_coupons  # noqa: E402
 from ml_cupom.utils import deduplicate_coupons  # noqa: E402
 
 OUTPUT_PATH = ROOT_DIR / "docs" / "data" / "coupons.json"
@@ -58,8 +59,11 @@ async def build_feed() -> dict:
     now_iso = datetime.now(timezone.utc).isoformat()
 
     manual = load_manual_coupons(ROOT_DIR / "cupons.txt")
-    aggregator = await fetch_aggregator_coupons()
-    coupons = deduplicate_coupons(manual + aggregator)
+    aggregator, telegram = await asyncio.gather(
+        fetch_aggregator_coupons(),
+        fetch_telegram_coupons(),
+    )
+    coupons = deduplicate_coupons(manual + telegram + aggregator)
 
     by_origin = Counter(c.origin_detail or c.source.value for c in coupons)
 

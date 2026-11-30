@@ -2,8 +2,8 @@ name: Atualizar Cupons PWA
 
 on:
   schedule:
-    # Minutos fora de pico (:07, :22, :37, :52) para reduzir atrasos na fila do GitHub Actions
-    - cron: "7,22,37,52 * * * *"
+    # A cada 10 min, em minutos fora de pico (:03, :13, :23, :33, :43, :53), para reduzir atrasos na fila do GitHub Actions
+    - cron: "3,13,23,33,43,53 * * * *"
   workflow_dispatch:
 
 permissions:

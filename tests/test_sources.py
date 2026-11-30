@@ -56,3 +56,26 @@ def test_extract_coupons_from_aggregator_html() -> None:
     coupons = extract_coupons_from_html(html, "TesteAgg")
     codes = {c.code for c in coupons}
     assert codes == {"JSONLD15", "ATTR20", "CLASS10", "TEXTO30"}
+
+
+def test_extract_coupons_from_telegram_html() -> None:
+    from datetime import datetime, timezone
+
+    from ml_cupom.sources.telegram import extract_coupons_from_telegram_html
+
+    html = """
+    <div class="tgme_widget_message">
+      <div class="tgme_widget_message_text">🟨 CUPONS MERCADO LIVRE<br/>R$30 OFF acima de R$199:<br/>MELI33M<br/>ATIVE AQUI: https://meli.la/abc</div>
+      <a class="tgme_widget_message_date"><time datetime="2026-11-29T22:00:12+00:00"></time></a>
+    </div>
+    <div class="tgme_widget_message">
+      <div class="tgme_widget_message_text">Cupom Shopee<br/>R$20 OFF<br/>SHOP20OFF</div>
+      <a class="tgme_widget_message_date"><time datetime="2026-11-29T22:00:12+00:00"></time></a>
+    </div>
+    """
+    now = datetime(2026, 11, 30, tzinfo=timezone.utc)
+    coupons = extract_coupons_from_telegram_html(html, "canal_teste", now=now)
+    assert [c.code for c in coupons] == ["MELI33M"]
+    assert coupons[0].discount_label == "R$30 OFF"
+    assert coupons[0].origin_detail == "Telegram @canal_teste"
+    assert coupons[0].published_at.startswith("2026-11-29T22:00:12")
