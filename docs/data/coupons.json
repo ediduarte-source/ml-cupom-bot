@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T18:39:09.484332+00:00",
+  "updated_at": "2026-11-30T00:51:50.774088+00:00",
   "total": 103,
   "sources": {
     "Promobit": 18,
@@ -52,7 +52,7 @@
       "code": "MOVEIS150",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "Garanta 15% OFF em Casa e Decoração com cupom Mercado Livre",
+      "description": "Cupom Mercado Livre: 15% OFF acima de R$ 1.000 (até R$ 150) em Casa e Decoração",
       "min_purchase": null,
       "discount_label": "15% OFF",
       "published_at": "2026-11-26T19:46:40-0300",
@@ -62,7 +62,7 @@
       "code": "ECONOMIZE",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "30% OFF em Esportes, Saúde e mais com cupom Mercado Livre",
+      "description": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Esportes, Saúde e mais",
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "2026-11-26T16:46:01-0300",
