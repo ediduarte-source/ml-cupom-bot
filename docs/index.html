@@ -1166,12 +1166,23 @@
       return { label: `⏱ Ativo há ${days} dias`, isFresh: false };
     }
 
+    const MAX_COUPON_AGE_MS = 48 * 60 * 60 * 1000;
+
+    function isCouponActive(c) {
+      const ts = c.first_seen_at || c.published_at;
+      if (!ts) return true;
+      const t = new Date(ts).getTime();
+      if (isNaN(t)) return true;
+      return Date.now() - t <= MAX_COUPON_AGE_MS;
+    }
+
     function getAllCoupons() {
       const seen = new Set();
       const combined = [];
       for (const c of [...manualCoupons, ...feedCoupons]) {
         const code = (c.code || "").trim().toUpperCase();
         if (!code || seen.has(code)) continue;
+        if (!isCouponActive(c)) continue;
         seen.add(code);
         combined.push({ ...c, code });
       }

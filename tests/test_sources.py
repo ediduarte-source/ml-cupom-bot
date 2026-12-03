@@ -79,3 +79,30 @@ def test_extract_coupons_from_telegram_html() -> None:
     assert coupons[0].discount_label == "R$30 OFF"
     assert coupons[0].origin_detail == "Telegram @canal_teste"
     assert coupons[0].published_at.startswith("2026-11-29T22:00:12")
+
+
+def test_filter_active_coupons_48h() -> None:
+    from datetime import datetime, timedelta, timezone
+
+    from ml_cupom.models import Coupon, CouponSource
+    from ml_cupom.utils import filter_active_coupons
+
+    now = datetime(2026, 12, 3, 12, 0, tzinfo=timezone.utc)
+    recent = Coupon(
+        code="RECENTE10",
+        source=CouponSource.AGGREGATOR,
+        published_at=(now - timedelta(hours=47)).isoformat(),
+    )
+    expired = Coupon(
+        code="EXPIRADO10",
+        source=CouponSource.AGGREGATOR,
+        published_at=(now - timedelta(hours=49)).isoformat(),
+    )
+    manual_old = Coupon(
+        code="MANUAL10",
+        source=CouponSource.MANUAL,
+        published_at=(now - timedelta(hours=72)).isoformat(),
+    )
+
+    active = filter_active_coupons([recent, expired, manual_old], now=now)
+    assert [c.code for c in active] == ["RECENTE10", "MANUAL10"]

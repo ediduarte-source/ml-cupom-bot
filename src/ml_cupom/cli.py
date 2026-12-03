@@ -18,10 +18,11 @@ from .models import CartSummary, Coupon, CouponStatus
 from .sources import (
     collect_and_activate_official_coupons,
     fetch_aggregator_coupons,
+    fetch_telegram_coupons,
     load_manual_coupons,
     parse_cli_codes,
 )
-from .utils import deduplicate_coupons, format_brl
+from .utils import deduplicate_coupons, filter_active_coupons, format_brl
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -29,7 +30,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="ml-cupom-bot",
         description=(
             "Busca cupons disponíveis do Mercado Livre (página oficial, agregadores "
-            "públicos e lista manual) e aplica o melhor desconto no seu carrinho."
+            "públicos, canais do Telegram e lista manual) e aplica o melhor desconto no seu carrinho."
         ),
     )
 
@@ -111,6 +112,11 @@ def _add_common_source_args(cmd: argparse.ArgumentParser) -> None:
         "--no-aggregators",
         action="store_true",
         help="Ignorar agregadores públicos de cupons da web.",
+    )
+    cmd.add_argument(
+        "--no-telegram",
+        action="store_true",
+        help="Ignorar canais públicos de cupons no Telegram.",
     )
 
 
@@ -241,6 +247,10 @@ async def _handle_run(args: argparse.Namespace, console: Console) -> int:
     collected.extend(parse_cli_codes(args.codes))
     collected.extend(load_manual_coupons(args.file))
 
+    if not args.no_telegram:
+        console.print("[cyan]Buscando cupons em canais públicos do Telegram...[/cyan]")
+        collected.extend(await fetch_telegram_coupons(console=console))
+
     if not args.no_aggregators:
         console.print("[cyan]Buscando cupons em agregadores públicos...[/cyan]")
         collected.extend(await fetch_aggregator_coupons(console=console))
@@ -259,7 +269,13 @@ async def _handle_run(args: argparse.Namespace, console: Console) -> int:
             collected.extend(official_result.coupons)
             activated_official = official_result.activated_count
 
-        unique_coupons = deduplicate_coupons(collected)
+        deduped = deduplicate_coupons(collected)
+        unique_coupons = filter_active_coupons(deduped)
+        expired_count = len(deduped) - len(unique_coupons)
+        if expired_count:
+            console.print(
+                f"[dim]{expired_count} cupom(ns) descartado(s) por estarem inativos (>48h).[/dim]"
+            )
         if unique_coupons:
             render_coupons_table(unique_coupons, console)
         else:
@@ -296,6 +312,10 @@ async def _handle_collect(args: argparse.Namespace, console: Console) -> int:
     collected.extend(parse_cli_codes(args.codes))
     collected.extend(load_manual_coupons(args.file))
 
+    if not args.no_telegram:
+        console.print("[cyan]Buscando cupons em canais públicos do Telegram...[/cyan]")
+        collected.extend(await fetch_telegram_coupons(console=console))
+
     if not args.no_aggregators:
         console.print("[cyan]Buscando cupons em agregadores públicos...[/cyan]")
         collected.extend(await fetch_aggregator_coupons(console=console))
@@ -311,7 +331,13 @@ async def _handle_collect(args: argparse.Namespace, console: Console) -> int:
             )
             collected.extend(official_result.coupons)
 
-    unique_coupons = deduplicate_coupons(collected)
+    deduped = deduplicate_coupons(collected)
+    unique_coupons = filter_active_coupons(deduped)
+    expired_count = len(deduped) - len(unique_coupons)
+    if expired_count:
+        console.print(
+            f"[dim]{expired_count} cupom(ns) descartado(s) por estarem inativos (>48h).[/dim]"
+        )
     render_coupons_table(unique_coupons, console)
 
     if args.output:

@@ -15,10 +15,15 @@ SRC_DIR = ROOT_DIR / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
+from ml_cupom.models import CouponSource  # noqa: E402
 from ml_cupom.sources.aggregators import fetch_aggregator_coupons  # noqa: E402
 from ml_cupom.sources.manual import load_manual_coupons  # noqa: E402
 from ml_cupom.sources.telegram import fetch_telegram_coupons  # noqa: E402
-from ml_cupom.utils import deduplicate_coupons  # noqa: E402
+from ml_cupom.utils import (  # noqa: E402
+    DEFAULT_MAX_COUPON_AGE_HOURS,
+    deduplicate_coupons,
+    is_coupon_active,
+)
 
 OUTPUT_PATH = ROOT_DIR / "docs" / "data" / "coupons.json"
 
@@ -56,7 +61,8 @@ def _normalize_iso(raw: str) -> str:
 
 async def build_feed() -> dict:
     previous_seen = _load_previous_first_seen()
-    now_iso = datetime.now(timezone.utc).isoformat()
+    now_dt = datetime.now(timezone.utc)
+    now_iso = now_dt.isoformat()
 
     manual = load_manual_coupons(ROOT_DIR / "cupons.txt")
     aggregator, telegram = await asyncio.gather(
@@ -65,15 +71,21 @@ async def build_feed() -> dict:
     )
     coupons = deduplicate_coupons(manual + telegram + aggregator)
 
-    by_origin = Counter(c.origin_detail or c.source.value for c in coupons)
-
     serialized: list[dict] = []
+    by_origin: Counter[str] = Counter()
     for coupon in coupons:
-        item = coupon.to_dict()
         pub_iso = _normalize_iso(coupon.published_at)
         first_seen = pub_iso or previous_seen.get(coupon.code) or now_iso
+        if coupon.source != CouponSource.MANUAL and not is_coupon_active(
+            first_seen,
+            max_age_hours=DEFAULT_MAX_COUPON_AGE_HOURS,
+            now=now_dt,
+        ):
+            continue
+        item = coupon.to_dict()
         item["first_seen_at"] = first_seen
         serialized.append(item)
+        by_origin[coupon.origin_detail or coupon.source.value] += 1
 
     payload = {
         "updated_at": now_iso,

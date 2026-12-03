@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable
+from datetime import datetime, timedelta, timezone
 
 from .models import Coupon, CouponSource
+
+DEFAULT_MAX_COUPON_AGE_HOURS = 48.0
 
 # Palavras comuns em HTML/texto que frequentemente parecem códigos em caixa alta,
 # mas não são cupons reais.
@@ -153,3 +156,38 @@ def deduplicate_coupons(coupons: Iterable[Coupon]) -> list[Coupon]:
             )
         )
     return unique
+
+
+def is_coupon_active(
+    published_at: str | None,
+    max_age_hours: float = DEFAULT_MAX_COUPON_AGE_HOURS,
+    now: datetime | None = None,
+) -> bool:
+    """Retorna True se o cupom estiver dentro do prazo máximo de existência (padrão: 48h)."""
+    if not published_at:
+        return True
+    try:
+        dt = datetime.fromisoformat(published_at.strip())
+    except ValueError:
+        return True
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    ref_now = now or datetime.now(timezone.utc)
+    return (ref_now - dt.astimezone(timezone.utc)) <= timedelta(hours=max_age_hours)
+
+
+def filter_active_coupons(
+    coupons: Iterable[Coupon],
+    max_age_hours: float = DEFAULT_MAX_COUPON_AGE_HOURS,
+    now: datetime | None = None,
+) -> list[Coupon]:
+    """Descarta cupons cuja existência (published_at) ultrapassou max_age_hours (padrão: 48h)."""
+    ref_now = now or datetime.now(timezone.utc)
+    active: list[Coupon] = []
+    for coupon in coupons:
+        if coupon.source == CouponSource.MANUAL:
+            active.append(coupon)
+            continue
+        if is_coupon_active(coupon.published_at, max_age_hours=max_age_hours, now=ref_now):
+            active.append(coupon)
+    return active
