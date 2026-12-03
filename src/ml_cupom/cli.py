@@ -274,7 +274,7 @@ async def _handle_run(args: argparse.Namespace, console: Console) -> int:
         expired_count = len(deduped) - len(unique_coupons)
         if expired_count:
             console.print(
-                f"[dim]{expired_count} cupom(ns) descartado(s) por estarem inativos (>48h).[/dim]"
+                f"[dim]{expired_count} cupom(ns) descartado(s) por estarem inativos (>24h).[/dim]"
             )
         if unique_coupons:
             render_coupons_table(unique_coupons, console)
@@ -336,7 +336,7 @@ async def _handle_collect(args: argparse.Namespace, console: Console) -> int:
     expired_count = len(deduped) - len(unique_coupons)
     if expired_count:
         console.print(
-            f"[dim]{expired_count} cupom(ns) descartado(s) por estarem inativos (>48h).[/dim]"
+            f"[dim]{expired_count} cupom(ns) descartado(s) por estarem inativos (>24h).[/dim]"
         )
     render_coupons_table(unique_coupons, console)
 

@@ -1,25 +1,15 @@
 {
-  "updated_at": "2026-12-03T13:14:57.511576+00:00",
-  "total": 114,
+  "updated_at": "2026-12-03T19:31:16.733353+00:00",
+  "total": 125,
   "sources": {
-    "Telegram @cupons_mercadolivre": 5,
-    "Telegram @meliuz": 2,
-    "Promobit": 22,
-    "Cuponomia": 1,
+    "Telegram @cupons_mercadolivre": 11,
+    "Telegram @meliuz": 1,
+    "Promobit": 24,
+    "Cuponomia": 5,
     "Descontos Top": 82,
     "PegaDesconto": 2
   },
   "coupons": [
-    {
-      "code": "TECHMELI",
-      "source": "agregador",
-      "origin_detail": "Telegram @cupons_mercadolivre",
-      "description": "CUPOM MERCADO LIVRE — R$250 OFF acima de R$2.299",
-      "min_purchase": null,
-      "discount_label": "R$250 OFF",
-      "published_at": "2026-12-02T19:07:24+00:00",
-      "first_seen_at": "2026-12-02T19:07:24+00:00"
-    },
     {
       "code": "IKMELI",
       "source": "agregador",
@@ -61,224 +51,304 @@
       "first_seen_at": "2026-12-03T12:02:55+00:00"
     },
     {
-      "code": "DESCONTODOML30",
+      "code": "OFFPRAVC30",
       "source": "agregador",
-      "origin_detail": "Telegram @meliuz",
-      "description": "Kit 12 Cuecas Boxer Em Microfibra Adulto Premium Revenda — ou",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPONS MERCADO LIVRE — 30% OFF acima de R$1, limite de R$500",
       "min_purchase": null,
-      "discount_label": "",
-      "published_at": "2026-12-03T12:43:03+00:00",
-      "first_seen_at": "2026-12-03T12:43:03+00:00"
+      "discount_label": "30% OFF",
+      "published_at": "2026-12-03T12:56:26+00:00",
+      "first_seen_at": "2026-12-03T12:56:26+00:00"
     },
     {
-      "code": "DESCONTEI30",
+      "code": "PEGAESSA30",
       "source": "agregador",
-      "origin_detail": "Telegram @meliuz",
-      "description": "Kit 12 Cuecas Boxer Em Microfibra Adulto Premium Revenda — ou",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPONS MERCADO LIVRE — 30% OFF acima de R$1, limite de R$500",
       "min_purchase": null,
-      "discount_label": "",
-      "published_at": "2026-12-03T12:43:03+00:00",
-      "first_seen_at": "2026-12-03T12:43:03+00:00"
+      "discount_label": "30% OFF",
+      "published_at": "2026-12-03T12:56:26+00:00",
+      "first_seen_at": "2026-12-03T12:56:26+00:00"
     },
     {
-      "code": "CORREPROMELI25",
+      "code": "SOECONOMIA25",
       "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "25% OFF em produtos selecionados com cupom Mercado Livre",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPONS MERCADO LIVRE — 25% OFF acima de R$1, limite de R$500",
       "min_purchase": null,
       "discount_label": "25% OFF",
-      "published_at": "2026-12-02T13:06:38-0300",
-      "first_seen_at": "2026-12-02T16:06:38+00:00"
+      "published_at": "2026-12-03T12:56:26+00:00",
+      "first_seen_at": "2026-12-03T12:56:26+00:00"
     },
     {
-      "code": "MELHORNOML30",
+      "code": "DESCONTODOML22",
       "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "Cupom Mercado Livre: 30% OFF em produtos selecionados",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPONS MERCADO LIVRE — 22% OFF acima de R$1, limite de R$500",
       "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "2026-12-02T13:06:38-0300",
-      "first_seen_at": "2026-12-02T16:06:38+00:00"
+      "discount_label": "22% OFF",
+      "published_at": "2026-12-03T12:56:26+00:00",
+      "first_seen_at": "2026-12-03T12:56:26+00:00"
     },
     {
-      "code": "PROMOSCERTAS30",
+      "code": "EEMELI",
       "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "30% OFF em produtos selecionados com cupom Mercado Livre",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "2026-12-02T13:06:37-0300",
-      "first_seen_at": "2026-12-02T16:06:37+00:00"
-    },
-    {
-      "code": "CUPOMDOML25",
-      "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "25% OFF em produtos selecionados com cupom Mercado Livre",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "2026-12-02T13:06:37-0300",
-      "first_seen_at": "2026-12-02T16:06:37+00:00"
-    },
-    {
-      "code": "QUEROCUPONS30",
-      "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "Mercado Livre: cupom de 30% OFF em Esportes, Saúde e mais",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "2026-12-02T13:06:37-0300",
-      "first_seen_at": "2026-12-02T16:06:37+00:00"
-    },
-    {
-      "code": "MELIVIP15",
-      "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "15% OFF em produtos selecionados com cupom Mercado Livre",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPOM MERCADO LIVRE — 15% OFF acima de R$200, limite de R$80",
       "min_purchase": null,
       "discount_label": "15% OFF",
-      "published_at": "2026-12-02T13:06:36-0300",
-      "first_seen_at": "2026-12-02T16:06:36+00:00"
+      "published_at": "2026-12-03T15:01:39+00:00",
+      "first_seen_at": "2026-12-03T15:01:39+00:00"
     },
     {
-      "code": "MELIACHA30",
+      "code": "1XMELI",
+      "source": "agregador",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPOM MERCADO LIVRE — 15% OFF acima de R$129, limite de R$80",
+      "min_purchase": null,
+      "discount_label": "15% OFF",
+      "published_at": "2026-12-03T16:01:31+00:00",
+      "first_seen_at": "2026-12-03T16:01:31+00:00"
+    },
+    {
+      "code": "TVMELI",
+      "source": "agregador",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPOM MERCADO LIVRE — R$200 OFF acima de R$1.599",
+      "min_purchase": null,
+      "discount_label": "R$200 OFF",
+      "published_at": "2026-12-03T16:31:30+00:00",
+      "first_seen_at": "2026-12-03T16:31:30+00:00"
+    },
+    {
+      "code": "CUPOM5000TVSSG",
+      "source": "agregador",
+      "origin_detail": "Telegram @meliuz",
+      "description": "EITA! Pra quem pegou a Smart TV de 85\" + Music Studio que veio na descrição 70\", estão dando cupom de R$ 5.000 OFF",
+      "min_purchase": null,
+      "discount_label": "R$ 5.000 OFF",
+      "published_at": "2026-12-03T19:06:40+00:00",
+      "first_seen_at": "2026-12-03T19:06:40+00:00"
+    },
+    {
+      "code": "CORREPROMELI30",
       "source": "agregador",
       "origin_detail": "Promobit",
       "description": "30% OFF em produtos selecionados com cupom Mercado Livre",
       "min_purchase": null,
       "discount_label": "30% OFF",
-      "published_at": "2026-12-02T13:06:36-0300",
-      "first_seen_at": "2026-12-02T16:06:36+00:00"
+      "published_at": "2026-12-03T13:06:21-0300",
+      "first_seen_at": "2026-12-03T16:06:21+00:00"
     },
     {
-      "code": "CUPOMDEHOJE25",
+      "code": "CORREPROAPP30",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "Cupom Mercado Livre: 25% OFF em Casa, Beleza e mais",
+      "description": "30% OFF em produtos selecionados com cupom Mercado Livre",
       "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "2026-12-02T13:06:36-0300",
-      "first_seen_at": "2026-12-02T16:06:36+00:00"
+      "discount_label": "30% OFF",
+      "published_at": "2026-12-03T13:06:21-0300",
+      "first_seen_at": "2026-12-03T16:06:21+00:00"
     },
     {
-      "code": "VALEAGORA20",
-      "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "20% OFF em Esportes, Moda e mais com cupom Mercado Livre",
-      "min_purchase": null,
-      "discount_label": "20% OFF",
-      "published_at": "2026-12-02T13:06:35-0300",
-      "first_seen_at": "2026-12-02T16:06:35+00:00"
-    },
-    {
-      "code": "DESCONTEI25",
-      "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "25% OFF em Casa, Esportes e mais com cupom Mercado Livre",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "2026-12-02T13:06:35-0300",
-      "first_seen_at": "2026-12-02T16:06:35+00:00"
-    },
-    {
-      "code": "MELIACHA25",
+      "code": "APROVEITANOML25",
       "source": "agregador",
       "origin_detail": "Promobit",
       "description": "Mercado Livre: cupom de 25% OFF em produtos selecionados",
       "min_purchase": null,
       "discount_label": "25% OFF",
-      "published_at": "2026-12-02T12:57:07-0300",
-      "first_seen_at": "2026-12-02T15:57:07+00:00"
+      "published_at": "2026-12-03T13:06:20-0300",
+      "first_seen_at": "2026-12-03T16:06:20+00:00"
     },
     {
-      "code": "MELIGARANTE22",
+      "code": "AMOMELI25",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "22% OFF em produtos selecionados com cupom Mercado Livre",
-      "min_purchase": null,
-      "discount_label": "22% OFF",
-      "published_at": "2026-12-02T12:57:06-0300",
-      "first_seen_at": "2026-12-02T15:57:06+00:00"
-    },
-    {
-      "code": "OFERTAS18",
-      "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "18% OFF em Moda, Casa e mais com cupom Mercado Livre",
-      "min_purchase": null,
-      "discount_label": "18% OFF",
-      "published_at": "2026-12-02T12:57:06-0300",
-      "first_seen_at": "2026-12-02T15:57:06+00:00"
-    },
-    {
-      "code": "SOUVIP25",
-      "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "Garanta 25% OFF em Casa, Moda e mais com cupom Mercado Livre",
+      "description": "25% OFF em produtos selecionados com cupom Mercado Livre",
       "min_purchase": null,
       "discount_label": "25% OFF",
-      "published_at": "2026-12-02T12:57:05-0300",
-      "first_seen_at": "2026-12-02T15:57:05+00:00"
+      "published_at": "2026-12-03T13:06:20-0300",
+      "first_seen_at": "2026-12-03T16:06:20+00:00"
     },
     {
-      "code": "POUPAAGORA22",
-      "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "22% OFF em produtos selecionados com cupom Mercado Livre",
-      "min_purchase": null,
-      "discount_label": "22% OFF",
-      "published_at": "2026-12-02T12:57:05-0300",
-      "first_seen_at": "2026-12-02T15:57:05+00:00"
-    },
-    {
-      "code": "AQUITEMCUPOM30",
-      "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "Cupom Mercado Livre: 30% OFF em Casa, Esportes e mais",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "2026-12-02T12:57:05-0300",
-      "first_seen_at": "2026-12-02T15:57:05+00:00"
-    },
-    {
-      "code": "MELIVIP35",
+      "code": "OFERTAJA35",
       "source": "agregador",
       "origin_detail": "Promobit",
       "description": "35% OFF em produtos selecionados com cupom Mercado Livre",
       "min_purchase": null,
       "discount_label": "35% OFF",
-      "published_at": "2026-12-02T12:57:04-0300",
-      "first_seen_at": "2026-12-02T15:57:04+00:00"
+      "published_at": "2026-12-03T13:06:19-0300",
+      "first_seen_at": "2026-12-03T16:06:19+00:00"
     },
     {
-      "code": "MAISCUPONS30",
+      "code": "TUDODEBOM25",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "30% OFF em Casa, Esportes e mais com cupom Mercado Livre",
+      "description": "Cupom Mercado Livre: 25% OFF em produtos selecionados",
       "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "2026-12-02T12:57:04-0300",
-      "first_seen_at": "2026-12-02T15:57:04+00:00"
+      "discount_label": "25% OFF",
+      "published_at": "2026-12-03T13:06:19-0300",
+      "first_seen_at": "2026-12-03T16:06:19+00:00"
     },
     {
-      "code": "MELHORESPROMOS30",
+      "code": "APROVEITANOML30",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "Mercado Livre: cupom de 30% OFF em Casa, Esportes e mais",
+      "description": "30% OFF em produtos selecionados com cupom Mercado Livre",
       "min_purchase": null,
       "discount_label": "30% OFF",
-      "published_at": "2026-12-02T12:57:04-0300",
-      "first_seen_at": "2026-12-02T15:57:04+00:00"
+      "published_at": "2026-12-03T13:06:19-0300",
+      "first_seen_at": "2026-12-03T16:06:19+00:00"
     },
     {
-      "code": "MELIOFF35",
+      "code": "VALEAPENANOMELI30",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "30% OFF em produtos selecionados com cupom Mercado Livre",
+      "min_purchase": null,
+      "discount_label": "30% OFF",
+      "published_at": "2026-12-03T13:06:18-0300",
+      "first_seen_at": "2026-12-03T16:06:18+00:00"
+    },
+    {
+      "code": "CUPOMDEHOJE30",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "Mercado Livre: cupom de 30% OFF em Moda, Esportes e mais",
+      "min_purchase": null,
+      "discount_label": "30% OFF",
+      "published_at": "2026-12-03T13:06:18-0300",
+      "first_seen_at": "2026-12-03T16:06:18+00:00"
+    },
+    {
+      "code": "DESCONTEI30",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "30% OFF em Moda, Esportes e mais com cupom Mercado Livre",
+      "min_purchase": null,
+      "discount_label": "30% OFF",
+      "published_at": "2026-12-03T13:06:17-0300",
+      "first_seen_at": "2026-12-03T16:06:17+00:00"
+    },
+    {
+      "code": "OFERTAS35",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "35% OFF em produtos selecionados com cupom Mercado Livre",
+      "min_purchase": null,
+      "discount_label": "35% OFF",
+      "published_at": "2026-12-03T12:56:33-0300",
+      "first_seen_at": "2026-12-03T15:56:33+00:00"
+    },
+    {
+      "code": "QUEROJA30",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "30% OFF em produtos selecionados com cupom Mercado Livre",
+      "min_purchase": null,
+      "discount_label": "30% OFF",
+      "published_at": "2026-12-03T12:56:33-0300",
+      "first_seen_at": "2026-12-03T15:56:33+00:00"
+    },
+    {
+      "code": "SUPERPROMO35",
       "source": "agregador",
       "origin_detail": "Promobit",
       "description": "Cupom Mercado Livre: 35% OFF em produtos selecionados",
       "min_purchase": null,
       "discount_label": "35% OFF",
-      "published_at": "2026-12-02T12:57:03-0300",
-      "first_seen_at": "2026-12-02T15:57:03+00:00"
+      "published_at": "2026-12-03T12:56:33-0300",
+      "first_seen_at": "2026-12-03T15:56:33+00:00"
+    },
+    {
+      "code": "MELHORNOML25",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "Mercado Livre: cupom de 25% OFF em produtos selecionados",
+      "min_purchase": null,
+      "discount_label": "25% OFF",
+      "published_at": "2026-12-03T12:56:32-0300",
+      "first_seen_at": "2026-12-03T15:56:32+00:00"
+    },
+    {
+      "code": "ECONOMIAML30",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "30% OFF em produtos selecionados com cupom Mercado Livre",
+      "min_purchase": null,
+      "discount_label": "30% OFF",
+      "published_at": "2026-12-03T12:56:32-0300",
+      "first_seen_at": "2026-12-03T15:56:32+00:00"
+    },
+    {
+      "code": "TUDODEBOM30",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "30% OFF em produtos selecionados com cupom Mercado Livre",
+      "min_purchase": null,
+      "discount_label": "30% OFF",
+      "published_at": "2026-12-03T12:56:31-0300",
+      "first_seen_at": "2026-12-03T15:56:31+00:00"
+    },
+    {
+      "code": "SOUVIP30",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "Cupom Mercado Livre: 30% OFF em Saúde, Esportes e mais",
+      "min_purchase": null,
+      "discount_label": "30% OFF",
+      "published_at": "2026-12-03T12:56:31-0300",
+      "first_seen_at": "2026-12-03T15:56:31+00:00"
+    },
+    {
+      "code": "CUPOMNOML25",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "25% OFF em produtos selecionados com cupom Mercado Livre",
+      "min_purchase": null,
+      "discount_label": "25% OFF",
+      "published_at": "2026-12-03T12:56:31-0300",
+      "first_seen_at": "2026-12-03T15:56:31+00:00"
+    },
+    {
+      "code": "VEMPROMELI30",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "30% OFF em produtos selecionados com cupom Mercado Livre",
+      "min_purchase": null,
+      "discount_label": "30% OFF",
+      "published_at": "2026-12-03T12:56:30-0300",
+      "first_seen_at": "2026-12-03T15:56:30+00:00"
+    },
+    {
+      "code": "PRECINHO30",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "30% OFF em produtos selecionados com cupom Mercado Livre",
+      "min_purchase": null,
+      "discount_label": "30% OFF",
+      "published_at": "2026-12-03T12:56:30-0300",
+      "first_seen_at": "2026-12-03T15:56:30+00:00"
+    },
+    {
+      "code": "GARANTIDO",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "Use o cupom Mercado Livre e ganhe 30% OFF em produtos selecionados",
+      "min_purchase": null,
+      "discount_label": "30% OFF",
+      "published_at": "2026-12-03T11:30:07-0300",
+      "first_seen_at": "2026-12-03T14:30:07+00:00"
+    },
+    {
+      "code": "MIMOTOP",
+      "source": "agregador",
+      "origin_detail": "Promobit",
+      "description": "Garanta 25% OFF em produtos selecionados com cupom Mercado Livre",
+      "min_purchase": null,
+      "discount_label": "25% OFF",
+      "published_at": "2026-12-03T11:27:35-0300",
+      "first_seen_at": "2026-12-03T14:27:35+00:00"
     },
     {
       "code": "MODA20",
@@ -288,7 +358,7 @@
       "min_purchase": null,
       "discount_label": "",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "CONSUMI15",
@@ -301,14 +371,54 @@
       "first_seen_at": "2026-12-03T12:37:37.199337+00:00"
     },
     {
-      "code": "BATEUDESCONTO",
+      "code": "QUEROJA25",
       "source": "agregador",
       "origin_detail": "Cuponomia",
-      "description": "Ofertas imperdíveis com 25% OFF utilizando cupom Mercado Livre",
+      "description": "25% OFF — Itens selecionados com 25% de desconto no Mercado Livre",
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
       "first_seen_at": "2026-12-03T12:37:37.199337+00:00"
+    },
+    {
+      "code": "MODODIVA",
+      "source": "agregador",
+      "origin_detail": "Cuponomia",
+      "description": "A chance de economizar 10% em suas compras aplicando código Mercado Livre",
+      "min_purchase": null,
+      "discount_label": "",
+      "published_at": "",
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
+    },
+    {
+      "code": "LARCOMESTILO",
+      "source": "agregador",
+      "origin_detail": "Cuponomia",
+      "description": "Casa e decoração com 8% OFF no Mercado Livre",
+      "min_purchase": null,
+      "discount_label": "8% OFF",
+      "published_at": "",
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
+    },
+    {
+      "code": "CASAELUZ",
+      "source": "agregador",
+      "origin_detail": "Cuponomia",
+      "description": "10% OFF no Mercado Livre aplicando cupom",
+      "min_purchase": null,
+      "discount_label": "10% OFF",
+      "published_at": "",
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
+    },
+    {
+      "code": "UPGRADEHOME",
+      "source": "agregador",
+      "origin_detail": "Cuponomia",
+      "description": "Aproveite 8% OFF no Mercado Livre com cupom",
+      "min_purchase": null,
+      "discount_label": "8% OFF",
+      "published_at": "",
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "ECONOMIZEI",
@@ -318,7 +428,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "MAISQUEOFERTA",
@@ -328,7 +438,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "PROMOCERTAML",
@@ -338,7 +448,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "LEVEAGORA30",
@@ -348,7 +458,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "LEVEAGORA25",
@@ -358,7 +468,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "SUPERDESCONTO",
@@ -368,7 +478,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "MAISPORMENOS",
@@ -378,7 +488,7 @@
       "min_purchase": null,
       "discount_label": "22% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "SHOWDEPROMO",
@@ -388,7 +498,7 @@
       "min_purchase": null,
       "discount_label": "20% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "MELILOREAL",
@@ -411,6 +521,16 @@
       "first_seen_at": "2026-12-03T12:37:37.199337+00:00"
     },
     {
+      "code": "MUNDOINFANTIL",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Seleção de Brinquedos com 12% OFF no Mercado Livre*",
+      "min_purchase": null,
+      "discount_label": "12% OFF",
+      "published_at": "",
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
+    },
+    {
       "code": "MELIELSEVE",
       "source": "agregador",
       "origin_detail": "Descontos Top",
@@ -428,7 +548,27 @@
       "min_purchase": null,
       "discount_label": "10% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
+    },
+    {
+      "code": "OBRAPRO",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Cupom de 10% OFF em Seleção de Ferramentas e Construção no Mercado Livre*",
+      "min_purchase": null,
+      "discount_label": "10% OFF",
+      "published_at": "",
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
+    },
+    {
+      "code": "CUIDADOESSENCIAL",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Whey Proteins, Pré-Treinos e Creatinas com 10% OFF no Cupom Mercado Livre*",
+      "min_purchase": null,
+      "discount_label": "10% OFF",
+      "published_at": "",
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "COLCHAO10",
@@ -438,7 +578,7 @@
       "min_purchase": null,
       "discount_label": "10% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "CELUCB",
@@ -448,7 +588,7 @@
       "min_purchase": null,
       "discount_label": "10% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "CBELETRO",
@@ -458,7 +598,7 @@
       "min_purchase": null,
       "discount_label": "5% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "SUPERPROMO15",
@@ -468,7 +608,7 @@
       "min_purchase": null,
       "discount_label": "15% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "BOMDEMAIS25",
@@ -478,7 +618,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "PROMOFLASH18",
@@ -488,7 +628,7 @@
       "min_purchase": null,
       "discount_label": "18% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "PRECINHO",
@@ -498,7 +638,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "CORREAQUIML30",
@@ -508,7 +648,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "QUEROPROMOS22",
@@ -518,7 +658,7 @@
       "min_purchase": null,
       "discount_label": "22% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "AMOMELI30",
@@ -528,7 +668,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "CORREPROAPP25",
@@ -538,7 +678,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "CORREAQUIML25",
@@ -548,7 +688,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "VALEAPENANOMELI25",
@@ -558,7 +698,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "CHEGUEIML25",
@@ -568,7 +708,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "PROMONOML30",
@@ -578,7 +718,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "CUPOMDOML30",
@@ -588,7 +728,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "COMMELI25",
@@ -598,7 +738,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "MAISOFERTAS22",
@@ -608,7 +748,7 @@
       "min_purchase": null,
       "discount_label": "22% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "PEGUESEUCUPOM",
@@ -618,7 +758,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "MEGADESCONTO",
@@ -628,7 +768,7 @@
       "min_purchase": null,
       "discount_label": "18% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "ACHEINOMELI",
@@ -638,7 +778,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "VALEPROMO",
@@ -648,7 +788,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "MEUACHADO",
@@ -658,7 +798,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "PROMOVALE",
@@ -668,7 +808,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "SUPERCUPOM",
@@ -678,7 +818,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "VAIBARATO",
@@ -688,7 +828,7 @@
       "min_purchase": null,
       "discount_label": "22% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "CUPOMDEHOJE",
@@ -698,7 +838,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "CORREAQUINOML",
@@ -708,7 +848,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "TUDOEMPROMO",
@@ -718,7 +858,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "MUITOBARATO",
@@ -728,7 +868,7 @@
       "min_purchase": null,
       "discount_label": "18% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "VEJAESSAPROMO",
@@ -738,7 +878,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "SALVAMEUBOLSO",
@@ -748,7 +888,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "HOJENOMELI",
@@ -758,7 +898,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "SUPERPROMO",
@@ -768,7 +908,7 @@
       "min_purchase": null,
       "discount_label": "20% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "DESCONTOAQUI",
@@ -778,7 +918,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "POUPAMAIS",
@@ -788,7 +928,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "MELHORDODIA",
@@ -798,7 +938,7 @@
       "min_purchase": null,
       "discount_label": "18% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "DESCONTOSUPREMO",
@@ -808,7 +948,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "BOAESCOLHAMELI",
@@ -818,7 +958,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "MLCUPOM",
@@ -828,7 +968,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "SEMPREMELI",
@@ -838,7 +978,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "ECONOMIZAMELI",
@@ -848,7 +988,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "PEGAESSEDESCONTO",
@@ -858,7 +998,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "SUPERVALEMELI",
@@ -868,7 +1008,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "ACHADOINCRIVEL",
@@ -878,7 +1018,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "POUPEMELI",
@@ -888,7 +1028,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "APROVEITAESSE",
@@ -898,7 +1038,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "CORREQUETEM",
@@ -908,7 +1048,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "TUDONOMELHOR",
@@ -918,7 +1058,7 @@
       "min_purchase": null,
       "discount_label": "20% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "EXCLUSIVONOMELI",
@@ -928,7 +1068,7 @@
       "min_purchase": null,
       "discount_label": "18% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "MELICUPOM",
@@ -938,7 +1078,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "VALEAPENANOML",
@@ -948,7 +1088,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "ECONOMIATOTAL",
@@ -958,7 +1098,7 @@
       "min_purchase": null,
       "discount_label": "20% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "CLUBEDECUPONS",
@@ -968,7 +1108,7 @@
       "min_purchase": null,
       "discount_label": "20% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "OPORTUNIDADE",
@@ -978,7 +1118,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "MELISUPERCLUB",
@@ -988,7 +1128,17 @@
       "min_purchase": null,
       "discount_label": "20% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
+    },
+    {
+      "code": "ECONOMIZE",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "30% OFF Acima de R$1 em Roupas, Vitaminas e Acessórios para Celular no Mercado Livre*",
+      "min_purchase": null,
+      "discount_label": "30% OFF",
+      "published_at": "",
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "VANTAGEMMELI",
@@ -998,7 +1148,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "QUEROOFF",
@@ -1008,7 +1158,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "MEUMIMO",
@@ -1018,7 +1168,7 @@
       "min_purchase": null,
       "discount_label": "25% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "PROMOFLASH15",
@@ -1028,7 +1178,7 @@
       "min_purchase": null,
       "discount_label": "15% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "QUEROPROMO22",
@@ -1061,16 +1211,6 @@
       "first_seen_at": "2026-12-03T12:37:37.199337+00:00"
     },
     {
-      "code": "QUEROJA25",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de Desconto Mercado Livre de 25% OFF em Beleza e Cuidados Pessoais*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-03T12:37:37.199337+00:00"
-    },
-    {
       "code": "MAISPORMENOS25",
       "source": "agregador",
       "origin_detail": "Descontos Top",
@@ -1088,7 +1228,7 @@
       "min_purchase": null,
       "discount_label": "R$200 OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "ELETRO300",
@@ -1098,37 +1238,7 @@
       "min_purchase": null,
       "discount_label": "R$300 OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
-    },
-    {
-      "code": "MELI18INTERNACIONAL",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Compras Internacionais com 18% OFF no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "18% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
-    },
-    {
-      "code": "MUNDOINFANT",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Brinquedos Selecionados com até 12% OFF no Cupom Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "até 12% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-03T12:37:37.199337+00:00"
-    },
-    {
-      "code": "MELI18INTER",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Compras Internacionais com 18% OFF no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "18% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "BLACKMELI",
@@ -1138,7 +1248,7 @@
       "min_purchase": null,
       "discount_label": "",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     },
     {
       "code": "BRNEW30",
@@ -1148,7 +1258,7 @@
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-03T13:14:57.511576+00:00"
+      "first_seen_at": "2026-12-03T19:31:16.733353+00:00"
     }
   ]
 }

@@ -32,7 +32,7 @@ TELEGRAM_CHANNELS: tuple[str, ...] = (
     "achadinhosml",
 )
 
-MAX_MESSAGE_AGE = timedelta(hours=48)
+MAX_MESSAGE_AGE = timedelta(hours=24)
 
 ML_MARKERS = ("mercado livre", "mercadolivre", "meli.la", "mercadolibre", "#meli", " meli ")
 OTHER_STORES = (

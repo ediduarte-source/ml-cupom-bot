@@ -1166,7 +1166,7 @@
       return { label: `⏱ Ativo há ${days} dias`, isFresh: false };
     }
 
-    const MAX_COUPON_AGE_MS = 48 * 60 * 60 * 1000;
+    const MAX_COUPON_AGE_MS = 24 * 60 * 60 * 1000;
 
     function isCouponActive(c) {
       const ts = c.first_seen_at || c.published_at;

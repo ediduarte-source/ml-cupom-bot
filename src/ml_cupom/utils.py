@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 
 from .models import Coupon, CouponSource
 
-DEFAULT_MAX_COUPON_AGE_HOURS = 48.0
+DEFAULT_MAX_COUPON_AGE_HOURS = 24.0
 
 # Palavras comuns em HTML/texto que frequentemente parecem códigos em caixa alta,
 # mas não são cupons reais.
