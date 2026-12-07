@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-06T20:50:15.765429+00:00",
+  "updated_at": "2026-12-07T02:07:39.577416+00:00",
   "total": 95,
   "sources": {
-    "Telegram @cupons_mercadolivre": 9,
+    "Telegram @cupons_mercadolivre": 12,
     "Telegram @promocoesdodia": 2,
     "Telegram @meliuz": 1,
     "Promobit": 3,
     "Cuponomia": 2,
-    "Descontos Top": 76,
+    "Descontos Top": 73,
     "PegaDesconto": 2
   },
   "coupons": [
@@ -100,6 +100,36 @@
       "discount_label": "10% OFF",
       "published_at": "2026-12-06T12:24:40+00:00",
       "first_seen_at": "2026-12-06T12:24:40+00:00"
+    },
+    {
+      "code": "MELIE9",
+      "source": "agregador",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPONS MERCADO LIVRE — R$100 OFF acima de R$999",
+      "min_purchase": null,
+      "discount_label": "R$100 OFF",
+      "published_at": "2026-12-06T22:00:16+00:00",
+      "first_seen_at": "2026-12-06T22:00:16+00:00"
+    },
+    {
+      "code": "MELIB5",
+      "source": "agregador",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPONS MERCADO LIVRE — R$20 OFF acima de R$119",
+      "min_purchase": null,
+      "discount_label": "R$20 OFF",
+      "published_at": "2026-12-06T22:00:16+00:00",
+      "first_seen_at": "2026-12-06T22:00:16+00:00"
+    },
+    {
+      "code": "4UMELI",
+      "source": "agregador",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPONS MERCADO LIVRE — R$40 OFF acima de R$399",
+      "min_purchase": null,
+      "discount_label": "R$40 OFF",
+      "published_at": "2026-12-06T22:00:16+00:00",
+      "first_seen_at": "2026-12-06T22:00:16+00:00"
     },
     {
       "code": "VOLTAAQUI25",
@@ -862,6 +892,16 @@
       "first_seen_at": "2026-12-06T12:26:11.288443+00:00"
     },
     {
+      "code": "OFERTAMELI",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Cupom Mercado Livre de 8% OFF em Compras Acima de R$199 - Limite de R$100*",
+      "min_purchase": null,
+      "discount_label": "8% OFF",
+      "published_at": "",
+      "first_seen_at": "2026-12-07T02:07:39.577416+00:00"
+    },
+    {
       "code": "LARCONECTADO",
       "source": "agregador",
       "origin_detail": "Descontos Top",
@@ -870,46 +910,6 @@
       "discount_label": "8% OFF",
       "published_at": "",
       "first_seen_at": "2026-12-06T20:50:15.765429+00:00"
-    },
-    {
-      "code": "MELIQJ",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom Mercado Livre de R$100 OFF em Todo o Site*",
-      "min_purchase": null,
-      "discount_label": "R$100 OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-05T22:38:01.487645+00:00"
-    },
-    {
-      "code": "6OMELI",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom Mercado Livre Hoje: R$40 OFF em Todo Site*",
-      "min_purchase": null,
-      "discount_label": "R$40 OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-05T22:38:01.487645+00:00"
-    },
-    {
-      "code": "WJMELI",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "R$20 OFF Acima de R$119 no Cupom de Desconto Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "R$20 OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-05T22:38:01.487645+00:00"
-    },
-    {
-      "code": "PROMOTECHCASA",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "TVs, Celulares e Eletrônicos com 10% OFF no Cupom Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "10% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-05T22:38:01.487645+00:00"
     },
     {
       "code": "ELETRO300",
