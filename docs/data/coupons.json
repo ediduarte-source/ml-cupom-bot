@@ -1,93 +1,12 @@
 {
-  "updated_at": "2026-12-09T06:59:50.807543+00:00",
-  "total": 84,
+  "updated_at": "2026-12-09T22:16:11.023512+00:00",
+  "total": 20,
   "sources": {
-    "Telegram @cupons_mercadolivre": 9,
-    "Promobit": 5,
-    "Descontos Top": 68,
-    "PegaDesconto": 2
+    "Telegram @cupons_mercadolivre": 8,
+    "Telegram @meliuz": 4,
+    "Descontos Top": 8
   },
   "coupons": [
-    {
-      "code": "MELIPROMOJA",
-      "source": "agregador",
-      "origin_detail": "Telegram @cupons_mercadolivre",
-      "description": "CUPONS MERCADO LIVRE — 25% OFF acima de R$1, limite de R$500",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "2026-12-08T11:53:26+00:00",
-      "first_seen_at": "2026-12-08T11:53:26+00:00"
-    },
-    {
-      "code": "MELIIY",
-      "source": "agregador",
-      "origin_detail": "Telegram @cupons_mercadolivre",
-      "description": "CUPONS MERCADO LIVRE — 15% OFF acima de R$200, limite de R$80",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
-      "published_at": "2026-12-08T12:06:01+00:00",
-      "first_seen_at": "2026-12-08T12:06:01+00:00"
-    },
-    {
-      "code": "USMELI",
-      "source": "agregador",
-      "origin_detail": "Telegram @cupons_mercadolivre",
-      "description": "CUPONS MERCADO LIVRE — 10% OFF acima de R$119, limite de R$40",
-      "min_purchase": null,
-      "discount_label": "10% OFF",
-      "published_at": "2026-12-08T12:06:01+00:00",
-      "first_seen_at": "2026-12-08T12:06:01+00:00"
-    },
-    {
-      "code": "MELIIS",
-      "source": "agregador",
-      "origin_detail": "Telegram @cupons_mercadolivre",
-      "description": "CUPONS MERCADO Livre — 15% OFF acima de R$200, limite de R$60",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
-      "published_at": "2026-12-08T12:11:17+00:00",
-      "first_seen_at": "2026-12-08T12:11:17+00:00"
-    },
-    {
-      "code": "5YMELI",
-      "source": "agregador",
-      "origin_detail": "Telegram @cupons_mercadolivre",
-      "description": "CUPOM MERCADO LIVRE — R$100 OFF acima de R$999",
-      "min_purchase": null,
-      "discount_label": "R$100 OFF",
-      "published_at": "2026-12-08T15:00:12+00:00",
-      "first_seen_at": "2026-12-08T15:00:12+00:00"
-    },
-    {
-      "code": "BUMELI",
-      "source": "agregador",
-      "origin_detail": "Telegram @cupons_mercadolivre",
-      "description": "CUPOM MERCADO LIVRE — 10% OFF acima de R$999, limite de R$150",
-      "min_purchase": null,
-      "discount_label": "10% OFF",
-      "published_at": "2026-12-08T16:07:46+00:00",
-      "first_seen_at": "2026-12-08T16:07:46+00:00"
-    },
-    {
-      "code": "ETMELI",
-      "source": "agregador",
-      "origin_detail": "Telegram @cupons_mercadolivre",
-      "description": "CUPONS MERCADO LIVRE — 15% OFF acima de R$299, limite de R$80",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
-      "published_at": "2026-12-08T18:01:47+00:00",
-      "first_seen_at": "2026-12-08T18:01:47+00:00"
-    },
-    {
-      "code": "MELIUM",
-      "source": "agregador",
-      "origin_detail": "Telegram @cupons_mercadolivre",
-      "description": "CUPONS MERCADO LIVRE — 15% OFF acima de R$159, limite de R$30",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
-      "published_at": "2026-12-08T18:01:47+00:00",
-      "first_seen_at": "2026-12-08T18:01:47+00:00"
-    },
     {
       "code": "MELI81",
       "source": "agregador",
@@ -99,684 +18,154 @@
       "first_seen_at": "2026-12-09T03:00:04+00:00"
     },
     {
-      "code": "EXCLUSIVONOMELI",
+      "code": "M9MELI",
       "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "Garanta 18% OFF com cupom Mercado Livre",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPOM MERCADO LIVRE — R$120 OFF acima de R$999",
       "min_purchase": null,
-      "discount_label": "18% OFF",
-      "published_at": "2026-12-08T14:29:24-0300",
-      "first_seen_at": "2026-12-08T17:29:24+00:00"
+      "discount_label": "R$120 OFF",
+      "published_at": "2026-12-09T12:00:07+00:00",
+      "first_seen_at": "2026-12-09T12:00:07+00:00"
     },
     {
-      "code": "SOECONOMIA",
+      "code": "MELIVC",
       "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "Use o cupom Mercado Livre e ganhe 25% OFF em selecionados",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPOM MERCADO LIVRE — R$50 OFF acima de R$399",
       "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "2026-12-08T14:18:29-0300",
-      "first_seen_at": "2026-12-08T17:18:29+00:00"
+      "discount_label": "R$50 OFF",
+      "published_at": "2026-12-09T12:00:07+00:00",
+      "first_seen_at": "2026-12-09T12:00:07+00:00"
     },
     {
-      "code": "SUPERPROMO35",
+      "code": "MELI03",
       "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "Cupom Mercado Livre: 35% OFF acima de R$ 1 (até R$ 500) em Selecionados",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPOM MERCADO LIVRE — R$20 OFF acima de R$119",
       "min_purchase": null,
-      "discount_label": "35% OFF",
-      "published_at": "2026-12-08T14:09:53-0300",
-      "first_seen_at": "2026-12-08T17:09:53+00:00"
+      "discount_label": "R$20 OFF",
+      "published_at": "2026-12-09T12:00:07+00:00",
+      "first_seen_at": "2026-12-09T12:00:07+00:00"
     },
     {
-      "code": "MODA20",
+      "code": "AQUINOMELI",
       "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPONS MERCADO LIVRE — 8% OFF acima de R$199, limite de R$100",
       "min_purchase": null,
-      "discount_label": "",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
+      "discount_label": "8% OFF",
+      "published_at": "2026-12-09T12:11:03+00:00",
+      "first_seen_at": "2026-12-09T12:11:03+00:00"
     },
     {
-      "code": "CONSUMI15",
+      "code": "MELIFY",
       "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPOM MERCADO LIVRE — 15% OFF acima de R$89, limite de R$40",
       "min_purchase": null,
-      "discount_label": "",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
+      "discount_label": "15% OFF",
+      "published_at": "2026-12-09T16:03:08+00:00",
+      "first_seen_at": "2026-12-09T16:03:08+00:00"
     },
     {
-      "code": "ECONOMIZEI",
+      "code": "MELI1P",
+      "source": "agregador",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPONS MERCADO LIVRE — 15% OFF acima de R$129, limite de R$80",
+      "min_purchase": null,
+      "discount_label": "15% OFF",
+      "published_at": "2026-12-09T18:04:06+00:00",
+      "first_seen_at": "2026-12-09T18:04:06+00:00"
+    },
+    {
+      "code": "MELIYR",
+      "source": "agregador",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPONS MERCADO LIVRE — 15% OFF acima de R$89, limite de R$20",
+      "min_purchase": null,
+      "discount_label": "15% OFF",
+      "published_at": "2026-12-09T18:04:06+00:00",
+      "first_seen_at": "2026-12-09T18:04:06+00:00"
+    },
+    {
+      "code": "VEMPROMELI",
+      "source": "agregador",
+      "origin_detail": "Telegram @meliuz",
+      "description": "Cupom Mercado Livre em Selecionados — limite R$ 500 OFF",
+      "min_purchase": null,
+      "discount_label": "R$ 500 OFF",
+      "published_at": "2026-12-09T19:21:28+00:00",
+      "first_seen_at": "2026-12-09T19:21:28+00:00"
+    },
+    {
+      "code": "AVENE15",
+      "source": "agregador",
+      "origin_detail": "Telegram @meliuz",
+      "description": "Cupons Mercado Livre em Selecionados — limite R$ 145 OFF",
+      "min_purchase": null,
+      "discount_label": "R$ 145 OFF",
+      "published_at": "2026-12-09T21:12:09+00:00",
+      "first_seen_at": "2026-12-09T21:12:09+00:00"
+    },
+    {
+      "code": "DUCRAY15",
+      "source": "agregador",
+      "origin_detail": "Telegram @meliuz",
+      "description": "Cupons Mercado Livre em Selecionados — limite R$ 145 OFF",
+      "min_purchase": null,
+      "discount_label": "R$ 145 OFF",
+      "published_at": "2026-12-09T21:12:09+00:00",
+      "first_seen_at": "2026-12-09T21:12:09+00:00"
+    },
+    {
+      "code": "ISDIN15",
+      "source": "agregador",
+      "origin_detail": "Telegram @meliuz",
+      "description": "Cupons Mercado Livre em Selecionados — limite R$ 145 OFF",
+      "min_purchase": null,
+      "discount_label": "R$ 145 OFF",
+      "published_at": "2026-12-09T21:12:09+00:00",
+      "first_seen_at": "2026-12-09T21:12:09+00:00"
+    },
+    {
+      "code": "AQUITEMPROMO",
       "source": "agregador",
       "origin_detail": "Descontos Top",
-      "description": "Cupom Mercado Livre de 30% OFF em Até 300 itens*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "OFFPRATECHCASA",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Tecnologia e Eletros com 10% OFF no Cupom de Desconto Mercado Livre*",
+      "description": "Tecnologia com 10% OFF no Cupom de Desconto Mercado Livre*",
       "min_purchase": null,
       "discount_label": "10% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-08T12:06:03+00:00"
+      "first_seen_at": "2026-12-09T22:16:11.023512+00:00"
     },
     {
-      "code": "MAISQUEOFERTA",
+      "code": "ECONOMIZEI22",
       "source": "agregador",
       "origin_detail": "Descontos Top",
-      "description": "Produtos Selecionados com 25% OFF no Cupom de Desconto Mercado Livre",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "PROMOCERTAML",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom Mercado Livre de 30% OFF em Roupas, Acessórios e Calçados",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "LEVEAGORA30",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Calçados, Joias e Roupas com 30% OFF no Cupom de Desconto Mercado Livre",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "SOECONOMIA25",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Calçados, Roupas e Bolsas com 25% OFF no Cupom ML*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "LEVEAGORA25",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Seleção de Beleza com 25% OFF no Cupom Mercado Livre",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "SUPERDESCONTO",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de Desconto Mercado Livre de 25% OFF em Produtos de Beleza",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "MAISPORMENOS",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom Mercado Livre de 22% OFF em Colágenos, Magnésios e Creatinas Selecionadas",
+      "description": "22% OFF em Seleção de Moda no Cupom Mercado Livre*",
       "min_purchase": null,
       "discount_label": "22% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
+      "first_seen_at": "2026-12-09T22:16:11.023512+00:00"
     },
     {
-      "code": "SHOWDEPROMO",
+      "code": "TOYSPLUS10",
       "source": "agregador",
       "origin_detail": "Descontos Top",
-      "description": "Cupom de Desconto Mercado Livre de 20% OFF em Suplementos Selecionados*",
-      "min_purchase": null,
-      "discount_label": "20% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "MELIELSEVE",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de 15% OFF em Produtos Capilares Elseve no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "MELILOREAL",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Produtos L'Oréal Selecionados com 15% OFF no Cupom de Desconto Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "MELIGARNIER",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Desconto de 15% OFF em Cosméticos Garnier no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "SAMSUNG10OFF",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom Mercado Livre de 10% OFF em Seleção de Smartwatches e Celulares Samsung*",
+      "description": "10% OFF em Brinquedos Selecionados no Cupom Mercado Livre*",
       "min_purchase": null,
       "discount_label": "10% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
+      "first_seen_at": "2026-12-09T22:16:11.023512+00:00"
     },
     {
-      "code": "COLCHAO10",
+      "code": "PEGUEISEU30",
       "source": "agregador",
       "origin_detail": "Descontos Top",
-      "description": "Colchões Selecionados com 10% OFF no Cupom Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "10% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "CELUCB",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Código Promocional Mercado Livre: iPhones e Celulares com 10% OFF*",
-      "min_purchase": null,
-      "discount_label": "10% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "CBELETRO",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom Mercado Livre de 5% OFF em Eletrodomésticos Selecionados*",
-      "min_purchase": null,
-      "discount_label": "5% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "VOLTAAQUI25",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom Mercado Livre de 25% OFF em Produtos Selecionados*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "PRECINHO",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "30% OFF Acima de R$29 em Moda, Acessórios para Celular e Suplementos no Mercado Livre*",
+      "description": "Suplementos Alimentares Selecionados com 30% OFF no Mercado Livre*",
       "min_purchase": null,
       "discount_label": "30% OFF",
       "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "PEGUESEUCUPOM",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "25% OFF Acima de R$1 em Calças, Pijamas e Itens para Casa no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "MEGADESCONTO",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "18% OFF em Roupas Fitness, Fones e Acessórios para Celular no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "18% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "ACHEINOMELI",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Código Promocional Mercado Livre com 25% OFF em Roupas, Bonés e Acessórios para Veículos*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "VALEPROMO",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "30% OFF em Moda, Beleza e Peças Automotivas com Código Promocional Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "MEUACHADO",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de Desconto Mercado Livre de 25% OFF Acima de R$1 em Moda, Ferramentas e Utilidades*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "PROMOVALE",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de 30% OFF Acima de R$1 em Moda, Ferramentas e Acessórios para Veículos no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "SUPERCUPOM",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de 25% OFF em Moda, Beleza e Ferramentas no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "VAIBARATO",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de Desconto Mercado Livre: 22% OFF Acima de R$1 em Moda, Acessórios para Veículos e Produtos para Pets*",
-      "min_purchase": null,
-      "discount_label": "22% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "CUPOMDEHOJE",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de 25% OFF em Moda, Livros e Instrumentos Musicais no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "CORREAQUINOML",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de Desconto Mercado Livre de 30% OFF com Até R$500 de Limite em Moda, Beleza e Som Automotivo*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "TUDOEMPROMO",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "25% OFF Acima de R$1 em Moda, Produtos para Bebês e Acessórios para Celular no Cupom ML*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "MUITOBARATO",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Código Promocional Mercado Livre de 18% OFF em Moda, Acessórios para Celular e Itens para Casa*",
-      "min_purchase": null,
-      "discount_label": "18% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "VEJAESSAPROMO",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "25% OFF Acima de R$1 em Itens para Bebês, Cosméticos e Vitaminas no Cupom ML*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "SALVAMEUBOLSO",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Itens com 30% OFF em Roupas, Fones e Acessórios Automotivos no Cupom de Desconto Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "HOJENOMELI",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Código Promocional Mercado Livre: 30% OFF Acima de R$1 em Calçados, Beleza e Acessórios para Celular*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "SUPERPROMO",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "20% OFF Acima de R$29 em Produtos Selecionados no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "20% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "DESCONTOAQUI",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "30% OFF Acima de R$1 em Peças Automotivas, Beleza e Roupas com Cupom Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "POUPAMAIS",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Código Promocional Mercado Livre: 25% OFF em Moda, Ferramentas e Itens para Casa*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "MELHORDODIA",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "18% OFF em Calçados, Moda e Acessórios para Veículos usando Cupom Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "18% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "DESCONTOSUPREMO",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "25% OFF acima de R$1 em seleção de produtos com cupom Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "BOAESCOLHAMELI",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "30% OFF em Peças Automotivas, Cosméticos e Acessórios para Celular no Cupom Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "MLCUPOM",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom Meli de 25% OFF em Moda, Fones e Ferramentas*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "SEMPREMELI",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "30% OFF Acima de R$1 em Ferramentas, Joias e Acessórios para Celular com Cupom ML*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "ECONOMIZAMELI",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "25% OFF Acima de R$1 em Moda, Ferramentas e Itens para Casa no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "PEGAESSEDESCONTO",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "25% OFF Acima de R$1 em Informática, Ferramentas e Móveis no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "SUPERVALEMELI",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "30% OFF em Peças Automotivas, Cosméticos e Acessórios para Celular no Cupom de Desconto Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "ACHADOINCRIVEL",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "25% OFF em Informática, Moda e Produtos de Beleza usando Cupom Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "POUPEMELI",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "30% OFF com Limite de R$500 em Calçados, Óculos e Ferramentas no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "APROVEITAESSE",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "25% OFF em Moda, Ferramentas e Produtos para Pets com Cupom de Desconto Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "CORREQUETEM",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de Desconto Mercado Livre de 30% OFF em Fones, Acessórios para Celular e Utilidades para Casa*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "TUDONOMELHOR",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "20% OFF Acima de R$1 em Roupas, Cosméticos e Acessórios para Celular no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "20% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "MELICUPOM",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de 30% OFF com Limite de Até R$500 em Conjuntos, Cosméticos e Acessórios para Celular no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "VALEAPENANOML",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de Desconto Mercado Livre de 25% OFF em Malas, Relógios e Produtos para Pets*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "ECONOMIATOTAL",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "20% OFF em Calçados, Malas e Ferramentas usando Cupom Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "20% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "CLUBEDECUPONS",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de 20% OFF Acima de R$1 em Bonés, Relógios e Acessórios para Celular no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "20% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "OPORTUNIDADE",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "25% OFF em Calçados, Ferramentas e Cosméticos com Cupom de Desconto Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "MELISUPERCLUB",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de 20% OFF em Leggings, Ferramentas e Utilidades para Casa no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "20% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "ECONOMIZE",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "30% OFF Acima de R$1 em Roupas, Vitaminas e Acessórios para Celular no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "VANTAGEMMELI",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Código Promocional Mercado Livre: 25% OFF em Calças, Capas para Celular e Vitaminas*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "QUEROOFF",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "30% OFF em Calçados, Cosméticos e Ferramentas com Cupom de Desconto Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "MEUMIMO",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "25% OFF em Fones, Cabos USB-C e Acessórios para Casa usando Cupom Meli*",
-      "min_purchase": null,
-      "discount_label": "25% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "DESCONTODOML22",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "22% OFF em Moda, Acessórios para Celular e Suplementos no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "22% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "OFFPRAVC30",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom ML de 30% OFF em Ferramentas, Peças Automotivas e Acessórios*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "PEGAESSA30",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de Desconto Mercado Livre de 30% OFF em Produtos para Casa e Beleza*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
+      "first_seen_at": "2026-12-09T22:16:11.023512+00:00"
     },
     {
       "code": "OFERTAS35",
@@ -787,16 +176,6 @@
       "discount_label": "35% OFF",
       "published_at": "",
       "first_seen_at": "2026-12-08T22:28:15.511451+00:00"
-    },
-    {
-      "code": "02MELI",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom 15% OFF nas Entregas Full do Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-09T06:59:50.807543+00:00"
     },
     {
       "code": "15OFFWATCH",
@@ -827,26 +206,6 @@
       "discount_label": "15% OFF",
       "published_at": "",
       "first_seen_at": "2026-12-08T22:28:15.511451+00:00"
-    },
-    {
-      "code": "BLACKMELI",
-      "source": "agregador",
-      "origin_detail": "PegaDesconto",
-      "description": "",
-      "min_purchase": null,
-      "discount_label": "",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "BRNEW30",
-      "source": "agregador",
-      "origin_detail": "PegaDesconto",
-      "description": "Cupom desconto Temu de 30% OFF para novos clientes",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
     }
   ]
 }
