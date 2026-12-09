@@ -1,23 +1,13 @@
 {
-  "updated_at": "2026-12-08T22:28:15.511451+00:00",
-  "total": 85,
+  "updated_at": "2026-12-09T06:59:50.807543+00:00",
+  "total": 84,
   "sources": {
     "Telegram @cupons_mercadolivre": 9,
-    "Promobit": 6,
+    "Promobit": 5,
     "Descontos Top": 68,
     "PegaDesconto": 2
   },
   "coupons": [
-    {
-      "code": "MELIXY",
-      "source": "agregador",
-      "origin_detail": "Telegram @cupons_mercadolivre",
-      "description": "CUPOM MERCADO LIVRE — R$40 OFF acima de R$199",
-      "min_purchase": null,
-      "discount_label": "R$40 OFF",
-      "published_at": "2026-12-08T03:00:06+00:00",
-      "first_seen_at": "2026-12-08T03:00:06+00:00"
-    },
     {
       "code": "MELIPROMOJA",
       "source": "agregador",
@@ -99,6 +89,16 @@
       "first_seen_at": "2026-12-08T18:01:47+00:00"
     },
     {
+      "code": "MELI81",
+      "source": "agregador",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPOM MERCADO LIVRE — R$40 OFF acima de R$199",
+      "min_purchase": null,
+      "discount_label": "R$40 OFF",
+      "published_at": "2026-12-09T03:00:04+00:00",
+      "first_seen_at": "2026-12-09T03:00:04+00:00"
+    },
+    {
       "code": "EXCLUSIVONOMELI",
       "source": "agregador",
       "origin_detail": "Promobit",
@@ -122,21 +122,11 @@
       "code": "SUPERPROMO35",
       "source": "agregador",
       "origin_detail": "Promobit",
-      "description": "Cupom Mercado Livre: 35% OFF em produtos selecionados",
+      "description": "Cupom Mercado Livre: 35% OFF acima de R$ 1 (até R$ 500) em Selecionados",
       "min_purchase": null,
       "discount_label": "35% OFF",
       "published_at": "2026-12-08T14:09:53-0300",
       "first_seen_at": "2026-12-08T17:09:53+00:00"
-    },
-    {
-      "code": "OFFPRATECHCASA",
-      "source": "agregador",
-      "origin_detail": "Promobit",
-      "description": "Use o cupom Mercado Livre e ganhe 10% OFF em Eletrônicos",
-      "min_purchase": null,
-      "discount_label": "10% OFF",
-      "published_at": "2026-12-08T09:06:03-0300",
-      "first_seen_at": "2026-12-08T12:06:03+00:00"
     },
     {
       "code": "MODA20",
@@ -167,6 +157,16 @@
       "discount_label": "30% OFF",
       "published_at": "",
       "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
+    },
+    {
+      "code": "OFFPRATECHCASA",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Tecnologia e Eletros com 10% OFF no Cupom de Desconto Mercado Livre*",
+      "min_purchase": null,
+      "discount_label": "10% OFF",
+      "published_at": "",
+      "first_seen_at": "2026-12-08T12:06:03+00:00"
     },
     {
       "code": "MAISQUEOFERTA",
@@ -267,16 +267,6 @@
       "discount_label": "15% OFF",
       "published_at": "",
       "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "ECONOMIZEI22",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "22% OFF em Seleção de Moda no Cupom Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "22% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T00:41:31.032383+00:00"
     },
     {
       "code": "MELIGARNIER",
@@ -467,16 +457,6 @@
       "discount_label": "18% OFF",
       "published_at": "",
       "first_seen_at": "2026-12-08T11:18:01.471311+00:00"
-    },
-    {
-      "code": "PEGUEISEU30",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Suplementos Alimentares Selecionados com 30% OFF no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "first_seen_at": "2026-12-08T00:41:31.032383+00:00"
     },
     {
       "code": "VEJAESSAPROMO",
@@ -807,6 +787,16 @@
       "discount_label": "35% OFF",
       "published_at": "",
       "first_seen_at": "2026-12-08T22:28:15.511451+00:00"
+    },
+    {
+      "code": "02MELI",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Cupom 15% OFF nas Entregas Full do Mercado Livre*",
+      "min_purchase": null,
+      "discount_label": "15% OFF",
+      "published_at": "",
+      "first_seen_at": "2026-12-09T06:59:50.807543+00:00"
     },
     {
       "code": "15OFFWATCH",
