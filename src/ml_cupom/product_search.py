@@ -139,36 +139,95 @@ def pick_best_coupon_for_price(price: float, coupons: list[Coupon]) -> tuple[Cou
     return best_coupon, best_discount
 
 
+def _find_buscape_hits(obj: Any, depth: int = 0) -> list[dict[str, Any]]:
+    if depth > 7:
+        return []
+    if (
+        isinstance(obj, list)
+        and obj
+        and isinstance(obj[0], dict)
+        and "name" in obj[0]
+        and "price" in obj[0]
+    ):
+        return obj
+    if isinstance(obj, dict):
+        for val in obj.values():
+            found = _find_buscape_hits(val, depth + 1)
+            if found:
+                return found
+    return []
+
+
+def _normalize_store_from_merchant(merchant_name: str) -> str:
+    low = (merchant_name or "").lower()
+    if "mercado livre" in low or "meli" in low:
+        return "mercadolivre"
+    if "shopee" in low:
+        return "shopee"
+    if "amazon" in low:
+        return "amazon"
+    if "aliexpress" in low:
+        return "aliexpress"
+    return merchant_name.strip() or "mercadolivre"
+
+
 async def search_mercadolivre_offers(
     query: str,
     limit: int = 10,
     timeout_seconds: float = 15.0,
 ) -> list[ProductOffer]:
-    """Busca ofertas reais na API pública do Mercado Livre Brasil."""
-    url = "https://api.mercadolibre.com/sites/MLB/search"
-    async with httpx.AsyncClient(headers=DEFAULT_HEADERS, timeout=timeout_seconds) as client:
-        response = await client.get(url, params={"q": query, "limit": limit})
+    """Busca ofertas reais multi-loja via Buscapé (HTTP 200, sem API bloqueada)."""
+    from bs4 import BeautifulSoup
+
+    url = "https://www.buscape.com.br/search"
+    async with httpx.AsyncClient(
+        headers=DEFAULT_HEADERS,
+        timeout=timeout_seconds,
+        follow_redirects=True,
+    ) as client:
+        response = await client.get(url, params={"q": query})
         if response.status_code != 200:
             return []
-        data = response.json()
 
+    soup = BeautifulSoup(response.text, "html.parser")
+    nd = soup.find("script", id="__NEXT_DATA__")
+    if not nd or not nd.string:
+        return []
+    try:
+        data = json.loads(nd.string)
+    except json.JSONDecodeError:
+        return []
+
+    hits = _find_buscape_hits(data)
     offers: list[ProductOffer] = []
-    for item in data.get("results", []):
-        price = float(item.get("price") or 0.0)
+    for item in hits[:limit]:
+        try:
+            price = float(item.get("price") or 0.0)
+        except (TypeError, ValueError):
+            continue
         if price <= 0:
             continue
-        shipping_info = item.get("shipping") or {}
-        free_shipping = bool(shipping_info.get("free_shipping"))
+        best_offer = item.get("bestOffer") if isinstance(item.get("bestOffer"), dict) else {}
+        merchant = str(
+            best_offer.get("merchantName")
+            or best_offer.get("storeName")
+            or "Buscapé"
+        )
+        store_id = _normalize_store_from_merchant(merchant)
+        raw_url = str(item.get("url") or "")
+        full_url = raw_url if raw_url.startswith("http") else f"https://www.buscape.com.br{raw_url}"
+        img = item.get("image")
+        thumb = img.get("url", "") if isinstance(img, dict) else (str(img) if img else "")
         offers.append(
             ProductOffer(
-                title=str(item.get("title") or "").strip(),
-                store="mercadolivre",
+                title=str(item.get("name") or "").strip(),
+                store=store_id,
                 price=round(price, 2),
-                shipping=0.0 if free_shipping else 19.90,
-                free_shipping=free_shipping,
-                url=str(item.get("permalink") or ""),
-                thumbnail=str(item.get("thumbnail") or ""),
-                final_price=round(price + (0.0 if free_shipping else 19.90), 2),
+                shipping=0.0,
+                free_shipping=False,
+                url=full_url,
+                thumbnail=thumb,
+                final_price=round(price, 2),
             )
         )
     return offers

@@ -2119,9 +2119,17 @@
     });
 
     // === Busca de Produto, Simulação de Cupom + Frete e Monitoramento ===
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     const TRACKER_KEY = "economiza_tracked_products_v1";
     let trackedProducts = loadJson(TRACKER_KEY, []);
-    let lastSearchOffers = [];
 
     function updateTrackedBadges() {
       const n = trackedProducts.length;
@@ -2191,103 +2199,73 @@
       let best = null;
       let bestDisc = 0;
       for (const c of list) {
-        const d = estimateCouponDiscountJS(price, c);
+        const d = estimateCouponDiscountJS(price || 200, c);
         if (d > bestDisc) {
           bestDisc = d;
           best = c;
         }
       }
-      return { coupon: best, discount: bestDisc };
+      return { coupon: best, discount: price > 0 ? bestDisc : 0, activeCount: list.length };
     }
 
-    async function fetchMLOffers(query) {
-      const res = await fetch(`https://api.mercadolibre.com/sites/MLB/search?q=${encodeURIComponent(query)}&limit=12`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      const offers = (data.results || [])
-        .filter((item) => item && item.price > 0)
-        .map((item) => {
-          const price = Number(item.price);
-          const freeShip = Boolean(item.shipping && item.shipping.free_shipping);
-          const shipping = freeShip ? 0 : 19.9;
-          const { coupon, discount } = pickBestCouponJS(price, "mercadolivre");
-          const finalPrice = Math.max(0, price - discount) + shipping;
-          return {
-            title: item.title || "Produto",
-            store: "mercadolivre",
-            price,
-            shipping,
-            freeShip,
-            url: item.permalink || "#",
-            thumb: (item.thumbnail || "").replace(/^http:/, "https:"),
-            couponCode: coupon ? coupon.code : "",
-            couponDiscount: discount,
-            finalPrice: Math.round(finalPrice * 100) / 100,
-          };
-        });
-      offers.sort((a, b) => a.finalPrice - b.finalPrice);
-      return offers;
-    }
-
-    function renderMultiStoreQuickLinks(query) {
-      const q = encodeURIComponent(query);
-      const links = [
-        { store: "shopee", name: "🛍️ Shopee", url: `https://shopee.com.br/search?keyword=${q}` },
-        { store: "amazon", name: "📦 Amazon Brasil", url: `https://www.amazon.com.br/s?k=${q}` },
-        { store: "aliexpress", name: "🌐 AliExpress", url: `https://pt.aliexpress.com/wholesale?SearchText=${q}` },
-        { store: null, name: "📊 Histórico (Zoom)", url: `https://www.zoom.com.br/search?q=${q}` },
-      ];
-      document.getElementById("prodMultiStoreLinks").innerHTML = `
-        <div class="store-links-row">
-          ${links
-            .map((l) => {
-              const activeCount = l.store ? (feedByStore[l.store] || []).filter((c) => isCouponActive(c)).length : 0;
-              const sub = l.store ? `${activeCount} cupom(ns) ativo(s)` : "Ver gráfico histórico";
-              return `<a class="store-quick-link" href="${l.url}" target="_blank" rel="noopener">
-                <strong>${l.name}</strong>
-                <small>${sub} →</small>
-              </a>`;
-            })
-            .join("")}
-        </div>`;
-    }
-
-    async function runProductSearch() {
+    function runProductSearch() {
       const query = document.getElementById("prodQueryInput").value.trim();
       if (!query) return showToast("Digite o nome de um produto para buscar.");
-      renderMultiStoreQuickLinks(query);
+      const refPrice = parseFloat(document.getElementById("prodTargetInput").value) || 0;
+      const q = encodeURIComponent(query);
+
+      const stores = [
+        { id: "mercadolivre", name: "🟡 Mercado Livre", url: `https://lista.mercadolivre.com.br/${encodeURIComponent(query.replace(/\s+/g, "-"))}` },
+        { id: "shopee", name: "🛍️ Shopee", url: `https://shopee.com.br/search?keyword=${q}` },
+        { id: "amazon", name: "📦 Amazon Brasil", url: `https://www.amazon.com.br/s?k=${q}` },
+        { id: "aliexpress", name: "🌐 AliExpress", url: `https://pt.aliexpress.com/wholesale?SearchText=${q}` },
+      ];
+
+      document.getElementById("prodMultiStoreLinks").innerHTML = `
+        <div class="store-links-row">
+          <a class="store-quick-link" href="https://www.buscape.com.br/search?q=${q}" target="_blank" rel="noopener">
+            <strong>📊 Buscapé (Todas as lojas)</strong>
+            <small>Comparar menor preço →</small>
+          </a>
+          <a class="store-quick-link" href="https://www.zoom.com.br/search?q=${q}" target="_blank" rel="noopener">
+            <strong>📈 Zoom (Histórico de Preço)</strong>
+            <small>Ver gráfico de 6 meses →</small>
+          </a>
+        </div>`;
+
       const listEl = document.getElementById("prodResultsList");
-      listEl.innerHTML = `<div class="empty-state">Buscando ofertas e simulando cupons + frete...</div>`;
-      try {
-        lastSearchOffers = await fetchMLOffers(query);
-        if (!lastSearchOffers.length) {
-          listEl.innerHTML = `<div class="empty-state">Nenhuma oferta encontrada no Mercado Livre. Use os links acima para comparar nas demais lojas.</div>`;
-          return;
-        }
-        listEl.innerHTML = lastSearchOffers
-          .map((o) => `
+      listEl.innerHTML = stores
+        .map((s) => {
+          const { coupon, discount, activeCount } = pickBestCouponJS(refPrice, s.id);
+          const simulatedFinal = refPrice > 0 ? Math.max(0, refPrice - discount) : null;
+          return `
             <article class="offer-card">
-              <img class="offer-thumb" src="${o.thumb}" alt="" loading="lazy" />
               <div class="offer-body">
-                <div class="offer-title">${escapeHtml(o.title)}</div>
-                <div class="offer-prices">
-                  <span class="offer-final">${formatBRL(o.finalPrice)}</span>
-                  ${o.couponDiscount > 0 ? `<span class="offer-orig">${formatBRL(o.price)}</span>` : ""}
-                </div>
+                <div class="offer-title">${s.name} — ${escapeHtml(query)}</div>
+                ${
+                  simulatedFinal !== null
+                    ? `<div class="offer-prices">
+                        <span class="offer-final">${formatBRL(simulatedFinal)}</span>
+                        ${discount > 0 ? `<span class="offer-orig">${formatBRL(refPrice)}</span>` : ""}
+                      </div>`
+                    : ""
+                }
                 <div class="offer-badges">
-                  <span class="offer-badge ${o.freeShip ? "free" : ""}">${o.freeShip ? "🚚 Frete Grátis" : `🚚 Frete ~${formatBRL(o.shipping)}`}</span>
-                  ${o.couponCode ? `<span class="offer-badge coupon">🎟️ ${o.couponCode} (-${formatBRL(o.couponDiscount)})</span>` : ""}
+                  <span class="offer-badge free">${activeCount} cupom(ns) ativo(s) 24h</span>
+                  ${
+                    coupon
+                      ? `<span class="offer-badge coupon">🎟️ Melhor cupom: ${coupon.code}${discount > 0 ? ` (-${formatBRL(discount)})` : coupon.discount_label ? ` (${escapeHtml(coupon.discount_label)})` : ""}</span>`
+                      : `<span class="offer-badge">Sem cupom elegível agora</span>`
+                  }
                 </div>
                 <div class="offer-actions">
-                  ${o.couponCode ? `<button class="offer-btn" type="button" onclick="copyText('${o.couponCode}', 'Cupom ${o.couponCode} copiado!')">Copiar cupom</button>` : ""}
-                  <a class="offer-btn primary" href="${o.url}" target="_blank" rel="noopener">Ver oferta →</a>
+                  ${coupon ? `<button class="offer-btn" type="button" onclick="copyText('${coupon.code}', 'Cupom ${coupon.code} copiado!')">Copiar ${coupon.code}</button>` : ""}
+                  <a class="offer-btn primary" href="${s.url}" target="_blank" rel="noopener">Buscar na loja →</a>
                 </div>
               </div>
-            </article>`)
-          .join("");
-      } catch {
-        listEl.innerHTML = `<div class="empty-state">Não foi possível consultar a API agora. Use os botões acima para comparar diretamente nas lojas.</div>`;
-      }
+            </article>`;
+        })
+        .join("");
     }
 
     function buildSparklineSvg(history) {
@@ -2328,19 +2306,35 @@
                 <button class="offer-btn" type="button" onclick="removeTrackedProduct(${idx})">Remover</button>
               </div>
               <div class="tracker-stats">
-                <div class="tracker-stat"><span style="color:var(--muted);">Atual</span><strong>${latest !== null ? formatBRL(latest) : "—"}</strong></div>
+                <div class="tracker-stat"><span style="color:var(--muted);">Último</span><strong>${latest !== null ? formatBRL(latest) : "—"}</strong></div>
                 <div class="tracker-stat"><span style="color:var(--muted);">Menor hist.</span><strong style="color:#34d399;">${lowest !== null ? formatBRL(lowest) : "—"}</strong></div>
                 <div class="tracker-stat"><span style="color:var(--muted);">Alvo</span><strong style="color:var(--gold);">${p.targetPrice ? formatBRL(p.targetPrice) : "—"}</strong></div>
               </div>
               ${buildSparklineSvg(hist)}
               <div class="offer-actions">
-                <button class="offer-btn primary" type="button" onclick="document.getElementById('prodQueryInput').value='${escapeHtml(p.query).replace(/'/g, "\\'")}';document.getElementById('tabSearchBtn').click();runProductSearch();">Ver ofertas</button>
-                <a class="offer-btn" href="https://www.zoom.com.br/search?q=${encodeURIComponent(p.query)}" target="_blank" rel="noopener">Histórico Zoom</a>
+                <button class="offer-btn primary" type="button" onclick="logTrackedPrice(${idx})">+ Registrar preço</button>
+                <button class="offer-btn" type="button" onclick="document.getElementById('prodQueryInput').value='${escapeHtml(p.query).replace(/'/g, "\\'")}';document.getElementById('tabSearchBtn').click();runProductSearch();">Buscar lojas</button>
+                <a class="offer-btn" href="https://www.zoom.com.br/search?q=${encodeURIComponent(p.query)}" target="_blank" rel="noopener">Zoom</a>
               </div>
             </article>`;
         })
         .join("");
     }
+
+    window.logTrackedPrice = function (idx) {
+      const p = trackedProducts[idx];
+      if (!p) return;
+      const raw = prompt(`Qual o menor preço encontrado agora para "${p.query}"? (Ex: 289,90)`);
+      if (!raw) return;
+      const val = parseAmount(raw);
+      if (!val || val <= 0) return showToast("Valor inválido.");
+      p.history = p.history || [];
+      p.history.push({ ts: new Date().toISOString(), minPrice: val });
+      if (p.history.length > 90) p.history = p.history.slice(-90);
+      saveJson(TRACKER_KEY, trackedProducts);
+      renderTrackedProducts();
+      showToast(`Preço ${formatBRL(val)} registrado!`);
+    };
 
     window.removeTrackedProduct = function (idx) {
       trackedProducts.splice(idx, 1);
@@ -2354,7 +2348,7 @@
       if (e.key === "Enter") runProductSearch();
     });
 
-    document.getElementById("trackCurrentProdBtn").addEventListener("click", async () => {
+    document.getElementById("trackCurrentProdBtn").addEventListener("click", () => {
       const query = document.getElementById("prodQueryInput").value.trim();
       if (!query) return showToast("Digite o nome do produto primeiro.");
       const targetRaw = parseFloat(document.getElementById("prodTargetInput").value);
@@ -2366,39 +2360,14 @@
       } else if (targetPrice) {
         existing.targetPrice = targetPrice;
       }
-      if (lastSearchOffers.length) {
-        const best = lastSearchOffers[0];
-        existing.history.push({
-          ts: new Date().toISOString(),
-          minPrice: best.finalPrice,
-          bestCoupon: best.couponCode || "",
-        });
-      }
       saveJson(TRACKER_KEY, trackedProducts);
       renderTrackedProducts();
       showToast(`"${query}" adicionado ao monitoramento!`);
     });
 
-    document.getElementById("refreshAllTrackedBtn").addEventListener("click", async () => {
-      if (!trackedProducts.length) return;
-      showToast("Atualizando preços monitorados...");
-      for (const p of trackedProducts) {
-        try {
-          const offers = await fetchMLOffers(p.query);
-          if (offers.length) {
-            p.history = p.history || [];
-            p.history.push({
-              ts: new Date().toISOString(),
-              minPrice: offers[0].finalPrice,
-              bestCoupon: offers[0].couponCode || "",
-            });
-            if (p.history.length > 90) p.history = p.history.slice(-90);
-          }
-        } catch {}
-      }
-      saveJson(TRACKER_KEY, trackedProducts);
+    document.getElementById("refreshAllTrackedBtn").addEventListener("click", () => {
+      loadFeed(true);
       renderTrackedProducts();
-      showToast("Preços monitorados atualizados!");
     });
 
     updateTrackedBadges();
