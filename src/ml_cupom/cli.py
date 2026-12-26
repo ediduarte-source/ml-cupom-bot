@@ -87,6 +87,22 @@ def build_parser() -> argparse.ArgumentParser:
     )
     _add_cart_args(apply_cmd)
 
+    # Comando: search (busca produto, simula cupons + frete e permite monitorar)
+    search_cmd = subparsers.add_parser(
+        "search",
+        help="Busca produto, simula cupons ativos + frete e salva histórico/monitoramento.",
+    )
+    search_cmd.add_argument("query", type=str, help="Nome do produto para buscar (ex: 'Air Fryer').")
+    search_cmd.add_argument("--limit", type=int, default=10, help="Máximo de ofertas exibidas (padrão: 10).")
+    search_cmd.add_argument("--track", action="store_true", help="Adicionar produto ao monitoramento de preço.")
+    search_cmd.add_argument("--target", type=float, default=None, help="Preço-alvo em R$ para alerta.")
+
+    # Comando: monitor (atualiza preços de todos os produtos monitorados)
+    subparsers.add_parser(
+        "monitor",
+        help="Atualiza preços e histórico dos produtos monitorados em tracked_products.json.",
+    )
+
     return parser
 
 
@@ -399,6 +415,113 @@ async def _handle_apply(args: argparse.Namespace, console: Console) -> int:
     return 0
 
 
+async def _handle_search(args: argparse.Namespace, console: Console) -> int:
+    from .product_search import (
+        TrackedProduct,
+        apply_coupons_to_offers,
+        load_tracked_products,
+        record_price_snapshot,
+        save_tracked_products,
+        search_mercadolivre_offers,
+    )
+
+    console.print(f"[cyan]Buscando ofertas para:[/cyan] [bold]{args.query}[/bold]")
+    offers, agg_ml, tg_ml = await asyncio.gather(
+        search_mercadolivre_offers(args.query, limit=args.limit),
+        fetch_aggregator_coupons(store="mercadolivre"),
+        fetch_telegram_coupons(store="mercadolivre"),
+    )
+    ml_coupons = filter_active_coupons(deduplicate_coupons(tg_ml + agg_ml))
+    ranked = apply_coupons_to_offers(offers, {"mercadolivre": ml_coupons})
+
+    if not ranked:
+        console.print("[yellow]Nenhuma oferta encontrada no momento.[/yellow]")
+        return 0
+
+    table = Table(title=f"Melhores Ofertas (Cupom + Frete) — {args.query}", show_lines=False)
+    table.add_column("#", justify="right", style="dim")
+    table.add_column("Produto")
+    table.add_column("Preço", justify="right")
+    table.add_column("Cupom", style="cyan")
+    table.add_column("Frete", justify="right")
+    table.add_column("Final", justify="right", style="bold green")
+    for idx, o in enumerate(ranked, start=1):
+        coupon_str = f"{o.best_coupon_code} (-{format_brl(o.best_coupon_discount)})" if o.best_coupon_code else "—"
+        ship_str = "[green]Grátis[/green]" if o.free_shipping else format_brl(o.shipping)
+        table.add_row(str(idx), o.title[:52], format_brl(o.price), coupon_str, ship_str, format_brl(o.final_price))
+    console.print(table)
+
+    if args.track:
+        tracked = load_tracked_products()
+        existing = next((p for p in tracked if p.query.lower() == args.query.lower()), None)
+        if existing is None:
+            existing = TrackedProduct(query=args.query, target_price=args.target)
+            tracked.append(existing)
+        elif args.target is not None:
+            existing.target_price = args.target
+        snap = record_price_snapshot(existing, ranked)
+        save_tracked_products(tracked)
+        if snap:
+            console.print(
+                f"[green]Monitoramento salvo![/green] Menor preço final registrado: "
+                f"[bold]{format_brl(snap.min_price)}[/bold]"
+            )
+    return 0
+
+
+async def _handle_monitor(console: Console) -> int:
+    from .product_search import (
+        apply_coupons_to_offers,
+        load_tracked_products,
+        record_price_snapshot,
+        save_tracked_products,
+        search_mercadolivre_offers,
+    )
+
+    tracked = load_tracked_products()
+    if not tracked:
+        console.print("[yellow]Nenhum produto monitorado ainda. Use: ml-cupom-bot search \"produto\" --track[/yellow]")
+        return 0
+
+    agg_ml, tg_ml = await asyncio.gather(
+        fetch_aggregator_coupons(store="mercadolivre"),
+        fetch_telegram_coupons(store="mercadolivre"),
+    )
+    ml_coupons = filter_active_coupons(deduplicate_coupons(tg_ml + agg_ml))
+
+    table = Table(title="Monitoramento de Preços", show_lines=False)
+    table.add_column("Produto", style="bold")
+    table.add_column("Atual", justify="right", style="green")
+    table.add_column("Menor Histórico", justify="right", style="cyan")
+    table.add_column("Alvo", justify="right")
+    table.add_column("Status")
+
+    for product in tracked:
+        prev_low = product.lowest_price
+        offers = await search_mercadolivre_offers(product.query, limit=10)
+        ranked = apply_coupons_to_offers(offers, {"mercadolivre": ml_coupons})
+        snap = record_price_snapshot(product, ranked)
+        if not snap:
+            table.add_row(product.query, "—", format_brl(prev_low), format_brl(product.target_price), "[dim]Sem ofertas[/dim]")
+            continue
+        status = "Normal"
+        if product.target_price is not None and snap.min_price <= product.target_price:
+            status = "[bold green]🔥 ABAIXO DO ALVO![/bold green]"
+        elif prev_low is not None and snap.min_price < prev_low:
+            status = "[bold cyan]📉 MENOR PREÇO![/bold cyan]"
+        table.add_row(
+            product.query,
+            format_brl(snap.min_price),
+            format_brl(product.lowest_price),
+            format_brl(product.target_price),
+            status,
+        )
+
+    save_tracked_products(tracked)
+    console.print(table)
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -411,6 +534,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             return asyncio.run(_handle_collect(args, console))
         if args.command == "apply":
             return asyncio.run(_handle_apply(args, console))
+        if args.command == "search":
+            return asyncio.run(_handle_search(args, console))
+        if args.command == "monitor":
+            return asyncio.run(_handle_monitor(console))
     except KeyboardInterrupt:
         console.print("\n[yellow]Execução cancelada pelo usuário.[/yellow]")
         return 130

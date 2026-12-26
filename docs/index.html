@@ -1000,6 +1000,179 @@
       margin-left: 6px;
       vertical-align: middle;
     }
+    .store-card-featured {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(255, 230, 0, 0.14), rgba(56, 189, 248, 0.12)), var(--card);
+      border-color: rgba(255, 230, 0, 0.35);
+    }
+    .store-card-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .product-screen {
+      min-height: 100dvh;
+      padding: 18px 0 60px;
+    }
+    .product-screen.hidden { display: none !important; }
+    .prod-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .prod-tab {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .prod-tab.active {
+      background: rgba(255, 230, 0, 0.14);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .prod-search-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .prod-search-box input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+    .prod-search-opts {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .prod-search-opts input {
+      width: 150px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.82rem;
+    }
+    .store-links-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+    .store-quick-link {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+    }
+    .store-quick-link strong { font-size: 0.86rem; }
+    .store-quick-link small { color: var(--gold); font-weight: 700; }
+    .offer-card {
+      display: flex;
+      gap: 12px;
+      padding: 13px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .offer-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .offer-body { flex: 1; min-width: 0; }
+    .offer-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .offer-prices {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .offer-final { font-size: 1.12rem; font-weight: 900; color: #34d399; }
+    .offer-orig { font-size: 0.78rem; color: var(--muted); text-decoration: line-through; }
+    .offer-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .offer-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .offer-badge.free { color: #34d399; background: rgba(52, 211, 153, 0.14); }
+    .offer-badge.coupon { color: var(--gold); background: rgba(255, 230, 0, 0.14); }
+    .offer-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .offer-btn {
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .offer-btn.primary { background: var(--gold); color: #091224; border-color: var(--gold); }
+    .tracker-card {
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .tracker-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tracker-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 8px 0;
+      font-size: 0.78rem;
+    }
+    .tracker-stat {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 8px;
+      border-radius: 10px;
+    }
+    .tracker-stat strong { display: block; font-size: 0.92rem; margin-top: 2px; }
+    .sparkline { width: 100%; height: 44px; display: block; margin: 6px 0; }
   </style>
 </head>
 <body>
@@ -1035,10 +1208,67 @@
           <div class="store-card-name">AliExpress</div>
           <span class="store-card-count" id="homeCount-aliexpress">Carregando...</span>
         </button>
+
+        <button class="store-card store-card-featured" type="button" id="openProductSearchBtn" style="--store-accent: #38bdf8;">
+          <div style="display:flex;align-items:center;gap:10px;width:100%;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="store-card-icon">🔎</div>
+              <div>
+                <div class="store-card-name">Buscar Produto &amp; Promoções</div>
+                <div class="store-card-desc">Varre lojas, aplica cupons + frete, histórico de preço e monitoramento</div>
+              </div>
+            </div>
+            <span class="store-card-count" id="homeTrackedCount">0 monitorado(s)</span>
+          </div>
+        </button>
       </div>
 
       <div class="store-home-footer" id="homeUpdatedLabel">
         Atualização automática a cada 10 min • Cupons das últimas 24h
+      </div>
+    </div>
+  </section>
+
+  <section id="productSearchScreen" class="product-screen hidden">
+    <div class="container">
+      <button class="store-back-btn" id="backFromProductBtn" type="button">← Trocar loja</button>
+      <div class="brand-bar" style="margin-bottom:10px;">
+        <div class="brand-lockup">
+          <img class="brand-logo" src="./icon-192.png" alt="Logo Economiza by Edi" />
+          <div>
+            <h1 class="brand-title">Busca &amp; Monitor <span class="by-edi">by Edi</span></h1>
+            <div class="live-status"><span class="pulse-dot"></span><span>Preços + Cupons ativos + Frete + Histórico</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-tabs">
+        <button class="prod-tab active" id="tabSearchBtn" type="button">🔎 Buscar Produto</button>
+        <button class="prod-tab" id="tabMonitorBtn" type="button">📈 Monitorados (<span id="monitorTabCount">0</span>)</button>
+      </div>
+
+      <div id="prodSearchPane">
+        <div class="prod-search-box">
+          <input id="prodQueryInput" type="search" placeholder="Ex: Air Fryer, iPhone 15, SSD 1TB..." autocomplete="off" />
+          <button class="offer-btn primary" id="runProdSearchBtn" type="button" style="padding:0 16px;font-size:0.86rem;">Buscar</button>
+        </div>
+        <div class="prod-search-opts">
+          <input id="prodTargetInput" type="number" step="1" min="1" placeholder="Preço-alvo R$ (opcional)" />
+          <button class="offer-btn" id="trackCurrentProdBtn" type="button">⭐ Monitorar este produto</button>
+        </div>
+
+        <div id="prodMultiStoreLinks"></div>
+        <div id="prodResultsList">
+          <div class="empty-state">Digite um produto acima para comparar preços, simular cupons ativos das últimas 24h e estimar o frete.</div>
+        </div>
+      </div>
+
+      <div id="prodMonitorPane" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:0.84rem;color:var(--muted);">Histórico salvo no aparelho</span>
+          <button class="offer-btn primary" id="refreshAllTrackedBtn" type="button">🔄 Atualizar preços</button>
+        </div>
+        <div id="trackedProductsList"></div>
       </div>
     </div>
   </section>
@@ -1887,6 +2117,291 @@
       localStorage.setItem(BANNER_KEY, "1");
       document.getElementById("installBanner").style.display = "none";
     });
+
+    // === Busca de Produto, Simulação de Cupom + Frete e Monitoramento ===
+    const TRACKER_KEY = "economiza_tracked_products_v1";
+    let trackedProducts = loadJson(TRACKER_KEY, []);
+    let lastSearchOffers = [];
+
+    function updateTrackedBadges() {
+      const n = trackedProducts.length;
+      const homeEl = document.getElementById("homeTrackedCount");
+      if (homeEl) homeEl.textContent = `${n} monitorado(s)`;
+      const tabEl = document.getElementById("monitorTabCount");
+      if (tabEl) tabEl.textContent = String(n);
+    }
+
+    function openProductSearch() {
+      currentStore = null;
+      document.getElementById("storeHomeScreen").classList.add("hidden");
+      document.getElementById("storeAppScreen").classList.add("hidden");
+      document.getElementById("productSearchScreen").classList.remove("hidden");
+      updateTrackedBadges();
+      renderTrackedProducts();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    document.getElementById("openProductSearchBtn").addEventListener("click", openProductSearch);
+    document.getElementById("backFromProductBtn").addEventListener("click", () => {
+      document.getElementById("productSearchScreen").classList.add("hidden");
+      showStoreHome();
+    });
+
+    document.getElementById("tabSearchBtn").addEventListener("click", () => {
+      document.getElementById("tabSearchBtn").classList.add("active");
+      document.getElementById("tabMonitorBtn").classList.remove("active");
+      document.getElementById("prodSearchPane").classList.remove("hidden");
+      document.getElementById("prodMonitorPane").classList.add("hidden");
+    });
+
+    document.getElementById("tabMonitorBtn").addEventListener("click", () => {
+      document.getElementById("tabMonitorBtn").classList.add("active");
+      document.getElementById("tabSearchBtn").classList.remove("active");
+      document.getElementById("prodMonitorPane").classList.remove("hidden");
+      document.getElementById("prodSearchPane").classList.add("hidden");
+      renderTrackedProducts();
+    });
+
+    function estimateCouponDiscountJS(price, coupon) {
+      if (!price || price <= 0) return 0;
+      const text = `${coupon.discount_label || ""} ${coupon.description || ""}`;
+      if (!text.trim()) return 0;
+      const minMatch = text.match(/(?:acima\s+de|m[ií]n(?:imo)?\.?\s*(?:de)?|em\s+compras\s+de)\s*R\$\s*(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?|\d+)/i);
+      if (minMatch && price < parseAmount(minMatch[1])) return 0;
+      const capMatch = text.match(/(?:limite|m[aá]x(?:imo)?\.?)\s*(?:de)?\s*R\$\s*(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?|\d+)/i);
+      const cap = capMatch ? parseAmount(capMatch[1]) : null;
+      const pctMatch = (coupon.discount_label || text).match(/(\d{1,3})\s*%/);
+      let disc = 0;
+      if (pctMatch) {
+        const pct = Math.min(parseInt(pctMatch[1], 10), 90);
+        disc = (price * pct) / 100;
+        if (cap && cap > 0) disc = Math.min(disc, cap);
+      } else {
+        const brlMatch = (coupon.discount_label || text).match(/R\$\s*(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?|\d+)/i);
+        if (brlMatch) {
+          const val = parseAmount(brlMatch[1]);
+          if (val > 0 && val < price) disc = val;
+        }
+      }
+      return Math.round(Math.max(0, Math.min(disc, price)) * 100) / 100;
+    }
+
+    function pickBestCouponJS(price, storeId) {
+      const list = (feedByStore[storeId] || []).filter((c) => isCouponActive(c));
+      let best = null;
+      let bestDisc = 0;
+      for (const c of list) {
+        const d = estimateCouponDiscountJS(price, c);
+        if (d > bestDisc) {
+          bestDisc = d;
+          best = c;
+        }
+      }
+      return { coupon: best, discount: bestDisc };
+    }
+
+    async function fetchMLOffers(query) {
+      const res = await fetch(`https://api.mercadolibre.com/sites/MLB/search?q=${encodeURIComponent(query)}&limit=12`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const offers = (data.results || [])
+        .filter((item) => item && item.price > 0)
+        .map((item) => {
+          const price = Number(item.price);
+          const freeShip = Boolean(item.shipping && item.shipping.free_shipping);
+          const shipping = freeShip ? 0 : 19.9;
+          const { coupon, discount } = pickBestCouponJS(price, "mercadolivre");
+          const finalPrice = Math.max(0, price - discount) + shipping;
+          return {
+            title: item.title || "Produto",
+            store: "mercadolivre",
+            price,
+            shipping,
+            freeShip,
+            url: item.permalink || "#",
+            thumb: (item.thumbnail || "").replace(/^http:/, "https:"),
+            couponCode: coupon ? coupon.code : "",
+            couponDiscount: discount,
+            finalPrice: Math.round(finalPrice * 100) / 100,
+          };
+        });
+      offers.sort((a, b) => a.finalPrice - b.finalPrice);
+      return offers;
+    }
+
+    function renderMultiStoreQuickLinks(query) {
+      const q = encodeURIComponent(query);
+      const links = [
+        { store: "shopee", name: "🛍️ Shopee", url: `https://shopee.com.br/search?keyword=${q}` },
+        { store: "amazon", name: "📦 Amazon Brasil", url: `https://www.amazon.com.br/s?k=${q}` },
+        { store: "aliexpress", name: "🌐 AliExpress", url: `https://pt.aliexpress.com/wholesale?SearchText=${q}` },
+        { store: null, name: "📊 Histórico (Zoom)", url: `https://www.zoom.com.br/search?q=${q}` },
+      ];
+      document.getElementById("prodMultiStoreLinks").innerHTML = `
+        <div class="store-links-row">
+          ${links
+            .map((l) => {
+              const activeCount = l.store ? (feedByStore[l.store] || []).filter((c) => isCouponActive(c)).length : 0;
+              const sub = l.store ? `${activeCount} cupom(ns) ativo(s)` : "Ver gráfico histórico";
+              return `<a class="store-quick-link" href="${l.url}" target="_blank" rel="noopener">
+                <strong>${l.name}</strong>
+                <small>${sub} →</small>
+              </a>`;
+            })
+            .join("")}
+        </div>`;
+    }
+
+    async function runProductSearch() {
+      const query = document.getElementById("prodQueryInput").value.trim();
+      if (!query) return showToast("Digite o nome de um produto para buscar.");
+      renderMultiStoreQuickLinks(query);
+      const listEl = document.getElementById("prodResultsList");
+      listEl.innerHTML = `<div class="empty-state">Buscando ofertas e simulando cupons + frete...</div>`;
+      try {
+        lastSearchOffers = await fetchMLOffers(query);
+        if (!lastSearchOffers.length) {
+          listEl.innerHTML = `<div class="empty-state">Nenhuma oferta encontrada no Mercado Livre. Use os links acima para comparar nas demais lojas.</div>`;
+          return;
+        }
+        listEl.innerHTML = lastSearchOffers
+          .map((o) => `
+            <article class="offer-card">
+              <img class="offer-thumb" src="${o.thumb}" alt="" loading="lazy" />
+              <div class="offer-body">
+                <div class="offer-title">${escapeHtml(o.title)}</div>
+                <div class="offer-prices">
+                  <span class="offer-final">${formatBRL(o.finalPrice)}</span>
+                  ${o.couponDiscount > 0 ? `<span class="offer-orig">${formatBRL(o.price)}</span>` : ""}
+                </div>
+                <div class="offer-badges">
+                  <span class="offer-badge ${o.freeShip ? "free" : ""}">${o.freeShip ? "🚚 Frete Grátis" : `🚚 Frete ~${formatBRL(o.shipping)}`}</span>
+                  ${o.couponCode ? `<span class="offer-badge coupon">🎟️ ${o.couponCode} (-${formatBRL(o.couponDiscount)})</span>` : ""}
+                </div>
+                <div class="offer-actions">
+                  ${o.couponCode ? `<button class="offer-btn" type="button" onclick="copyText('${o.couponCode}', 'Cupom ${o.couponCode} copiado!')">Copiar cupom</button>` : ""}
+                  <a class="offer-btn primary" href="${o.url}" target="_blank" rel="noopener">Ver oferta →</a>
+                </div>
+              </div>
+            </article>`)
+          .join("");
+      } catch {
+        listEl.innerHTML = `<div class="empty-state">Não foi possível consultar a API agora. Use os botões acima para comparar diretamente nas lojas.</div>`;
+      }
+    }
+
+    function buildSparklineSvg(history) {
+      if (!history || history.length < 2) return "";
+      const prices = history.map((h) => h.minPrice);
+      const min = Math.min(...prices);
+      const max = Math.max(...prices);
+      const range = max - min || 1;
+      const pts = prices
+        .map((p, i) => {
+          const x = (i / (prices.length - 1)) * 280 + 10;
+          const y = 38 - ((p - min) / range) * 30;
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        })
+        .join(" ");
+      return `<svg class="sparkline" viewBox="0 0 300 44" preserveAspectRatio="none">
+        <polyline fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+      </svg>`;
+    }
+
+    function renderTrackedProducts() {
+      updateTrackedBadges();
+      const container = document.getElementById("trackedProductsList");
+      if (!trackedProducts.length) {
+        container.innerHTML = `<div class="empty-state">Nenhum produto monitorado ainda. Busque um produto e toque em "⭐ Monitorar este produto".</div>`;
+        return;
+      }
+      container.innerHTML = trackedProducts
+        .map((p, idx) => {
+          const hist = p.history || [];
+          const latest = hist.length ? hist[hist.length - 1].minPrice : null;
+          const lowest = hist.length ? Math.min(...hist.map((h) => h.minPrice)) : null;
+          const hitTarget = p.targetPrice && latest !== null && latest <= p.targetPrice;
+          return `
+            <article class="tracker-card">
+              <div class="tracker-head">
+                <strong>${escapeHtml(p.query)} ${hitTarget ? "🔥" : ""}</strong>
+                <button class="offer-btn" type="button" onclick="removeTrackedProduct(${idx})">Remover</button>
+              </div>
+              <div class="tracker-stats">
+                <div class="tracker-stat"><span style="color:var(--muted);">Atual</span><strong>${latest !== null ? formatBRL(latest) : "—"}</strong></div>
+                <div class="tracker-stat"><span style="color:var(--muted);">Menor hist.</span><strong style="color:#34d399;">${lowest !== null ? formatBRL(lowest) : "—"}</strong></div>
+                <div class="tracker-stat"><span style="color:var(--muted);">Alvo</span><strong style="color:var(--gold);">${p.targetPrice ? formatBRL(p.targetPrice) : "—"}</strong></div>
+              </div>
+              ${buildSparklineSvg(hist)}
+              <div class="offer-actions">
+                <button class="offer-btn primary" type="button" onclick="document.getElementById('prodQueryInput').value='${escapeHtml(p.query).replace(/'/g, "\\'")}';document.getElementById('tabSearchBtn').click();runProductSearch();">Ver ofertas</button>
+                <a class="offer-btn" href="https://www.zoom.com.br/search?q=${encodeURIComponent(p.query)}" target="_blank" rel="noopener">Histórico Zoom</a>
+              </div>
+            </article>`;
+        })
+        .join("");
+    }
+
+    window.removeTrackedProduct = function (idx) {
+      trackedProducts.splice(idx, 1);
+      saveJson(TRACKER_KEY, trackedProducts);
+      renderTrackedProducts();
+      showToast("Produto removido do monitoramento.");
+    };
+
+    document.getElementById("runProdSearchBtn").addEventListener("click", runProductSearch);
+    document.getElementById("prodQueryInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") runProductSearch();
+    });
+
+    document.getElementById("trackCurrentProdBtn").addEventListener("click", async () => {
+      const query = document.getElementById("prodQueryInput").value.trim();
+      if (!query) return showToast("Digite o nome do produto primeiro.");
+      const targetRaw = parseFloat(document.getElementById("prodTargetInput").value);
+      const targetPrice = !isNaN(targetRaw) && targetRaw > 0 ? targetRaw : null;
+      let existing = trackedProducts.find((p) => p.query.toLowerCase() === query.toLowerCase());
+      if (!existing) {
+        existing = { query, targetPrice, createdAt: new Date().toISOString(), history: [] };
+        trackedProducts.unshift(existing);
+      } else if (targetPrice) {
+        existing.targetPrice = targetPrice;
+      }
+      if (lastSearchOffers.length) {
+        const best = lastSearchOffers[0];
+        existing.history.push({
+          ts: new Date().toISOString(),
+          minPrice: best.finalPrice,
+          bestCoupon: best.couponCode || "",
+        });
+      }
+      saveJson(TRACKER_KEY, trackedProducts);
+      renderTrackedProducts();
+      showToast(`"${query}" adicionado ao monitoramento!`);
+    });
+
+    document.getElementById("refreshAllTrackedBtn").addEventListener("click", async () => {
+      if (!trackedProducts.length) return;
+      showToast("Atualizando preços monitorados...");
+      for (const p of trackedProducts) {
+        try {
+          const offers = await fetchMLOffers(p.query);
+          if (offers.length) {
+            p.history = p.history || [];
+            p.history.push({
+              ts: new Date().toISOString(),
+              minPrice: offers[0].finalPrice,
+              bestCoupon: offers[0].couponCode || "",
+            });
+            if (p.history.length > 90) p.history = p.history.slice(-90);
+          }
+        } catch {}
+      }
+      saveJson(TRACKER_KEY, trackedProducts);
+      renderTrackedProducts();
+      showToast("Preços monitorados atualizados!");
+    });
+
+    updateTrackedBadges();
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
