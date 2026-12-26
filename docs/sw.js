@@ -1,4 +1,4 @@
-const CACHE_NAME = "economiza-by-edi-v15";
+const CACHE_NAME = "economiza-by-edi-v16";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -28,8 +28,13 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
+  const isNetworkFirst =
+    event.request.mode === "navigate" ||
+    url.pathname.endsWith("/") ||
+    url.pathname.endsWith("/index.html") ||
+    url.pathname.endsWith("/coupons.json");
 
-  if (url.pathname.endsWith("/coupons.json")) {
+  if (isNetworkFirst) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
