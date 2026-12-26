@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T13:37:09.503029+00:00",
+  "updated_at": "2026-12-26T18:21:35.744379+00:00",
   "total": 117,
   "sources": {
     "Promobit": 2,
@@ -3390,17 +3390,6 @@
           "first_seen_at": "2026-12-26T10:37:48.505617+00:00"
         },
         {
-          "code": "PRIMEIRA20BF",
-          "source": "agregador",
-          "origin_detail": "Cuponomia",
-          "description": "Amazon oferece R$20 OFF com cupom",
-          "min_purchase": null,
-          "discount_label": "R$20 OFF",
-          "published_at": "",
-          "store": "amazon",
-          "first_seen_at": "2026-12-26T10:37:48.505617+00:00"
-        },
-        {
           "code": "BF15PETS",
           "source": "agregador",
           "origin_detail": "Cuponomia",
@@ -3443,16 +3432,28 @@
           "published_at": "",
           "store": "amazon",
           "first_seen_at": "2026-12-26T10:37:48.505617+00:00"
+        },
+        {
+          "code": "PRIMEIRA20BF",
+          "source": "agregador",
+          "origin_detail": "Cuponomia",
+          "description": "Amazon oferece R$20 OFF com cupom",
+          "min_purchase": null,
+          "discount_label": "R$20 OFF",
+          "published_at": "",
+          "store": "amazon",
+          "first_seen_at": "2026-12-26T10:37:48.505617+00:00"
         }
       ]
     },
     "aliexpress": {
       "id": "aliexpress",
       "name": "AliExpress",
-      "total": 25,
+      "total": 26,
       "sources": {
         "Descontos Top": 23,
-        "Cuponomia": 2
+        "Cuponomia": 2,
+        "Promobit": 1
       },
       "coupons": [
         {
@@ -3729,6 +3730,17 @@
           "published_at": "",
           "store": "aliexpress",
           "first_seen_at": "2026-12-26T10:37:48.505617+00:00"
+        },
+        {
+          "code": "MODA20",
+          "source": "agregador",
+          "origin_detail": "Promobit",
+          "description": "",
+          "min_purchase": null,
+          "discount_label": "",
+          "published_at": "",
+          "store": "aliexpress",
+          "first_seen_at": "2026-12-26T18:21:35.744379+00:00"
         }
       ]
     }
