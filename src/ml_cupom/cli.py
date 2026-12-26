@@ -114,6 +114,12 @@ def _add_common_source_args(cmd: argparse.ArgumentParser) -> None:
         help="Ignorar agregadores públicos de cupons da web.",
     )
     cmd.add_argument(
+        "--store",
+        choices=("mercadolivre", "shopee", "amazon", "aliexpress"),
+        default="mercadolivre",
+        help="Loja alvo para coleta de cupons (padrão: mercadolivre).",
+    )
+    cmd.add_argument(
         "--no-telegram",
         action="store_true",
         help="Ignorar canais públicos de cupons no Telegram.",
@@ -248,12 +254,12 @@ async def _handle_run(args: argparse.Namespace, console: Console) -> int:
     collected.extend(load_manual_coupons(args.file))
 
     if not args.no_telegram:
-        console.print("[cyan]Buscando cupons em canais públicos do Telegram...[/cyan]")
-        collected.extend(await fetch_telegram_coupons(console=console))
+        console.print(f"[cyan]Buscando cupons ({args.store}) em canais públicos do Telegram...[/cyan]")
+        collected.extend(await fetch_telegram_coupons(console=console, store=args.store))
 
     if not args.no_aggregators:
-        console.print("[cyan]Buscando cupons em agregadores públicos...[/cyan]")
-        collected.extend(await fetch_aggregator_coupons(console=console))
+        console.print(f"[cyan]Buscando cupons ({args.store}) em agregadores públicos...[/cyan]")
+        collected.extend(await fetch_aggregator_coupons(console=console, store=args.store))
 
     activated_official = 0
     async with open_persistent_browser(profile_dir=args.profile_dir, headless=False) as context:
@@ -313,12 +319,12 @@ async def _handle_collect(args: argparse.Namespace, console: Console) -> int:
     collected.extend(load_manual_coupons(args.file))
 
     if not args.no_telegram:
-        console.print("[cyan]Buscando cupons em canais públicos do Telegram...[/cyan]")
-        collected.extend(await fetch_telegram_coupons(console=console))
+        console.print(f"[cyan]Buscando cupons ({args.store}) em canais públicos do Telegram...[/cyan]")
+        collected.extend(await fetch_telegram_coupons(console=console, store=args.store))
 
     if not args.no_aggregators:
-        console.print("[cyan]Buscando cupons em agregadores públicos...[/cyan]")
-        collected.extend(await fetch_aggregator_coupons(console=console))
+        console.print(f"[cyan]Buscando cupons ({args.store}) em agregadores públicos...[/cyan]")
+        collected.extend(await fetch_aggregator_coupons(console=console, store=args.store))
 
     if not args.no_official:
         async with open_persistent_browser(profile_dir=args.profile_dir, headless=False) as context:

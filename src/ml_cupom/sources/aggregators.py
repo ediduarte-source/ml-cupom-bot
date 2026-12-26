@@ -12,6 +12,7 @@ from bs4 import BeautifulSoup
 from rich.console import Console
 
 from ..models import Coupon, CouponSource
+from ..stores import AggregatorTarget, get_store_config
 from ..utils import is_valid_coupon_code, normalize_code
 
 DEFAULT_HEADERS = {
@@ -24,27 +25,7 @@ DEFAULT_HEADERS = {
     "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 
-
-@dataclass(frozen=True)
-class AggregatorTarget:
-    name: str
-    url: str
-
-
-AGGREGATOR_TARGETS: tuple[AggregatorTarget, ...] = (
-    AggregatorTarget("Promobit", "https://www.promobit.com.br/cupons/loja/mercado-livre/"),
-    AggregatorTarget("Cuponomia", "https://www.cuponomia.com.br/desconto/mercado-livre"),
-    AggregatorTarget("Descontos Top", "https://descontostop.com.br/loja/cupom-desconto-mercado-livre/"),
-    AggregatorTarget("PegaDesconto", "https://pegadesconto.com.br/cupom-de-desconto/mercado-livre/"),
-    AggregatorTarget("Picodi", "https://www.picodi.com/br/mercado-livre"),
-    AggregatorTarget("Melhor Comprar", "https://www.melhorcomprar.com.br/cupom-desconto/mercado-livre"),
-    AggregatorTarget("Méliuz", "https://www.meliuz.com.br/desconto/cupom-mercado-livre"),
-    AggregatorTarget("Cuponation", "https://www.cuponation.com.br/cupom-de-desconto-mercado-livre"),
-    AggregatorTarget("TecMundo", "https://www.tecmundo.com.br/cupons/mercado-livre"),
-    AggregatorTarget("CupomVálido", "https://www.cupomvalido.com.br/desconto/mercado-livre/"),
-    AggregatorTarget("Pelando", "https://www.pelando.com.br/cupons-de-descontos/mercado-livre"),
-    AggregatorTarget("Oferta Esperta", "https://ofertaesperta.com/cupons/mercado-livre"),
-)
+AGGREGATOR_TARGETS: tuple[AggregatorTarget, ...] = get_store_config("mercadolivre").aggregator_targets
 
 # Padrões em JSON embutido (exige código estritamente em caixa alta alfanumérico)
 JSON_CODE_PATTERN = re.compile(
@@ -92,8 +73,13 @@ def extract_discount_label(text: str) -> str:
     return label
 
 
-def extract_coupons_from_html(html: str, origin_name: str) -> list[Coupon]:
+def extract_coupons_from_html(
+    html: str,
+    origin_name: str,
+    store: str = "mercadolivre",
+) -> list[Coupon]:
     """Extrai candidatos a códigos de cupom e seus descontos a partir de HTML/JSON."""
+    store_cfg = get_store_config(store)
     soup = BeautifulSoup(html, "html.parser")
     found: dict[str, Coupon] = {}
 
@@ -116,12 +102,10 @@ def extract_coupons_from_html(html: str, origin_name: str) -> list[Coupon]:
 
         clean_desc = re.sub(r"\s+", " ", description).strip()[:160]
         # Ignora cupons de outras lojas que aparecem na barra lateral de agregadores
-        desc_lower = clean_desc.lower()
-        other_stores = ("amazon", "shopee", "aliexpress", "magalu", "magazine luiza", "kabum", "shein")
+        desc_lower = f" {clean_desc.lower()} "
         if (
-            any(store in desc_lower for store in other_stores)
-            and "mercado livre" not in desc_lower
-            and "meli" not in desc_lower
+            any(other in desc_lower for other in store_cfg.other_store_markers)
+            and not any(marker in desc_lower for marker in store_cfg.markers)
         ):
             return
 
@@ -144,6 +128,7 @@ def extract_coupons_from_html(html: str, origin_name: str) -> list[Coupon]:
                 description=clean_desc,
                 discount_label=clean_discount,
                 published_at=clean_pub,
+                store=store_cfg.id,
             )
         else:
             # Enriquece o cupom já registrado caso a nova fonte traga desconto/descrição/data melhor
@@ -264,6 +249,7 @@ async def _fetch_single_aggregator(
     client: httpx.AsyncClient,
     target: AggregatorTarget,
     console: Console | None = None,
+    store: str = "mercadolivre",
 ) -> list[Coupon]:
     try:
         response = await client.get(target.url, follow_redirects=True)
@@ -273,7 +259,7 @@ async def _fetch_single_aggregator(
                     f"[dim]Agregador {target.name}: HTTP {response.status_code} (ignorado)[/dim]"
                 )
             return []
-        coupons = extract_coupons_from_html(response.text, target.name)
+        coupons = extract_coupons_from_html(response.text, target.name, store=store)
         if console:
             console.print(
                 f"[cyan]{target.name}[/cyan]: {len(coupons)} cupom(ns) encontrado(s)"
@@ -288,15 +274,17 @@ async def _fetch_single_aggregator(
 async def fetch_aggregator_coupons(
     console: Console | None = None,
     timeout_seconds: float = 15.0,
+    store: str = "mercadolivre",
 ) -> list[Coupon]:
-    """Busca cupons em todos os agregadores públicos configurados em paralelo."""
+    """Busca cupons em todos os agregadores públicos configurados para a loja em paralelo."""
+    store_cfg = get_store_config(store)
     async with httpx.AsyncClient(
         headers=DEFAULT_HEADERS,
         timeout=httpx.Timeout(timeout_seconds),
     ) as client:
         tasks = [
-            _fetch_single_aggregator(client, target, console=console)
-            for target in AGGREGATOR_TARGETS
+            _fetch_single_aggregator(client, target, console=console, store=store_cfg.id)
+            for target in store_cfg.aggregator_targets
         ]
         results = await asyncio.gather(*tasks)
 

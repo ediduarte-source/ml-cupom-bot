@@ -137,13 +137,14 @@ def deduplicate_coupons(coupons: Iterable[Coupon]) -> list[Coupon]:
         CouponSource.AGGREGATOR: 2,
     }
     sorted_coupons = sorted(coupons, key=lambda c: priority.get(c.source, 99))
-    seen: set[str] = set()
+    seen: set[tuple[str, str]] = set()
     unique: list[Coupon] = []
     for coupon in sorted_coupons:
         code = normalize_code(coupon.code)
-        if not is_valid_coupon_code(code) or code in seen:
+        key = (coupon.store, code)
+        if not is_valid_coupon_code(code) or key in seen:
             continue
-        seen.add(code)
+        seen.add(key)
         unique.append(
             Coupon(
                 code=code,
@@ -153,6 +154,7 @@ def deduplicate_coupons(coupons: Iterable[Coupon]) -> list[Coupon]:
                 min_purchase=coupon.min_purchase,
                 discount_label=coupon.discount_label,
                 published_at=coupon.published_at,
+                store=coupon.store,
             )
         )
     return unique

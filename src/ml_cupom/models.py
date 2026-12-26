@@ -32,6 +32,7 @@ class Coupon:
     min_purchase: float | None = None
     discount_label: str = ""
     published_at: str = ""
+    store: str = "mercadolivre"
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)

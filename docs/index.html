@@ -881,17 +881,179 @@
       transform: translateX(-50%) translateY(0);
       opacity: 1;
     }
+    /* Tela Inicial de Seleção de Loja */
+    .store-home {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 16px 40px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 230, 0, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 88%, rgba(56, 189, 248, 0.12), transparent 45%),
+        var(--bg);
+    }
+    .store-home.hidden, .store-app.hidden { display: none !important; }
+    .store-home-inner {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .store-home-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .store-home-header .brand-logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      display: block;
+    }
+    .store-home-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 6px;
+    }
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .store-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .store-card:hover, .store-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--store-accent, var(--gold));
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      outline: none;
+    }
+    .store-card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .store-card-name {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .store-card-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--store-accent, var(--gold));
+    }
+    .store-home-footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .store-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .store-back-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .store-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 230, 0, 0.14);
+      color: var(--gold);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
   </style>
 </head>
 <body>
+  <section id="storeHomeScreen" class="store-home">
+    <div class="store-home-inner">
+      <div class="store-home-header">
+        <img class="brand-logo" src="./icon-192.png" alt="Logo Economiza by Edi" />
+        <h1 class="brand-title">Economiza <span class="by-edi">by Edi</span></h1>
+        <p class="store-home-sub">Escolha a loja para ver cupons ativos das últimas 24h</p>
+      </div>
+
+      <div class="store-grid">
+        <button class="store-card" type="button" data-store="mercadolivre" style="--store-accent: #ffe600;">
+          <div class="store-card-icon">🟡</div>
+          <div class="store-card-name">Mercado Livre</div>
+          <span class="store-card-count" id="homeCount-mercadolivre">Carregando...</span>
+        </button>
+
+        <button class="store-card" type="button" data-store="shopee" style="--store-accent: #ff6b4a;">
+          <div class="store-card-icon">🛍️</div>
+          <div class="store-card-name">Shopee</div>
+          <span class="store-card-count" id="homeCount-shopee">Carregando...</span>
+        </button>
+
+        <button class="store-card" type="button" data-store="amazon" style="--store-accent: #ff9900;">
+          <div class="store-card-icon">📦</div>
+          <div class="store-card-name">Amazon Brasil</div>
+          <span class="store-card-count" id="homeCount-amazon">Carregando...</span>
+        </button>
+
+        <button class="store-card" type="button" data-store="aliexpress" style="--store-accent: #ff4d4f;">
+          <div class="store-card-icon">🌐</div>
+          <div class="store-card-name">AliExpress</div>
+          <span class="store-card-count" id="homeCount-aliexpress">Carregando...</span>
+        </button>
+      </div>
+
+      <div class="store-home-footer" id="homeUpdatedLabel">
+        Atualização automática a cada 10 min • Cupons das últimas 24h
+      </div>
+    </div>
+  </section>
+
+  <div id="storeAppScreen" class="store-app hidden">
   <header class="hero">
     <div class="container">
+      <button class="store-back-btn" id="backToStoresBtn" type="button">← Trocar loja</button>
       <div class="brand-bar">
         <div class="brand-lockup">
           <img class="brand-logo" src="./icon-192.png" alt="Logo Economiza by Edi" />
           <div>
             <h1 class="brand-title">
               Economiza <span class="by-edi">by Edi</span>
+              <span class="store-pill" id="activeStorePill">Mercado Livre</span>
             </h1>
             <div class="live-status">
               <span class="pulse-dot"></span>
@@ -923,10 +1085,10 @@
           </div>
         </div>
         <div class="cta-row">
-          <a class="cta-btn cta-primary" href="https://www.mercadolivre.com.br/gz/cart/v2" target="_blank" rel="noopener">
+          <a class="cta-btn cta-primary" id="ctaCartBtn" href="https://www.mercadolivre.com.br/gz/cart/v2" target="_blank" rel="noopener">
             🛒 Abrir Carrinho ML
           </a>
-          <a class="cta-btn cta-secondary" href="https://www.mercadolivre.com.br/cupons" target="_blank" rel="noopener">
+          <a class="cta-btn cta-secondary" id="ctaCouponsBtn" href="https://www.mercadolivre.com.br/cupons" target="_blank" rel="noopener">
             🎟️ Cupons Oficiais
           </a>
         </div>
@@ -1004,6 +1166,7 @@
       </button>
     </div>
   </nav>
+  </div>
 
   <!-- Modal: Automático no Safari (iPhone / Android / PC) -->
   <dialog id="autoDialog">
@@ -1074,11 +1237,48 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const CART_URL = "https://www.mercadolivre.com.br/gz/cart/v2";
+    const STORE_META = {
+      mercadolivre: {
+        id: "mercadolivre",
+        name: "Mercado Livre",
+        cartLabel: "🛒 Abrir Carrinho ML",
+        couponsLabel: "🎟️ Cupons Oficiais",
+        cartUrl: "https://www.mercadolivre.com.br/gz/cart/v2",
+        couponsUrl: "https://www.mercadolivre.com.br/cupons",
+      },
+      shopee: {
+        id: "shopee",
+        name: "Shopee",
+        cartLabel: "🛒 Abrir Carrinho Shopee",
+        couponsLabel: "🎟️ Cupons Shopee",
+        cartUrl: "https://shopee.com.br/cart",
+        couponsUrl: "https://shopee.com.br/m/cupom-de-desconto",
+      },
+      amazon: {
+        id: "amazon",
+        name: "Amazon Brasil",
+        cartLabel: "🛒 Abrir Carrinho Amazon",
+        couponsLabel: "🎟️ Cupons Amazon",
+        cartUrl: "https://www.amazon.com.br/gp/cart/view.html",
+        couponsUrl: "https://www.amazon.com.br/coupons",
+      },
+      aliexpress: {
+        id: "aliexpress",
+        name: "AliExpress",
+        cartLabel: "🛒 Abrir Carrinho Ali",
+        couponsLabel: "🎟️ Cupons AliExpress",
+        cartUrl: "https://www.aliexpress.com/p/shoppingcart/index.html",
+        couponsUrl: "https://www.aliexpress.com/p/coupon/index.html",
+      },
+    };
+
+    let CART_URL = STORE_META.mercadolivre.cartUrl;
     const STATUS_KEY = "economiza_status_v1";
     const MANUAL_KEY = "economiza_manual_v1";
     const BANNER_KEY = "economiza_hide_install_v1";
 
+    let currentStore = null;
+    let feedByStore = { mercadolivre: [], shopee: [], amazon: [], aliexpress: [] };
     let feedCoupons = [];
     let activeFilter = "Todos";
     let editingCode = null;
@@ -1179,7 +1379,9 @@
     function getAllCoupons() {
       const seen = new Set();
       const combined = [];
-      for (const c of [...manualCoupons, ...feedCoupons]) {
+      const activeStoreId = currentStore || "mercadolivre";
+      const storeManual = manualCoupons.filter((c) => (c.store || "mercadolivre") === activeStoreId);
+      for (const c of [...storeManual, ...feedCoupons]) {
         const code = (c.code || "").trim().toUpperCase();
         if (!code || seen.has(code)) continue;
         if (!isCouponActive(c)) continue;
@@ -1497,6 +1699,53 @@
       showToast(`Economia salva para ${editingCode}!`);
     });
 
+    function updateHomeCounts() {
+      for (const storeId of Object.keys(STORE_META)) {
+        const list = (feedByStore[storeId] || []).filter((c) => isCouponActive(c));
+        const el = document.getElementById(`homeCount-${storeId}`);
+        if (el) {
+          el.textContent = `${list.length} cupom(ns) ativo(s)`;
+        }
+      }
+    }
+
+    function selectStore(storeId) {
+      const meta = STORE_META[storeId] || STORE_META.mercadolivre;
+      currentStore = meta.id;
+      CART_URL = meta.cartUrl;
+      feedCoupons = feedByStore[meta.id] || [];
+      activeFilter = "Todos";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("activeStorePill").textContent = meta.name;
+
+      const cartBtn = document.getElementById("ctaCartBtn");
+      cartBtn.href = meta.cartUrl;
+      cartBtn.textContent = meta.cartLabel;
+
+      const couponsBtn = document.getElementById("ctaCouponsBtn");
+      couponsBtn.href = meta.couponsUrl;
+      couponsBtn.textContent = meta.couponsLabel;
+
+      document.getElementById("storeHomeScreen").classList.add("hidden");
+      document.getElementById("storeAppScreen").classList.remove("hidden");
+      renderChips();
+      renderList();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function showStoreHome() {
+      currentStore = null;
+      updateHomeCounts();
+      document.getElementById("storeAppScreen").classList.add("hidden");
+      document.getElementById("storeHomeScreen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    document.querySelectorAll(".store-card[data-store]").forEach((btn) => {
+      btn.addEventListener("click", () => selectStore(btn.dataset.store));
+    });
+    document.getElementById("backToStoresBtn").addEventListener("click", showStoreHome);
+
     async function loadFeed(showFeedback = false) {
       const btn = document.getElementById("refreshBtn");
       btn.classList.add("spinning");
@@ -1504,15 +1753,33 @@
         const res = await fetch(`./data/coupons.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        feedCoupons = Array.isArray(data.coupons) ? data.coupons : [];
-        document.getElementById("updatedLabel").textContent = formatRelativeTime(data.updated_at);
-        renderChips();
-        renderList();
+        if (data.stores && typeof data.stores === "object") {
+          for (const storeId of Object.keys(STORE_META)) {
+            const s = data.stores[storeId];
+            feedByStore[storeId] = s && Array.isArray(s.coupons) ? s.coupons : [];
+          }
+        } else {
+          feedByStore.mercadolivre = Array.isArray(data.coupons) ? data.coupons : [];
+        }
+        const activeId = currentStore || "mercadolivre";
+        feedCoupons = feedByStore[activeId] || [];
+        const rel = formatRelativeTime(data.updated_at);
+        document.getElementById("updatedLabel").textContent = rel;
+        const homeLbl = document.getElementById("homeUpdatedLabel");
+        if (homeLbl) homeLbl.textContent = `${rel} • Cupons das últimas 24h`;
+        updateHomeCounts();
+        if (currentStore) {
+          renderChips();
+          renderList();
+        }
         if (showFeedback) showToast(`${feedCoupons.length} cupons atualizados!`);
       } catch {
         document.getElementById("updatedLabel").textContent = "Modo offline";
-        renderChips();
-        renderList();
+        updateHomeCounts();
+        if (currentStore) {
+          renderChips();
+          renderList();
+        }
         if (showFeedback) showToast("Sem conexão para atualizar agora.");
       } finally {
         setTimeout(() => btn.classList.remove("spinning"), 350);
@@ -1545,6 +1812,7 @@
       if (code.length < 4) return showToast("Digite um código válido (mín. 4 caracteres).");
       manualCoupons.unshift({
         code,
+        store: currentStore || "mercadolivre",
         origin_detail: "Meus Cupons",
         description: desc,
         first_seen_at: new Date().toISOString(),

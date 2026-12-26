@@ -106,3 +106,28 @@ def test_filter_active_coupons_24h() -> None:
 
     active = filter_active_coupons([recent, expired, manual_old], now=now)
     assert [c.code for c in active] == ["RECENTE10", "MANUAL10"]
+
+
+def test_extract_coupons_from_telegram_multi_store() -> None:
+    from datetime import datetime, timezone
+
+    from ml_cupom.sources.telegram import extract_coupons_from_telegram_html
+
+    html = """
+    <div class="tgme_widget_message">
+      <div class="tgme_widget_message_text">Cupom Shopee<br/>20% OFF<br/>SHOP20OFF<br/>https://s.shopee.com.br/abc</div>
+      <a class="tgme_widget_message_date"><time datetime="2026-12-26T09:00:00+00:00"></time></a>
+    </div>
+    <div class="tgme_widget_message">
+      <div class="tgme_widget_message_text">Cupom Amazon Brasil<br/>R$30 OFF<br/>AMZ30OFF<br/>https://amzn.to/abc</div>
+      <a class="tgme_widget_message_date"><time datetime="2026-12-26T09:00:00+00:00"></time></a>
+    </div>
+    <div class="tgme_widget_message">
+      <div class="tgme_widget_message_text">Cupom AliExpress<br/>R$50 OFF<br/>AEBR50<br/>https://s.click.aliexpress.com/abc</div>
+      <a class="tgme_widget_message_date"><time datetime="2026-12-26T09:00:00+00:00"></time></a>
+    </div>
+    """
+    now = datetime(2026, 12, 26, 10, 0, tzinfo=timezone.utc)
+    assert [c.code for c in extract_coupons_from_telegram_html(html, "ch", now=now, store="shopee")] == ["SHOP20OFF"]
+    assert [c.code for c in extract_coupons_from_telegram_html(html, "ch", now=now, store="amazon")] == ["AMZ30OFF"]
+    assert [c.code for c in extract_coupons_from_telegram_html(html, "ch", now=now, store="aliexpress")] == ["AEBR50"]
