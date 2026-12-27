@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-27T19:12:50.550799+00:00",
-  "total": 119,
+  "updated_at": "2026-12-27T22:52:55.021765+00:00",
+  "total": 120,
   "sources": {
-    "Telegram @cupons_mercadolivre": 2,
+    "Telegram @cupons_mercadolivre": 3,
     "Promobit": 2,
     "Cuponomia": 5,
     "Descontos Top": 109,
@@ -30,6 +30,17 @@
       "published_at": "2026-12-27T15:00:06+00:00",
       "store": "mercadolivre",
       "first_seen_at": "2026-12-27T15:00:06+00:00"
+    },
+    {
+      "code": "MELIN27",
+      "source": "agregador",
+      "origin_detail": "Telegram @cupons_mercadolivre",
+      "description": "CUPONS MERCADO LIVRE — R$120 OFF acima de R$999",
+      "min_purchase": null,
+      "discount_label": "R$120 OFF",
+      "published_at": "2026-12-27T22:02:13+00:00",
+      "store": "mercadolivre",
+      "first_seen_at": "2026-12-27T22:02:13+00:00"
     },
     {
       "code": "MODA20",
@@ -1323,9 +1334,9 @@
     "mercadolivre": {
       "id": "mercadolivre",
       "name": "Mercado Livre",
-      "total": 119,
+      "total": 120,
       "sources": {
-        "Telegram @cupons_mercadolivre": 2,
+        "Telegram @cupons_mercadolivre": 3,
         "Promobit": 2,
         "Cuponomia": 5,
         "Descontos Top": 109,
@@ -1353,6 +1364,17 @@
           "published_at": "2026-12-27T15:00:06+00:00",
           "store": "mercadolivre",
           "first_seen_at": "2026-12-27T15:00:06+00:00"
+        },
+        {
+          "code": "MELIN27",
+          "source": "agregador",
+          "origin_detail": "Telegram @cupons_mercadolivre",
+          "description": "CUPONS MERCADO LIVRE — R$120 OFF acima de R$999",
+          "min_purchase": null,
+          "discount_label": "R$120 OFF",
+          "published_at": "2026-12-27T22:02:13+00:00",
+          "store": "mercadolivre",
+          "first_seen_at": "2026-12-27T22:02:13+00:00"
         },
         {
           "code": "MODA20",
@@ -3495,10 +3517,11 @@
     "aliexpress": {
       "id": "aliexpress",
       "name": "AliExpress",
-      "total": 25,
+      "total": 26,
       "sources": {
         "Descontos Top": 23,
-        "Cuponomia": 2
+        "Cuponomia": 2,
+        "Promobit": 1
       },
       "coupons": [
         {
@@ -3775,6 +3798,17 @@
           "published_at": "",
           "store": "aliexpress",
           "first_seen_at": "2026-12-27T19:12:50.550799+00:00"
+        },
+        {
+          "code": "MODA20",
+          "source": "agregador",
+          "origin_detail": "Promobit",
+          "description": "",
+          "min_purchase": null,
+          "discount_label": "",
+          "published_at": "",
+          "store": "aliexpress",
+          "first_seen_at": "2026-12-27T22:52:55.021765+00:00"
         }
       ]
     }
