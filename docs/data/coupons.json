@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T01:27:48.874992+00:00",
+  "updated_at": "2026-12-27T07:38:26.813067+00:00",
   "total": 117,
   "sources": {
     "Promobit": 2,
@@ -2612,12 +2612,12 @@
           "code": "SHOPEE",
           "source": "agregador",
           "origin_detail": "Telegram @cupons_mercadolivre",
-          "description": "CUPOM SHOPEE",
+          "description": "CUPOM SHOPEE - EXCLUSIVO NUBANK",
           "min_purchase": null,
           "discount_label": "",
-          "published_at": "2026-12-26T03:02:08+00:00",
+          "published_at": "2026-12-26T13:49:59+00:00",
           "store": "shopee",
-          "first_seen_at": "2026-12-26T03:02:08+00:00"
+          "first_seen_at": "2026-12-26T13:49:59+00:00"
         },
         {
           "code": "C4PRIC0RN10",
@@ -3390,6 +3390,17 @@
           "first_seen_at": "2026-12-26T10:37:48.505617+00:00"
         },
         {
+          "code": "PRIMEIRA20BF",
+          "source": "agregador",
+          "origin_detail": "Cuponomia",
+          "description": "Amazon oferece R$20 OFF com cupom",
+          "min_purchase": null,
+          "discount_label": "R$20 OFF",
+          "published_at": "",
+          "store": "amazon",
+          "first_seen_at": "2026-12-26T10:37:48.505617+00:00"
+        },
+        {
           "code": "BF15PETS",
           "source": "agregador",
           "origin_detail": "Cuponomia",
@@ -3429,17 +3440,6 @@
           "description": "Ganhe 10% OFF com cupom Amazon",
           "min_purchase": null,
           "discount_label": "10% OFF",
-          "published_at": "",
-          "store": "amazon",
-          "first_seen_at": "2026-12-26T10:37:48.505617+00:00"
-        },
-        {
-          "code": "PRIMEIRA20BF",
-          "source": "agregador",
-          "origin_detail": "Cuponomia",
-          "description": "Amazon oferece R$20 OFF com cupom",
-          "min_purchase": null,
-          "discount_label": "R$20 OFF",
           "published_at": "",
           "store": "amazon",
           "first_seen_at": "2026-12-26T10:37:48.505617+00:00"
