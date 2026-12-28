@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T22:52:55.021765+00:00",
+  "updated_at": "2026-12-28T02:29:01.551990+00:00",
   "total": 120,
   "sources": {
     "Telegram @cupons_mercadolivre": 3,
@@ -2809,6 +2809,17 @@
           "first_seen_at": "2026-12-27T19:12:50.550799+00:00"
         },
         {
+          "code": "CUP0N0MIA2204PB",
+          "source": "agregador",
+          "origin_detail": "Cuponomia",
+          "description": "Aplique cupom exclusivo Shopee e ganhe R$15 OFF",
+          "min_purchase": null,
+          "discount_label": "R$15 OFF",
+          "published_at": "",
+          "store": "shopee",
+          "first_seen_at": "2026-12-27T19:12:50.550799+00:00"
+        },
+        {
           "code": "CUP0N0M1A2005PB",
           "source": "agregador",
           "origin_detail": "Cuponomia",
@@ -2826,17 +2837,6 @@
           "description": "Shopee garante R$10 OFF em suas compras com cupom exclusivo",
           "min_purchase": null,
           "discount_label": "R$10 OFF",
-          "published_at": "",
-          "store": "shopee",
-          "first_seen_at": "2026-12-27T19:12:50.550799+00:00"
-        },
-        {
-          "code": "CUP0N0MIA2204PB",
-          "source": "agregador",
-          "origin_detail": "Cuponomia",
-          "description": "Aplique cupom exclusivo Shopee e ganhe R$15 OFF",
-          "min_purchase": null,
-          "discount_label": "R$15 OFF",
           "published_at": "",
           "store": "shopee",
           "first_seen_at": "2026-12-27T19:12:50.550799+00:00"
