@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T02:29:01.551990+00:00",
+  "updated_at": "2026-12-28T10:12:04.625421+00:00",
   "total": 120,
   "sources": {
     "Telegram @cupons_mercadolivre": 3,
@@ -2668,24 +2668,23 @@
     "shopee": {
       "id": "shopee",
       "name": "Shopee",
-      "total": 17,
+      "total": 15,
       "sources": {
         "Telegram @cupons_mercadolivre": 1,
         "Descontos Top": 6,
-        "Cuponomia": 8,
-        "Promobit": 2
+        "Cuponomia": 8
       },
       "coupons": [
         {
           "code": "SHOPEE",
           "source": "agregador",
           "origin_detail": "Telegram @cupons_mercadolivre",
-          "description": "CUPOM SHOPEE",
+          "description": "CUPOM SHOPEE - EXCLUSIVO NUBANK",
           "min_purchase": null,
           "discount_label": "",
-          "published_at": "2026-12-27T03:01:10+00:00",
+          "published_at": "2026-12-27T20:53:39+00:00",
           "store": "shopee",
-          "first_seen_at": "2026-12-27T03:01:10+00:00"
+          "first_seen_at": "2026-12-27T20:53:39+00:00"
         },
         {
           "code": "C4PRIC0RN10",
@@ -2840,28 +2839,6 @@
           "published_at": "",
           "store": "shopee",
           "first_seen_at": "2026-12-27T19:12:50.550799+00:00"
-        },
-        {
-          "code": "MODA20",
-          "source": "agregador",
-          "origin_detail": "Promobit",
-          "description": "",
-          "min_purchase": null,
-          "discount_label": "",
-          "published_at": "",
-          "store": "shopee",
-          "first_seen_at": "2026-12-27T19:12:50.550799+00:00"
-        },
-        {
-          "code": "CUPOMOST10",
-          "source": "agregador",
-          "origin_detail": "Promobit",
-          "description": "",
-          "min_purchase": null,
-          "discount_label": "",
-          "published_at": "",
-          "store": "shopee",
-          "first_seen_at": "2026-12-27T19:12:50.550799+00:00"
         }
       ]
     },
@@ -2925,17 +2902,6 @@
           "description": "Cupom Amazon: Seleção de Notebooks com R$ 400 OFF",
           "min_purchase": null,
           "discount_label": "R$ 400 OFF",
-          "published_at": "",
-          "store": "amazon",
-          "first_seen_at": "2026-12-27T19:12:50.550799+00:00"
-        },
-        {
-          "code": "SAMSUNG200",
-          "source": "agregador",
-          "origin_detail": "Descontos Top",
-          "description": "Cupom de Desconto Amazon de R$200 OFF em Celulares Samsung Selecionados",
-          "min_purchase": null,
-          "discount_label": "R$200 OFF",
           "published_at": "",
           "store": "amazon",
           "first_seen_at": "2026-12-27T19:12:50.550799+00:00"
@@ -3282,6 +3248,17 @@
           "first_seen_at": "2026-12-27T19:12:50.550799+00:00"
         },
         {
+          "code": "SAMSUNG200",
+          "source": "agregador",
+          "origin_detail": "Descontos Top",
+          "description": "Cupom de Desconto Amazon de R$200 OFF em Celulares Samsung Selecionados",
+          "min_purchase": null,
+          "discount_label": "R$200 OFF",
+          "published_at": "",
+          "store": "amazon",
+          "first_seen_at": "2026-12-27T19:12:50.550799+00:00"
+        },
+        {
           "code": "ACESSORIOS10",
           "source": "agregador",
           "origin_detail": "Descontos Top",
@@ -3517,11 +3494,10 @@
     "aliexpress": {
       "id": "aliexpress",
       "name": "AliExpress",
-      "total": 26,
+      "total": 25,
       "sources": {
         "Descontos Top": 23,
-        "Cuponomia": 2,
-        "Promobit": 1
+        "Cuponomia": 2
       },
       "coupons": [
         {
@@ -3798,17 +3774,6 @@
           "published_at": "",
           "store": "aliexpress",
           "first_seen_at": "2026-12-27T19:12:50.550799+00:00"
-        },
-        {
-          "code": "MODA20",
-          "source": "agregador",
-          "origin_detail": "Promobit",
-          "description": "",
-          "min_purchase": null,
-          "discount_label": "",
-          "published_at": "",
-          "store": "aliexpress",
-          "first_seen_at": "2026-12-27T22:52:55.021765+00:00"
         }
       ]
     }
