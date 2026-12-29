@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T03:17:35.772990+00:00",
+  "updated_at": "2026-12-29T11:19:33.707337+00:00",
   "total": 121,
   "sources": {
     "Telegram @promocoesdodia": 2,
@@ -2901,11 +2901,12 @@
     "amazon": {
       "id": "amazon",
       "name": "Amazon Brasil",
-      "total": 58,
+      "total": 59,
       "sources": {
         "Telegram @meliuz": 1,
         "Descontos Top": 52,
-        "Cuponomia": 5
+        "Cuponomia": 5,
+        "Promobit": 1
       },
       "coupons": [
         {
@@ -3545,16 +3546,28 @@
           "published_at": "",
           "store": "amazon",
           "first_seen_at": "2026-12-29T03:17:35.772990+00:00"
+        },
+        {
+          "code": "ANONOVO2027",
+          "source": "agregador",
+          "origin_detail": "Promobit",
+          "description": "Frete grátis — R$ 25 OFF para compras acima de R$ 150 OFF",
+          "min_purchase": null,
+          "discount_label": "Frete grátis",
+          "published_at": "2026-12-28T13:05:43-0300",
+          "store": "amazon",
+          "first_seen_at": "2026-12-28T16:05:43+00:00"
         }
       ]
     },
     "aliexpress": {
       "id": "aliexpress",
       "name": "AliExpress",
-      "total": 25,
+      "total": 27,
       "sources": {
         "Descontos Top": 23,
-        "Cuponomia": 2
+        "Cuponomia": 2,
+        "Promobit": 2
       },
       "coupons": [
         {
@@ -3831,6 +3844,28 @@
           "published_at": "",
           "store": "aliexpress",
           "first_seen_at": "2026-12-29T03:17:35.772990+00:00"
+        },
+        {
+          "code": "ANONOVO2027",
+          "source": "agregador",
+          "origin_detail": "Promobit",
+          "description": "Frete grátis — R$ 25 OFF para compras acima de R$ 150 OFF",
+          "min_purchase": null,
+          "discount_label": "Frete grátis",
+          "published_at": "2026-12-28T13:05:43-0300",
+          "store": "aliexpress",
+          "first_seen_at": "2026-12-28T16:05:43+00:00"
+        },
+        {
+          "code": "MODA20",
+          "source": "agregador",
+          "origin_detail": "Promobit",
+          "description": "",
+          "min_purchase": null,
+          "discount_label": "",
+          "published_at": "",
+          "store": "aliexpress",
+          "first_seen_at": "2026-12-29T11:19:33.707337+00:00"
         }
       ]
     }
