@@ -1,33 +1,68 @@
 {
-  "updated_at": "2027-01-02T12:24:34.134635+00:00",
-  "total": 104,
+  "updated_at": "2027-01-02T18:39:25.886128+00:00",
+  "total": 115,
   "sources": {
-    "Cuponomia": 5,
-    "Descontos Top": 98,
+    "Telegram @promocoesdodia": 2,
+    "Telegram @meliuz": 3,
+    "Cuponomia": 4,
+    "Descontos Top": 105,
     "PegaDesconto": 1
   },
   "coupons": [
     {
-      "code": "MAISOFERTAS20",
+      "code": "QUEROPROMOS20",
       "source": "agregador",
-      "origin_detail": "Cuponomia",
-      "description": "Cupom Mercado Livre oferece 20% OFF",
-      "min_purchase": null,
-      "discount_label": "20% OFF",
-      "published_at": "",
-      "store": "mercadolivre",
-      "first_seen_at": "2027-01-01T18:21:33.486503+00:00"
-    },
-    {
-      "code": "PRECOESPECIAL",
-      "source": "agregador",
-      "origin_detail": "Cuponomia",
-      "description": "Mercado Livre concede desconto de 30% com cupom",
+      "origin_detail": "Telegram @promocoesdodia",
+      "description": "1kg DE CREATINA BOA! — Usem o cupom",
       "min_purchase": null,
       "discount_label": "",
-      "published_at": "",
+      "published_at": "2027-01-02T16:13:57+00:00",
       "store": "mercadolivre",
-      "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
+      "first_seen_at": "2027-01-02T16:13:57+00:00"
+    },
+    {
+      "code": "MELIGARANTE35",
+      "source": "agregador",
+      "origin_detail": "Telegram @promocoesdodia",
+      "description": "CINCO PEÇAS PRA RENOVAR A GAVETA! — Usem o cupom",
+      "min_purchase": null,
+      "discount_label": "",
+      "published_at": "2027-01-02T16:30:19+00:00",
+      "store": "mercadolivre",
+      "first_seen_at": "2027-01-02T16:30:19+00:00"
+    },
+    {
+      "code": "MELIVIP20",
+      "source": "agregador",
+      "origin_detail": "Telegram @meliuz",
+      "description": "Creatina Monohidratada Pura 1kg Dark Lab Unidade Sem sabor — ou",
+      "min_purchase": null,
+      "discount_label": "",
+      "published_at": "2027-01-02T15:54:59+00:00",
+      "store": "mercadolivre",
+      "first_seen_at": "2027-01-02T15:54:59+00:00"
+    },
+    {
+      "code": "MAISOFERTAS20",
+      "source": "agregador",
+      "origin_detail": "Telegram @meliuz",
+      "description": "Creatina Monohidratada Pura 1kg Dark Lab Unidade Sem sabor — ou",
+      "min_purchase": null,
+      "discount_label": "",
+      "published_at": "2027-01-02T15:54:59+00:00",
+      "store": "mercadolivre",
+      "first_seen_at": "2027-01-02T15:54:59+00:00"
+    },
+    {
+      "code": "MELISUPERCLUB",
+      "source": "agregador",
+      "origin_detail": "Telegram @meliuz",
+      "description": "Creatina Monohidratada Pura 1kg Dark Lab Unidade Sem sabor — ou",
+      "min_purchase": null,
+      "discount_label": "",
+      "published_at": "2027-01-02T15:54:59+00:00",
+      "store": "mercadolivre",
+      "first_seen_at": "2027-01-02T15:54:59+00:00"
     },
     {
       "code": "OFERTAEXCLUSIVAML",
@@ -56,6 +91,17 @@
       "source": "agregador",
       "origin_detail": "Cuponomia",
       "description": "Temporada de descontos: Economize 25% com cupom Mercado Livre",
+      "min_purchase": null,
+      "discount_label": "",
+      "published_at": "",
+      "store": "mercadolivre",
+      "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
+    },
+    {
+      "code": "PRECOESPECIAL",
+      "source": "agregador",
+      "origin_detail": "Cuponomia",
+      "description": "Mercado Livre concede desconto de 30% com cupom",
       "min_purchase": null,
       "discount_label": "",
       "published_at": "",
@@ -855,6 +901,17 @@
       "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
     },
     {
+      "code": "10OFFPERFUMES",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Seleção de Perfumes com 10% OFF no Cupom Mercado Livre*",
+      "min_purchase": null,
+      "discount_label": "10% OFF",
+      "published_at": "",
+      "store": "mercadolivre",
+      "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
+    },
+    {
       "code": "BLOCOSML",
       "source": "agregador",
       "origin_detail": "Descontos Top",
@@ -864,6 +921,50 @@
       "published_at": "",
       "store": "mercadolivre",
       "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
+    },
+    {
+      "code": "MELIELSEVE",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Cupom de 15% OFF em Produtos Capilares Elseve no Mercado Livre*",
+      "min_purchase": null,
+      "discount_label": "15% OFF",
+      "published_at": "",
+      "store": "mercadolivre",
+      "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
+    },
+    {
+      "code": "MELILOREAL",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Produtos L'Oréal Selecionados com 15% OFF no Cupom de Desconto Mercado Livre*",
+      "min_purchase": null,
+      "discount_label": "15% OFF",
+      "published_at": "",
+      "store": "mercadolivre",
+      "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
+    },
+    {
+      "code": "MELIGARNIER",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Desconto de 15% OFF em Cosméticos Garnier no Mercado Livre*",
+      "min_purchase": null,
+      "discount_label": "15% OFF",
+      "published_at": "",
+      "store": "mercadolivre",
+      "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
+    },
+    {
+      "code": "EUCERINVIP10",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "10% OFF de R$9,90 em Seleção Skincare com Cupom de Desconto Mercado Livre*",
+      "min_purchase": null,
+      "discount_label": "10% OFF",
+      "published_at": "",
+      "store": "mercadolivre",
+      "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
     },
     {
       "code": "SUPERPROMO15",
@@ -1053,15 +1154,26 @@
       "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
     },
     {
-      "code": "EUCERINVIP1",
+      "code": "KITSDEPRESE",
       "source": "agregador",
       "origin_detail": "Descontos Top",
-      "description": "10% OFF de R$9,90 em Seleção Skincare com Cupom de Desconto Mercado Livre*",
+      "description": "15% OFF no Cupom de Desconto Mercado Livre em Kits Presenteáveis",
+      "min_purchase": null,
+      "discount_label": "15% OFF",
+      "published_at": "",
+      "store": "mercadolivre",
+      "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
+    },
+    {
+      "code": "10OFFPERFUM",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Seleção de Perfumes com 10% OFF no Cupom Mercado Livre*",
       "min_purchase": null,
       "discount_label": "10% OFF",
       "published_at": "",
       "store": "mercadolivre",
-      "first_seen_at": "2027-01-01T18:21:33.486503+00:00"
+      "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
     },
     {
       "code": "SUPERPROMO1",
@@ -1084,6 +1196,17 @@
       "published_at": "",
       "store": "mercadolivre",
       "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
+    },
+    {
+      "code": "CORREAQUIML",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Cupom de Desconto de 30% OFF em Itens Automotivos e Ferramentas no Mercado Livre",
+      "min_purchase": null,
+      "discount_label": "30% OFF",
+      "published_at": "",
+      "store": "mercadolivre",
+      "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
     },
     {
       "code": "QUEROPROMOS",
@@ -1156,34 +1279,69 @@
     "mercadolivre": {
       "id": "mercadolivre",
       "name": "Mercado Livre",
-      "total": 104,
+      "total": 115,
       "sources": {
-        "Cuponomia": 5,
-        "Descontos Top": 98,
+        "Telegram @promocoesdodia": 2,
+        "Telegram @meliuz": 3,
+        "Cuponomia": 4,
+        "Descontos Top": 105,
         "PegaDesconto": 1
       },
       "coupons": [
         {
-          "code": "MAISOFERTAS20",
+          "code": "QUEROPROMOS20",
           "source": "agregador",
-          "origin_detail": "Cuponomia",
-          "description": "Cupom Mercado Livre oferece 20% OFF",
-          "min_purchase": null,
-          "discount_label": "20% OFF",
-          "published_at": "",
-          "store": "mercadolivre",
-          "first_seen_at": "2027-01-01T18:21:33.486503+00:00"
-        },
-        {
-          "code": "PRECOESPECIAL",
-          "source": "agregador",
-          "origin_detail": "Cuponomia",
-          "description": "Mercado Livre concede desconto de 30% com cupom",
+          "origin_detail": "Telegram @promocoesdodia",
+          "description": "1kg DE CREATINA BOA! — Usem o cupom",
           "min_purchase": null,
           "discount_label": "",
-          "published_at": "",
+          "published_at": "2027-01-02T16:13:57+00:00",
           "store": "mercadolivre",
-          "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
+          "first_seen_at": "2027-01-02T16:13:57+00:00"
+        },
+        {
+          "code": "MELIGARANTE35",
+          "source": "agregador",
+          "origin_detail": "Telegram @promocoesdodia",
+          "description": "CINCO PEÇAS PRA RENOVAR A GAVETA! — Usem o cupom",
+          "min_purchase": null,
+          "discount_label": "",
+          "published_at": "2027-01-02T16:30:19+00:00",
+          "store": "mercadolivre",
+          "first_seen_at": "2027-01-02T16:30:19+00:00"
+        },
+        {
+          "code": "MELIVIP20",
+          "source": "agregador",
+          "origin_detail": "Telegram @meliuz",
+          "description": "Creatina Monohidratada Pura 1kg Dark Lab Unidade Sem sabor — ou",
+          "min_purchase": null,
+          "discount_label": "",
+          "published_at": "2027-01-02T15:54:59+00:00",
+          "store": "mercadolivre",
+          "first_seen_at": "2027-01-02T15:54:59+00:00"
+        },
+        {
+          "code": "MAISOFERTAS20",
+          "source": "agregador",
+          "origin_detail": "Telegram @meliuz",
+          "description": "Creatina Monohidratada Pura 1kg Dark Lab Unidade Sem sabor — ou",
+          "min_purchase": null,
+          "discount_label": "",
+          "published_at": "2027-01-02T15:54:59+00:00",
+          "store": "mercadolivre",
+          "first_seen_at": "2027-01-02T15:54:59+00:00"
+        },
+        {
+          "code": "MELISUPERCLUB",
+          "source": "agregador",
+          "origin_detail": "Telegram @meliuz",
+          "description": "Creatina Monohidratada Pura 1kg Dark Lab Unidade Sem sabor — ou",
+          "min_purchase": null,
+          "discount_label": "",
+          "published_at": "2027-01-02T15:54:59+00:00",
+          "store": "mercadolivre",
+          "first_seen_at": "2027-01-02T15:54:59+00:00"
         },
         {
           "code": "OFERTAEXCLUSIVAML",
@@ -1212,6 +1370,17 @@
           "source": "agregador",
           "origin_detail": "Cuponomia",
           "description": "Temporada de descontos: Economize 25% com cupom Mercado Livre",
+          "min_purchase": null,
+          "discount_label": "",
+          "published_at": "",
+          "store": "mercadolivre",
+          "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
+        },
+        {
+          "code": "PRECOESPECIAL",
+          "source": "agregador",
+          "origin_detail": "Cuponomia",
+          "description": "Mercado Livre concede desconto de 30% com cupom",
           "min_purchase": null,
           "discount_label": "",
           "published_at": "",
@@ -2011,6 +2180,17 @@
           "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
         },
         {
+          "code": "10OFFPERFUMES",
+          "source": "agregador",
+          "origin_detail": "Descontos Top",
+          "description": "Seleção de Perfumes com 10% OFF no Cupom Mercado Livre*",
+          "min_purchase": null,
+          "discount_label": "10% OFF",
+          "published_at": "",
+          "store": "mercadolivre",
+          "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
+        },
+        {
           "code": "BLOCOSML",
           "source": "agregador",
           "origin_detail": "Descontos Top",
@@ -2020,6 +2200,50 @@
           "published_at": "",
           "store": "mercadolivre",
           "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
+        },
+        {
+          "code": "MELIELSEVE",
+          "source": "agregador",
+          "origin_detail": "Descontos Top",
+          "description": "Cupom de 15% OFF em Produtos Capilares Elseve no Mercado Livre*",
+          "min_purchase": null,
+          "discount_label": "15% OFF",
+          "published_at": "",
+          "store": "mercadolivre",
+          "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
+        },
+        {
+          "code": "MELILOREAL",
+          "source": "agregador",
+          "origin_detail": "Descontos Top",
+          "description": "Produtos L'Oréal Selecionados com 15% OFF no Cupom de Desconto Mercado Livre*",
+          "min_purchase": null,
+          "discount_label": "15% OFF",
+          "published_at": "",
+          "store": "mercadolivre",
+          "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
+        },
+        {
+          "code": "MELIGARNIER",
+          "source": "agregador",
+          "origin_detail": "Descontos Top",
+          "description": "Desconto de 15% OFF em Cosméticos Garnier no Mercado Livre*",
+          "min_purchase": null,
+          "discount_label": "15% OFF",
+          "published_at": "",
+          "store": "mercadolivre",
+          "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
+        },
+        {
+          "code": "EUCERINVIP10",
+          "source": "agregador",
+          "origin_detail": "Descontos Top",
+          "description": "10% OFF de R$9,90 em Seleção Skincare com Cupom de Desconto Mercado Livre*",
+          "min_purchase": null,
+          "discount_label": "10% OFF",
+          "published_at": "",
+          "store": "mercadolivre",
+          "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
         },
         {
           "code": "SUPERPROMO15",
@@ -2209,15 +2433,26 @@
           "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
         },
         {
-          "code": "EUCERINVIP1",
+          "code": "KITSDEPRESE",
           "source": "agregador",
           "origin_detail": "Descontos Top",
-          "description": "10% OFF de R$9,90 em Seleção Skincare com Cupom de Desconto Mercado Livre*",
+          "description": "15% OFF no Cupom de Desconto Mercado Livre em Kits Presenteáveis",
+          "min_purchase": null,
+          "discount_label": "15% OFF",
+          "published_at": "",
+          "store": "mercadolivre",
+          "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
+        },
+        {
+          "code": "10OFFPERFUM",
+          "source": "agregador",
+          "origin_detail": "Descontos Top",
+          "description": "Seleção de Perfumes com 10% OFF no Cupom Mercado Livre*",
           "min_purchase": null,
           "discount_label": "10% OFF",
           "published_at": "",
           "store": "mercadolivre",
-          "first_seen_at": "2027-01-01T18:21:33.486503+00:00"
+          "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
         },
         {
           "code": "SUPERPROMO1",
@@ -2240,6 +2475,17 @@
           "published_at": "",
           "store": "mercadolivre",
           "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
+        },
+        {
+          "code": "CORREAQUIML",
+          "source": "agregador",
+          "origin_detail": "Descontos Top",
+          "description": "Cupom de Desconto de 30% OFF em Itens Automotivos e Ferramentas no Mercado Livre",
+          "min_purchase": null,
+          "discount_label": "30% OFF",
+          "published_at": "",
+          "store": "mercadolivre",
+          "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
         },
         {
           "code": "QUEROPROMOS",
@@ -2312,11 +2558,11 @@
     "shopee": {
       "id": "shopee",
       "name": "Shopee",
-      "total": 20,
+      "total": 18,
       "sources": {
-        "Telegram @cupons_mercadolivre": 8,
+        "Telegram @cupons_mercadolivre": 3,
         "Descontos Top": 5,
-        "Cuponomia": 5,
+        "Cuponomia": 8,
         "Promobit": 2
       },
       "coupons": [
@@ -2327,64 +2573,9 @@
           "description": "CUPOM SHOPEE",
           "min_purchase": null,
           "discount_label": "",
-          "published_at": "2027-01-01T13:01:30+00:00",
+          "published_at": "2027-01-01T21:02:40+00:00",
           "store": "shopee",
-          "first_seen_at": "2027-01-01T13:01:30+00:00"
-        },
-        {
-          "code": "3N0N0V0AFF",
-          "source": "agregador",
-          "origin_detail": "Telegram @cupons_mercadolivre",
-          "description": "CUPOM SHOPEE — Código",
-          "min_purchase": null,
-          "discount_label": "",
-          "published_at": "2027-01-01T13:01:30+00:00",
-          "store": "shopee",
-          "first_seen_at": "2027-01-01T13:01:30+00:00"
-        },
-        {
-          "code": "V3M2027N4SH20",
-          "source": "agregador",
-          "origin_detail": "Telegram @cupons_mercadolivre",
-          "description": "CUPOM SHOPEE — Código",
-          "min_purchase": null,
-          "discount_label": "",
-          "published_at": "2027-01-01T13:15:52+00:00",
-          "store": "shopee",
-          "first_seen_at": "2027-01-01T13:15:52+00:00"
-        },
-        {
-          "code": "F3L1Z2027SH0P33",
-          "source": "agregador",
-          "origin_detail": "Telegram @cupons_mercadolivre",
-          "description": "CUPONS SHOPEE ATIVOS — R$10 OFF em R$40",
-          "min_purchase": null,
-          "discount_label": "R$10 OFF",
-          "published_at": "2027-01-01T13:24:40+00:00",
-          "store": "shopee",
-          "first_seen_at": "2027-01-01T13:24:40+00:00"
-        },
-        {
-          "code": "AFF2027N4SH0",
-          "source": "agregador",
-          "origin_detail": "Telegram @cupons_mercadolivre",
-          "description": "CUPOM SHOPEE — Código",
-          "min_purchase": null,
-          "discount_label": "",
-          "published_at": "2027-01-01T15:01:58+00:00",
-          "store": "shopee",
-          "first_seen_at": "2027-01-01T15:01:58+00:00"
-        },
-        {
-          "code": "1D01S0N4SH0",
-          "source": "agregador",
-          "origin_detail": "Telegram @cupons_mercadolivre",
-          "description": "CUPOM SHOPEE — Código",
-          "min_purchase": null,
-          "discount_label": "",
-          "published_at": "2027-01-01T18:04:33+00:00",
-          "store": "shopee",
-          "first_seen_at": "2027-01-01T18:04:33+00:00"
+          "first_seen_at": "2027-01-01T21:02:40+00:00"
         },
         {
           "code": "ULT1M0D01D01",
@@ -2486,17 +2677,6 @@
           "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
         },
         {
-          "code": "CUP0N0MI41503PB",
-          "source": "agregador",
-          "origin_detail": "Cuponomia",
-          "description": "Utilize cupom Shopee exclusivo e obtenha R$20 OFF",
-          "min_purchase": null,
-          "discount_label": "R$20 OFF",
-          "published_at": "",
-          "store": "shopee",
-          "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
-        },
-        {
           "code": "CUP0N0MIA2503PB",
           "source": "agregador",
           "origin_detail": "Cuponomia",
@@ -2512,6 +2692,50 @@
           "source": "agregador",
           "origin_detail": "Cuponomia",
           "description": "Promo Shopee: R$20 OFF com cupom exclusivo",
+          "min_purchase": null,
+          "discount_label": "R$20 OFF",
+          "published_at": "",
+          "store": "shopee",
+          "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
+        },
+        {
+          "code": "CUP0N0MIA2204PB",
+          "source": "agregador",
+          "origin_detail": "Cuponomia",
+          "description": "Aplique cupom exclusivo Shopee e ganhe R$15 OFF",
+          "min_purchase": null,
+          "discount_label": "R$15 OFF",
+          "published_at": "",
+          "store": "shopee",
+          "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
+        },
+        {
+          "code": "CUP0N0M1A2005PB",
+          "source": "agregador",
+          "origin_detail": "Cuponomia",
+          "description": "Shopee garante R$10 OFF em seus pedidos com cupom exclusivo",
+          "min_purchase": null,
+          "discount_label": "R$10 OFF",
+          "published_at": "",
+          "store": "shopee",
+          "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
+        },
+        {
+          "code": "CUP0N0MIA1401PB",
+          "source": "agregador",
+          "origin_detail": "Cuponomia",
+          "description": "Shopee garante R$10 OFF em suas compras com cupom exclusivo",
+          "min_purchase": null,
+          "discount_label": "R$10 OFF",
+          "published_at": "",
+          "store": "shopee",
+          "first_seen_at": "2027-01-02T18:39:25.886128+00:00"
+        },
+        {
+          "code": "CUP0N0MI41503PB",
+          "source": "agregador",
+          "origin_detail": "Cuponomia",
+          "description": "Utilize cupom Shopee exclusivo e obtenha R$20 OFF",
           "min_purchase": null,
           "discount_label": "R$20 OFF",
           "published_at": "",
@@ -2545,9 +2769,9 @@
     "amazon": {
       "id": "amazon",
       "name": "Amazon Brasil",
-      "total": 59,
+      "total": 55,
       "sources": {
-        "Descontos Top": 54,
+        "Descontos Top": 50,
         "Cuponomia": 5
       },
       "coupons": [
@@ -3091,50 +3315,6 @@
           "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
         },
         {
-          "code": "ITENSVERAO2",
-          "source": "agregador",
-          "origin_detail": "Descontos Top",
-          "description": "Itens de Verão com Cupom de 20% OFF no APP Amazon",
-          "min_purchase": null,
-          "discount_label": "20% OFF",
-          "published_at": "",
-          "store": "amazon",
-          "first_seen_at": "2027-01-01T18:21:33.486503+00:00"
-        },
-        {
-          "code": "CAMAEBANHO2",
-          "source": "agregador",
-          "origin_detail": "Descontos Top",
-          "description": "20% OFF no Cupom em Produtos de Cama e Banho no APP Amazon*",
-          "min_purchase": null,
-          "discount_label": "20% OFF",
-          "published_at": "",
-          "store": "amazon",
-          "first_seen_at": "2027-01-01T18:21:33.486503+00:00"
-        },
-        {
-          "code": "FERR4MENTA1",
-          "source": "agregador",
-          "origin_detail": "Descontos Top",
-          "description": "Seleção de Ferramentas com Cupom de 10% OFF no APP Amazon",
-          "min_purchase": null,
-          "discount_label": "10% OFF",
-          "published_at": "",
-          "store": "amazon",
-          "first_seen_at": "2027-01-01T18:21:33.486503+00:00"
-        },
-        {
-          "code": "ELETROPORT1",
-          "source": "agregador",
-          "origin_detail": "Descontos Top",
-          "description": "Cupom Amazon de 10% OFF em Seleção de Eletroportáteis no APP",
-          "min_purchase": null,
-          "discount_label": "10% OFF",
-          "published_at": "",
-          "store": "amazon",
-          "first_seen_at": "2027-01-01T18:21:33.486503+00:00"
-        },
-        {
           "code": "ACESSORIOS1",
           "source": "agregador",
           "origin_detail": "Descontos Top",
@@ -3205,24 +3385,68 @@
     "aliexpress": {
       "id": "aliexpress",
       "name": "AliExpress",
-      "total": 27,
+      "total": 31,
       "sources": {
-        "Telegram @meliuz": 1,
+        "Telegram @meliuz": 5,
         "Descontos Top": 23,
         "Cuponomia": 2,
         "Promobit": 1
       },
       "coupons": [
         {
-          "code": "IFP13NTJ",
+          "code": "KOOTION3",
           "source": "agregador",
           "origin_detail": "Telegram @meliuz",
-          "description": "Attack Shark Cm02 Mousepad para jogos eSport grande, 450x400x4 Mm, superfície lisa texturizada, base de borracha antider — Cupom",
+          "description": "KOOTION SSD Sata Iii — Cupom",
           "min_purchase": null,
           "discount_label": "",
-          "published_at": "2027-01-01T23:15:29+00:00",
+          "published_at": "2027-01-02T18:09:17+00:00",
           "store": "aliexpress",
-          "first_seen_at": "2027-01-01T23:15:29+00:00"
+          "first_seen_at": "2027-01-02T18:09:17+00:00"
+        },
+        {
+          "code": "11AE02",
+          "source": "agregador",
+          "origin_detail": "Telegram @meliuz",
+          "description": "KOOTION SSD Sata Iii — KOOTION3",
+          "min_purchase": null,
+          "discount_label": "",
+          "published_at": "2027-01-02T18:09:17+00:00",
+          "store": "aliexpress",
+          "first_seen_at": "2027-01-02T18:09:17+00:00"
+        },
+        {
+          "code": "11AE03",
+          "source": "agregador",
+          "origin_detail": "Telegram @meliuz",
+          "description": "KOOTION SSD Sata Iii — ou",
+          "min_purchase": null,
+          "discount_label": "",
+          "published_at": "2027-01-02T18:09:17+00:00",
+          "store": "aliexpress",
+          "first_seen_at": "2027-01-02T18:09:17+00:00"
+        },
+        {
+          "code": "IFPGE0XT",
+          "source": "agregador",
+          "origin_detail": "Telegram @meliuz",
+          "description": "KOOTION SSD Sata Iii — KOOTION3",
+          "min_purchase": null,
+          "discount_label": "",
+          "published_at": "2027-01-02T18:09:17+00:00",
+          "store": "aliexpress",
+          "first_seen_at": "2027-01-02T18:09:17+00:00"
+        },
+        {
+          "code": "IFP7RN1J",
+          "source": "agregador",
+          "origin_detail": "Telegram @meliuz",
+          "description": "KOOTION SSD Sata Iii — ou",
+          "min_purchase": null,
+          "discount_label": "",
+          "published_at": "2027-01-02T18:09:17+00:00",
+          "store": "aliexpress",
+          "first_seen_at": "2027-01-02T18:09:17+00:00"
         },
         {
           "code": "SNBR43",
