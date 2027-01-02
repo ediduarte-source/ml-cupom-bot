@@ -1,9 +1,9 @@
 {
-  "updated_at": "2027-01-02T05:16:20.444975+00:00",
-  "total": 110,
+  "updated_at": "2027-01-02T12:24:34.134635+00:00",
+  "total": 104,
   "sources": {
     "Cuponomia": 5,
-    "Descontos Top": 104,
+    "Descontos Top": 98,
     "PegaDesconto": 1
   },
   "coupons": [
@@ -118,6 +118,17 @@
       "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
     },
     {
+      "code": "CUPOMRELAMPAGO30",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Código Promocional Mercado Livre de 30% OFF em Fitness, Moda e Bem-Estar*",
+      "min_purchase": null,
+      "discount_label": "30% OFF",
+      "published_at": "",
+      "store": "mercadolivre",
+      "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
+    },
+    {
       "code": "BOASFESTAS",
       "source": "agregador",
       "origin_detail": "Descontos Top",
@@ -138,6 +149,17 @@
       "published_at": "",
       "store": "mercadolivre",
       "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
+    },
+    {
+      "code": "MELIMAYBELLINE",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "15% OFF em Produtos de Beleza usando Cupom Mercado Livre*",
+      "min_purchase": null,
+      "discount_label": "15% OFF",
+      "published_at": "",
+      "store": "mercadolivre",
+      "first_seen_at": "2027-01-02T12:24:34.134635+00:00"
     },
     {
       "code": "SAMSUNG10OFF",
@@ -624,17 +646,6 @@
       "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
     },
     {
-      "code": "CUPOMRELAMPAGO30",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Fitness, Moda e Bem-Estar com 30% OFF no Cupom Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "store": "mercadolivre",
-      "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
-    },
-    {
       "code": "LEVEAGORA30",
       "source": "agregador",
       "origin_detail": "Descontos Top",
@@ -844,17 +855,6 @@
       "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
     },
     {
-      "code": "10OFFPERFUMES",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Seleção de Perfumes com 10% OFF no Cupom Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "10% OFF",
-      "published_at": "",
-      "store": "mercadolivre",
-      "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
-    },
-    {
       "code": "BLOCOSML",
       "source": "agregador",
       "origin_detail": "Descontos Top",
@@ -864,50 +864,6 @@
       "published_at": "",
       "store": "mercadolivre",
       "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
-    },
-    {
-      "code": "MELIELSEVE",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de 15% OFF em Produtos Capilares Elseve no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
-      "published_at": "",
-      "store": "mercadolivre",
-      "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
-    },
-    {
-      "code": "MELILOREAL",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Produtos L'Oréal Selecionados com 15% OFF no Cupom de Desconto Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
-      "published_at": "",
-      "store": "mercadolivre",
-      "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
-    },
-    {
-      "code": "MELIGARNIER",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Desconto de 15% OFF em Cosméticos Garnier no Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
-      "published_at": "",
-      "store": "mercadolivre",
-      "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
-    },
-    {
-      "code": "EUCERINVIP10",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "10% OFF de R$9,90 em Seleção Skincare com Cupom de Desconto Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "10% OFF",
-      "published_at": "",
-      "store": "mercadolivre",
-      "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
     },
     {
       "code": "SUPERPROMO15",
@@ -1097,28 +1053,6 @@
       "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
     },
     {
-      "code": "KITSDEPRESE",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "15% OFF no Cupom de Desconto Mercado Livre em Kits Presenteáveis",
-      "min_purchase": null,
-      "discount_label": "15% OFF",
-      "published_at": "",
-      "store": "mercadolivre",
-      "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
-    },
-    {
-      "code": "10OFFPERFUM",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Seleção de Perfumes com 10% OFF no Cupom Mercado Livre*",
-      "min_purchase": null,
-      "discount_label": "10% OFF",
-      "published_at": "",
-      "store": "mercadolivre",
-      "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
-    },
-    {
       "code": "EUCERINVIP1",
       "source": "agregador",
       "origin_detail": "Descontos Top",
@@ -1150,17 +1084,6 @@
       "published_at": "",
       "store": "mercadolivre",
       "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
-    },
-    {
-      "code": "CORREAQUIML",
-      "source": "agregador",
-      "origin_detail": "Descontos Top",
-      "description": "Cupom de Desconto de 30% OFF em Itens Automotivos e Ferramentas no Mercado Livre",
-      "min_purchase": null,
-      "discount_label": "30% OFF",
-      "published_at": "",
-      "store": "mercadolivre",
-      "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
     },
     {
       "code": "QUEROPROMOS",
@@ -1207,6 +1130,17 @@
       "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
     },
     {
+      "code": "CUPOMRELAMP",
+      "source": "agregador",
+      "origin_detail": "Descontos Top",
+      "description": "Fitness, Moda e Bem-Estar com 30% OFF no Cupom Mercado Livre*",
+      "min_purchase": null,
+      "discount_label": "30% OFF",
+      "published_at": "",
+      "store": "mercadolivre",
+      "first_seen_at": "2027-01-02T12:24:34.134635+00:00"
+    },
+    {
       "code": "BLACKMELI",
       "source": "agregador",
       "origin_detail": "PegaDesconto",
@@ -1222,10 +1156,10 @@
     "mercadolivre": {
       "id": "mercadolivre",
       "name": "Mercado Livre",
-      "total": 110,
+      "total": 104,
       "sources": {
         "Cuponomia": 5,
-        "Descontos Top": 104,
+        "Descontos Top": 98,
         "PegaDesconto": 1
       },
       "coupons": [
@@ -1340,6 +1274,17 @@
           "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
         },
         {
+          "code": "CUPOMRELAMPAGO30",
+          "source": "agregador",
+          "origin_detail": "Descontos Top",
+          "description": "Código Promocional Mercado Livre de 30% OFF em Fitness, Moda e Bem-Estar*",
+          "min_purchase": null,
+          "discount_label": "30% OFF",
+          "published_at": "",
+          "store": "mercadolivre",
+          "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
+        },
+        {
           "code": "BOASFESTAS",
           "source": "agregador",
           "origin_detail": "Descontos Top",
@@ -1360,6 +1305,17 @@
           "published_at": "",
           "store": "mercadolivre",
           "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
+        },
+        {
+          "code": "MELIMAYBELLINE",
+          "source": "agregador",
+          "origin_detail": "Descontos Top",
+          "description": "15% OFF em Produtos de Beleza usando Cupom Mercado Livre*",
+          "min_purchase": null,
+          "discount_label": "15% OFF",
+          "published_at": "",
+          "store": "mercadolivre",
+          "first_seen_at": "2027-01-02T12:24:34.134635+00:00"
         },
         {
           "code": "SAMSUNG10OFF",
@@ -1846,17 +1802,6 @@
           "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
         },
         {
-          "code": "CUPOMRELAMPAGO30",
-          "source": "agregador",
-          "origin_detail": "Descontos Top",
-          "description": "Fitness, Moda e Bem-Estar com 30% OFF no Cupom Mercado Livre*",
-          "min_purchase": null,
-          "discount_label": "30% OFF",
-          "published_at": "",
-          "store": "mercadolivre",
-          "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
-        },
-        {
           "code": "LEVEAGORA30",
           "source": "agregador",
           "origin_detail": "Descontos Top",
@@ -2066,17 +2011,6 @@
           "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
         },
         {
-          "code": "10OFFPERFUMES",
-          "source": "agregador",
-          "origin_detail": "Descontos Top",
-          "description": "Seleção de Perfumes com 10% OFF no Cupom Mercado Livre*",
-          "min_purchase": null,
-          "discount_label": "10% OFF",
-          "published_at": "",
-          "store": "mercadolivre",
-          "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
-        },
-        {
           "code": "BLOCOSML",
           "source": "agregador",
           "origin_detail": "Descontos Top",
@@ -2086,50 +2020,6 @@
           "published_at": "",
           "store": "mercadolivre",
           "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
-        },
-        {
-          "code": "MELIELSEVE",
-          "source": "agregador",
-          "origin_detail": "Descontos Top",
-          "description": "Cupom de 15% OFF em Produtos Capilares Elseve no Mercado Livre*",
-          "min_purchase": null,
-          "discount_label": "15% OFF",
-          "published_at": "",
-          "store": "mercadolivre",
-          "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
-        },
-        {
-          "code": "MELILOREAL",
-          "source": "agregador",
-          "origin_detail": "Descontos Top",
-          "description": "Produtos L'Oréal Selecionados com 15% OFF no Cupom de Desconto Mercado Livre*",
-          "min_purchase": null,
-          "discount_label": "15% OFF",
-          "published_at": "",
-          "store": "mercadolivre",
-          "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
-        },
-        {
-          "code": "MELIGARNIER",
-          "source": "agregador",
-          "origin_detail": "Descontos Top",
-          "description": "Desconto de 15% OFF em Cosméticos Garnier no Mercado Livre*",
-          "min_purchase": null,
-          "discount_label": "15% OFF",
-          "published_at": "",
-          "store": "mercadolivre",
-          "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
-        },
-        {
-          "code": "EUCERINVIP10",
-          "source": "agregador",
-          "origin_detail": "Descontos Top",
-          "description": "10% OFF de R$9,90 em Seleção Skincare com Cupom de Desconto Mercado Livre*",
-          "min_purchase": null,
-          "discount_label": "10% OFF",
-          "published_at": "",
-          "store": "mercadolivre",
-          "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
         },
         {
           "code": "SUPERPROMO15",
@@ -2319,28 +2209,6 @@
           "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
         },
         {
-          "code": "KITSDEPRESE",
-          "source": "agregador",
-          "origin_detail": "Descontos Top",
-          "description": "15% OFF no Cupom de Desconto Mercado Livre em Kits Presenteáveis",
-          "min_purchase": null,
-          "discount_label": "15% OFF",
-          "published_at": "",
-          "store": "mercadolivre",
-          "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
-        },
-        {
-          "code": "10OFFPERFUM",
-          "source": "agregador",
-          "origin_detail": "Descontos Top",
-          "description": "Seleção de Perfumes com 10% OFF no Cupom Mercado Livre*",
-          "min_purchase": null,
-          "discount_label": "10% OFF",
-          "published_at": "",
-          "store": "mercadolivre",
-          "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
-        },
-        {
           "code": "EUCERINVIP1",
           "source": "agregador",
           "origin_detail": "Descontos Top",
@@ -2372,17 +2240,6 @@
           "published_at": "",
           "store": "mercadolivre",
           "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
-        },
-        {
-          "code": "CORREAQUIML",
-          "source": "agregador",
-          "origin_detail": "Descontos Top",
-          "description": "Cupom de Desconto de 30% OFF em Itens Automotivos e Ferramentas no Mercado Livre",
-          "min_purchase": null,
-          "discount_label": "30% OFF",
-          "published_at": "",
-          "store": "mercadolivre",
-          "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
         },
         {
           "code": "QUEROPROMOS",
@@ -2429,6 +2286,17 @@
           "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
         },
         {
+          "code": "CUPOMRELAMP",
+          "source": "agregador",
+          "origin_detail": "Descontos Top",
+          "description": "Fitness, Moda e Bem-Estar com 30% OFF no Cupom Mercado Livre*",
+          "min_purchase": null,
+          "discount_label": "30% OFF",
+          "published_at": "",
+          "store": "mercadolivre",
+          "first_seen_at": "2027-01-02T12:24:34.134635+00:00"
+        },
+        {
           "code": "BLACKMELI",
           "source": "agregador",
           "origin_detail": "PegaDesconto",
@@ -2444,11 +2312,12 @@
     "shopee": {
       "id": "shopee",
       "name": "Shopee",
-      "total": 21,
+      "total": 20,
       "sources": {
         "Telegram @cupons_mercadolivre": 8,
         "Descontos Top": 5,
-        "Cuponomia": 8
+        "Cuponomia": 5,
+        "Promobit": 2
       },
       "coupons": [
         {
@@ -2650,37 +2519,26 @@
           "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
         },
         {
-          "code": "CUP0N0MIA2204PB",
+          "code": "MODA20",
           "source": "agregador",
-          "origin_detail": "Cuponomia",
-          "description": "Aplique cupom exclusivo Shopee e ganhe R$15 OFF",
+          "origin_detail": "Promobit",
+          "description": "",
           "min_purchase": null,
-          "discount_label": "R$15 OFF",
+          "discount_label": "",
           "published_at": "",
           "store": "shopee",
-          "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
+          "first_seen_at": "2027-01-02T12:24:34.134635+00:00"
         },
         {
-          "code": "CUP0N0M1A2005PB",
+          "code": "CUPOMOST10",
           "source": "agregador",
-          "origin_detail": "Cuponomia",
-          "description": "Shopee garante R$10 OFF em seus pedidos com cupom exclusivo",
+          "origin_detail": "Promobit",
+          "description": "",
           "min_purchase": null,
-          "discount_label": "R$10 OFF",
+          "discount_label": "",
           "published_at": "",
           "store": "shopee",
-          "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
-        },
-        {
-          "code": "CUP0N0MIA1401PB",
-          "source": "agregador",
-          "origin_detail": "Cuponomia",
-          "description": "Shopee garante R$10 OFF em suas compras com cupom exclusivo",
-          "min_purchase": null,
-          "discount_label": "R$10 OFF",
-          "published_at": "",
-          "store": "shopee",
-          "first_seen_at": "2027-01-01T10:22:41.231736+00:00"
+          "first_seen_at": "2027-01-02T12:24:34.134635+00:00"
         }
       ]
     },
@@ -3347,11 +3205,12 @@
     "aliexpress": {
       "id": "aliexpress",
       "name": "AliExpress",
-      "total": 26,
+      "total": 27,
       "sources": {
         "Telegram @meliuz": 1,
         "Descontos Top": 23,
-        "Cuponomia": 2
+        "Cuponomia": 2,
+        "Promobit": 1
       },
       "coupons": [
         {
@@ -3639,6 +3498,17 @@
           "published_at": "",
           "store": "aliexpress",
           "first_seen_at": "2027-01-02T05:16:20.444975+00:00"
+        },
+        {
+          "code": "MODA20",
+          "source": "agregador",
+          "origin_detail": "Promobit",
+          "description": "",
+          "min_purchase": null,
+          "discount_label": "",
+          "published_at": "",
+          "store": "aliexpress",
+          "first_seen_at": "2027-01-02T12:24:34.134635+00:00"
         }
       ]
     }
